@@ -5,7 +5,14 @@
     <link>https://alexanderarmentia.com/blog/</link>
     <description>Resiliencia, tecnologia y liderazgo tecnico</description>
     <language>es-es</language>
-    <lastBuildDate>Fri, 20 Nov 2026 11:30:13 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 08:22:44 GMT</lastBuildDate>
+    <item>
+      <title>La deuda de resiliencia: el riesgo que nadie contabiliza</title>
+      <link>https://alexanderarmentia.com/blog/posts/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.html</link>
+      <guid>https://alexanderarmentia.com/blog/posts/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Todas las organizaciones conocen la deuda técnica, pero ¿cuántas conocen su deuda de resiliencia? Investigación desde Google SRE, NIST SP 800-160 y DORA, junto con la propuesta experimental RDI v1.0-exp y calculadora interactiva local.</description>
+    </item>
     <item>
       <title>El Verdadero Poder del Incident Manager: Por Qué sin Autoridad de Mando no Hay Resiliencia</title>
       <link>https://alexanderarmentia.com/blog/posts/el-poder-del-incident-manager-war-room-liderazgo.html</link>

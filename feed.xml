@@ -5,12 +5,20 @@
   <link href="https://alexanderarmentia.com/feed.xml" rel="self" />
   <link href="https://alexanderarmentia.com/" />
   <id>https://alexanderarmentia.com/</id>
-  <updated>2026-11-20T11:15:00Z</updated>
+  <updated>2026-12-14T08:30:00Z</updated>
   <author>
     <name>Alexander Armentia</name>
     <email>alexar69@hotmail.com</email>
     <uri>https://alexanderarmentia.com/</uri>
   </author>
+
+  <entry>
+    <title>BR-001 · La deuda de resiliencia: el riesgo que nadie contabiliza</title>
+    <link href="https://alexanderarmentia.com/blog/posts/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.html" />
+    <id>https://alexanderarmentia.com/blog/posts/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.html</id>
+    <updated>2026-12-14T08:30:00Z</updated>
+    <summary>Episodio 01 de Beyond Reliability. Investigación sobre la deuda de resiliencia, su diferencia frente a la deuda técnica, requisitos de Google SRE, NIST SP 800-160 y DORA, y propuesta experimental RDI v1.0-exp con calculadora interactiva local.</summary>
+  </entry>
 
   <entry>
     <title>El Verdadero Poder del Incident Manager: Por Qué sin Autoridad de Mando no Hay Resiliencia</title>

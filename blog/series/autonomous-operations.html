@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="es" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autonomous Operations (AO) | Reliability, Resilience &amp; AI | Alexander Armentia</title>
+    <meta name="description" content="Autonomous Operations — El futuro de las operaciones tecnológicas. Inteligencia artificial, automatización, AIOps y agentes autónomos." />
+    <meta name="author" content="Alexander Armentia" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://alexanderarmentia.com/blog/series/autonomous-operations.html" />
+    <meta property="og:title" content="Autonomous Operations (AO) | Alexander Armentia" />
+    <meta property="og:description" content="El futuro de las operaciones tecnológicas. Inteligencia artificial, automatización, AIOps y agentes autónomos." />
+    <meta property="og:image" content="https://alexanderarmentia.com/blog/assets/agentes-ia-en-produccion-remediacion-autonoma-sre.png" />
+    <meta property="og:url" content="https://alexanderarmentia.com/blog/series/autonomous-operations.html" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/blog/blog.css" />
+    <meta name="theme-color" content="#0d0d14" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <div class="grid-overlay"></div>
+    <canvas id="bgCanvas"></canvas>
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo" id="nav-logo"><span class="logo-bracket">[</span><span class="logo-text" data-scramble="ALEX">ALEX</span><span class="logo-bracket">]</span></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/#yo" class="nav-link"><span class="nl-num">01.</span> Yo</a></li>
+                <li><a href="/#skills" class="nav-link"><span class="nl-num">02.</span> Skills</a></li>
+                <li><a href="/#vida" class="nav-link"><span class="nl-num">03.</span> Historia</a></li>
+                <li><a href="/#gustos" class="nav-link"><span class="nl-num">04.</span> Intereses</a></li>
+                <li><a href="/blog/" class="nav-link"><span class="nl-num">05.</span> Blog</a></li>
+                <li><a href="/#contacto" class="nav-link"><span class="nl-num">06.</span> Contacto</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <section class="section blog-section">
+        <div class="section-inner">
+            <a class="home mono" href="/blog/" style="color:#a855f7; font-size:0.8rem; display:inline-block; margin-bottom:1.5rem;">&larr; [ volver_al_blog.sh ]</a>
+            <div style="padding:2rem; border-radius:14px; background:rgba(15,23,42,0.75); border:1px solid rgba(255,255,255,0.1); border-left:4px solid #a855f7; margin-bottom:2rem;">
+                <span class="mono" style="color:#a855f7; font-size:0.8rem; font-weight:700;">SERIE EDITORIAL · AO</span>
+                <h1 class="section-title" style="margin:0.35rem 0 0.5rem;">Autonomous Operations</h1>
+                <p style="font-size:1.15rem; color:#fff; font-weight:600; margin:0 0 0.5rem;">El futuro de las operaciones tecnológicas.</p>
+                <p style="color:var(--tm); margin:0; max-width:720px;">Inteligencia artificial, automatización, AIOps y agentes autónomos.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:2rem;"><a href='/blog/series/beyond-reliability.html' class='mono' style='padding:0.4rem 0.75rem; border:1px solid; border-radius:8px; font-size:0.75rem; text-decoration:none; border-color:rgba(255,255,255,0.12); color:var(--tm);'>BR · Beyond Reliability</a><a href='/blog/series/anatomy-of-failure.html' class='mono' style='padding:0.4rem 0.75rem; border:1px solid; border-radius:8px; font-size:0.75rem; text-decoration:none; border-color:rgba(255,255,255,0.12); color:var(--tm);'>AF · Anatomy of Failure</a><a href='/blog/series/autonomous-operations.html' class='mono' style='padding:0.4rem 0.75rem; border:1px solid; border-radius:8px; font-size:0.75rem; text-decoration:none; border-color:#a855f7; color:#fff; background:rgba(255,255,255,0.06);'>AO · Autonomous Operations</a><a href='/blog/series/the-human-factor.html' class='mono' style='padding:0.4rem 0.75rem; border:1px solid; border-radius:8px; font-size:0.75rem; text-decoration:none; border-color:rgba(255,255,255,0.12); color:var(--tm);'>HF · The Human Factor</a><a href='/blog/series/digital-systemic-risk.html' class='mono' style='padding:0.4rem 0.75rem; border:1px solid; border-radius:8px; font-size:0.75rem; text-decoration:none; border-color:rgba(255,255,255,0.12); color:var(--tm);'>DSR · Digital Systemic Risk</a><a href='/blog/series/reliability-lab.html' class='mono' style='padding:0.4rem 0.75rem; border:1px solid; border-radius:8px; font-size:0.75rem; text-decoration:none; border-color:rgba(255,255,255,0.12); color:var(--tm);'>RL · Reliability Lab</a></div>
+            <div class="gustos-grid" id="post-list">                <a class="post-thumb-card glass-card vis" href="/blog/posts/agentes-ia-en-produccion-remediacion-autonoma-sre.html" style="border-color: rgba(255,255,255,0.1);">
+                    <div class="post-thumb-wrap"><img class="post-thumb-img" src="/blog/assets/agentes-ia-en-produccion-remediacion-autonoma-sre.png" alt="¿Dejarías que un Agente de IA Ejecute un Rollback a las 3 de la Mañana? El Dilema del Human-in-the-Loop en SRE" loading="lazy" /></div>
+                    <div class="post-thumb-body">
+                        <span class="mono" style="color:#a855f7; font-size:0.72rem; font-weight:700;">// 26 de agosto de 2026</span>
+                        <h3>¿Dejarías que un Agente de IA Ejecute un Rollback a las 3 de la Mañana? El Dilema del Human-in-the-Loop en SRE</h3>
+                        <p>El límite entre la observabilidad predictiva y la acción destructiva en producción. Los 4 niveles de autonomía para agentes de IA en operaciones críticas y cómo acotar el riesgo con Circuit Breakers.</p>
+                    </div>
+                </a>                <a class="post-thumb-card glass-card vis" href="/blog/posts/ia-y-resiliencia-en-sistemas-criticos-sre-2026.html" style="border-color: rgba(255,255,255,0.1);">
+                    <div class="post-thumb-wrap"><img class="post-thumb-img" src="/blog/assets/ia-y-resiliencia-en-sistemas-criticos-sre-2026.png" alt="IA y Resiliencia en Sistemas Críticos: La Nueva Era del SRE y la Gestión de Incidentes P1" loading="lazy" /></div>
+                    <div class="post-thumb-body">
+                        <span class="mono" style="color:#a855f7; font-size:0.72rem; font-weight:700;">// 18 de junio de 2026</span>
+                        <h3>IA y Resiliencia en Sistemas Críticos: La Nueva Era del SRE y la Gestión de Incidentes P1</h3>
+                        <p>Análisis técnico sobre cómo la convergencia de modelos agénticos, observabilidad avanzada y marcos de Site Reliability Engineering (SRE) está transformando las War Rooms y la mitigación de fallos en banca y plataformas de alta disponibilidad.</p>
+                    </div>
+                </a></div>
+        </div>
+    </section>
+    <footer class="footer" role="contentinfo">
+        <div class="footer-inner">
+            <span class="mono" style="font-size:0.8rem; color:var(--td);">// alexander.armentia &middot; Autonomous Operations &middot; 2026</span>
+            <a href="/blog/" class="back-top mono" style="font-size:0.8rem; color:#a855f7;">[blog] &rarr;</a>
+        </div>
+    </footer>
+    <script src="/alx_v7.js" defer></script>
+</body>
+</html>

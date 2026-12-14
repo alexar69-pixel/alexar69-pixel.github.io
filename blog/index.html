@@ -125,12 +125,66 @@
     <section class="section blog-section" id="blog-list-section">
         <div class="section-inner">
             <div class="section-eyebrow">
-                <span class="mono">// 05</span> Bitácora Digital
+                <span class="mono">// 05</span> Reliability, Resilience &amp; Artificial Intelligence
             </div>
-            <h1 class="section-title">Aprendizajes y Reflexiones</h1>
-            <p style="color: var(--tm); font-size: 1.1rem; max-width: 600px; margin-bottom: 2.5rem; margin-top: -2rem;" class="reveal-up">
-                Notas y reflexiones sobre resiliencia, gestión de incidentes críticos, automatizaciones y tecnología basada en experiencia práctica real.
+            <h1 class="section-title">Beyond technology. Engineering resilience.</h1>
+            <p style="color: var(--tm); font-size: 1.08rem; max-width: 720px; margin-bottom: 2rem; margin-top: -1.8rem;" class="reveal-up">
+                Plataforma editorial independiente de <strong>Alexander Armentia</strong> sobre ingeniería de fiabilidad, resiliencia operativa, gestión de crisis tecnológicas, riesgos sistémicos e inteligencia artificial aplicada a operaciones.
             </p>
+
+            <!-- Navegación por las 6 Series Permanentes -->
+            <div style="margin-bottom: 2.5rem;" class="reveal-up">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+                    <span class="mono" style="font-size:0.78rem; color:var(--a);">// SERIES_EDITORIALES_PERMANENTES (6)</span>
+                    <span class="mono" style="font-size:0.74rem; color:var(--td);">Haz clic en una serie para abrir su página dedicada</span>
+                </div>
+                <div id="series-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:0.9rem;">
+                    <a href="/blog/series/beyond-reliability.html" class="glass-card" style="padding:1rem; text-decoration:none; border-left:3px solid #38bdf8; border-radius:10px; background:rgba(15,23,42,0.65);">
+                        <span class="mono" style="font-size:0.7rem; color:#38bdf8;">SERIE 01 · BR</span>
+                        <h3 style="margin:0.25rem 0; font-size:1rem; color:#fff;">Beyond Reliability</h3>
+                        <p style="margin:0; font-size:0.78rem; color:var(--tm);">Más allá de la disponibilidad.</p>
+                    </a>
+                    <a href="/blog/series/anatomy-of-failure.html" class="glass-card" style="padding:1rem; text-decoration:none; border-left:3px solid #ef4444; border-radius:10px; background:rgba(15,23,42,0.65);">
+                        <span class="mono" style="font-size:0.7rem; color:#ef4444;">SERIE 02 · AF</span>
+                        <h3 style="margin:0.25rem 0; font-size:1rem; color:#fff;">Anatomy of Failure</h3>
+                        <p style="margin:0; font-size:0.78rem; color:var(--tm);">Cada fallo es una oportunidad para aprender.</p>
+                    </a>
+                    <a href="/blog/series/autonomous-operations.html" class="glass-card" style="padding:1rem; text-decoration:none; border-left:3px solid #a855f7; border-radius:10px; background:rgba(15,23,42,0.65);">
+                        <span class="mono" style="font-size:0.7rem; color:#a855f7;">SERIE 03 · AO</span>
+                        <h3 style="margin:0.25rem 0; font-size:1rem; color:#fff;">Autonomous Operations</h3>
+                        <p style="margin:0; font-size:0.78rem; color:var(--tm);">El futuro de las operaciones tecnológicas.</p>
+                    </a>
+                    <a href="/blog/series/the-human-factor.html" class="glass-card" style="padding:1rem; text-decoration:none; border-left:3px solid #f59e0b; border-radius:10px; background:rgba(15,23,42,0.65);">
+                        <span class="mono" style="font-size:0.7rem; color:#f59e0b;">SERIE 04 · HF</span>
+                        <h3 style="margin:0.25rem 0; font-size:1rem; color:#fff;">The Human Factor</h3>
+                        <p style="margin:0; font-size:0.78rem; color:var(--tm);">La tecnología falla. Las personas deciden.</p>
+                    </a>
+                    <a href="/blog/series/digital-systemic-risk.html" class="glass-card" style="padding:1rem; text-decoration:none; border-left:3px solid #14b8a6; border-radius:10px; background:rgba(15,23,42,0.65);">
+                        <span class="mono" style="font-size:0.7rem; color:#14b8a6;">SERIE 05 · DSR</span>
+                        <h3 style="margin:0.25rem 0; font-size:1rem; color:#fff;">Digital Systemic Risk</h3>
+                        <p style="margin:0; font-size:0.78rem; color:var(--tm);">Un mundo conectado es también interdependiente.</p>
+                    </a>
+                    <a href="/blog/series/reliability-lab.html" class="glass-card" style="padding:1rem; text-decoration:none; border-left:3px solid #22c55e; border-radius:10px; background:rgba(15,23,42,0.65);">
+                        <span class="mono" style="font-size:0.7rem; color:#22c55e;">SERIE 06 · RL</span>
+                        <h3 style="margin:0.25rem 0; font-size:1rem; color:#fff;">Reliability Lab</h3>
+                        <p style="margin:0; font-size:0.78rem; color:var(--tm);">Del conocimiento a la experimentación.</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Buscador y Filtros Rápidos -->
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; margin-bottom:2rem;" class="reveal-up">
+                <input id="blog-search" type="search" placeholder="Buscar artículos por título, serie o etiqueta (ej: RDI, DORA, SRE, Java)..." aria-label="Buscar artículos" style="flex:1; min-width:250px; padding:0.7rem 1rem; border-radius:10px; background:#090918; border:1px solid rgba(255,255,255,0.16); color:#fff; font-size:0.9rem;" />
+                <select id="blog-series-filter" aria-label="Filtrar por serie" style="padding:0.7rem 1rem; border-radius:10px; background:#090918; border:1px solid rgba(255,255,255,0.16); color:#fff; font-size:0.88rem;">
+                    <option value="ALL">Todas las publicaciones</option>
+                    <option value="BR">BR · Beyond Reliability</option>
+                    <option value="AF">AF · Anatomy of Failure</option>
+                    <option value="AO">AO · Autonomous Operations</option>
+                    <option value="HF">HF · The Human Factor</option>
+                    <option value="DSR">DSR · Digital Systemic Risk</option>
+                    <option value="RL">RL · Reliability Lab</option>
+                </select>
+            </div>
 
             <!-- Recursos Destacados / Hub -->
             <div class="featured-hub reveal-up" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem;">

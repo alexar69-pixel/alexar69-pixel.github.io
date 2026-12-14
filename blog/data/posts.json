@@ -1,5 +1,25 @@
 [
   {
+    "slug": "la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza",
+    "series": "BR",
+    "episode": "BR-001",
+    "readingTime": 12,
+    "title": "La deuda de resiliencia: el riesgo que nadie contabiliza",
+    "excerpt": "Todas las organizaciones conocen la deuda técnica, pero ¿cuántas conocen su deuda de resiliencia? Investigación desde Google SRE, NIST SP 800-160 y DORA, junto con la propuesta experimental RDI v1.0-exp y calculadora interactiva local.",
+    "date": "2026-12-14",
+    "tags": [
+      "beyond reliability",
+      "deuda de resiliencia",
+      "rdi",
+      "sre",
+      "dora",
+      "resiliencia operativa",
+      "error budget",
+      "incident management"
+    ],
+    "image": "/blog/assets/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.png"
+  },
+  {
     "slug": "el-poder-del-incident-manager-war-room-liderazgo",
     "title": "El Verdadero Poder del Incident Manager: Por Qué sin Autoridad de Mando no Hay Resiliencia",
     "excerpt": "Son las 3 de la madrugada y el servicio bancario crítico ha caído. En la War Room hay 35 personas discutiendo. En ese instante, la tecnología pasa a un segundo plano: el valor del Incident Manager, sus poderes frente a jerarquías, el dominio de plataforma y negocio, y la lectura del termómetro social ante crisis de alto impacto reputacional.",

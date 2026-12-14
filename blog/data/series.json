@@ -1,0 +1,68 @@
+[
+  {
+    "id": "BR",
+    "slug": "beyond-reliability",
+    "name": "Beyond Reliability",
+    "lema": "Más allá de la disponibilidad.",
+    "color": "#38bdf8",
+    "colorName": "Azul eléctrico",
+    "description": "Resiliencia, observabilidad, disponibilidad, madurez operativa y nuevas metodologías.",
+    "image": "/blog/assets/br-001-deuda-de-resiliencia.png",
+    "plannedTotal": 8
+  },
+  {
+    "id": "AF",
+    "slug": "anatomy-of-failure",
+    "name": "Anatomy of Failure",
+    "lema": "Cada fallo es una oportunidad para aprender.",
+    "color": "#ef4444",
+    "colorName": "Rojo",
+    "description": "Investigación de incidentes reales, fallos tecnológicos, crisis y recuperación.",
+    "image": "/blog/assets/caida-microsoft-365-failover-cascada.png",
+    "plannedTotal": 8
+  },
+  {
+    "id": "AO",
+    "slug": "autonomous-operations",
+    "name": "Autonomous Operations",
+    "lema": "El futuro de las operaciones tecnológicas.",
+    "color": "#a855f7",
+    "colorName": "Violeta",
+    "description": "Inteligencia artificial, automatización, AIOps y agentes autónomos.",
+    "image": "/blog/assets/agentes-ia-en-produccion-remediacion-autonoma-sre.png",
+    "plannedTotal": 10
+  },
+  {
+    "id": "HF",
+    "slug": "the-human-factor",
+    "name": "The Human Factor",
+    "lema": "La tecnología falla. Las personas deciden.",
+    "color": "#f59e0b",
+    "colorName": "Ámbar",
+    "description": "Liderazgo, gestión de crisis, comunicación y cultura organizativa.",
+    "image": "/blog/assets/el-poder-del-incident-manager-war-room-liderazgo.png",
+    "plannedTotal": 8
+  },
+  {
+    "id": "DSR",
+    "slug": "digital-systemic-risk",
+    "name": "Digital Systemic Risk",
+    "lema": "Un mundo conectado es también un mundo interdependiente.",
+    "color": "#14b8a6",
+    "colorName": "Turquesa",
+    "description": "Riesgos sistémicos, dependencias tecnológicas, concentración de proveedores e infraestructuras críticas.",
+    "image": "/blog/assets/la-trampa-de-la-monocultura-del-caso-crowdstrike-a-la-fragilidad-cloud.png",
+    "plannedTotal": 10
+  },
+  {
+    "id": "RL",
+    "slug": "reliability-lab",
+    "name": "Reliability Lab",
+    "lema": "Del conocimiento a la experimentación.",
+    "color": "#22c55e",
+    "colorName": "Verde",
+    "description": "Experimentación, ingeniería, proyectos tecnológicos y desarrollo de herramientas.",
+    "image": "/blog/assets/gamedays-chaos-engineering-simulacion-caidas-banca.png",
+    "plannedTotal": 10
+  }
+]

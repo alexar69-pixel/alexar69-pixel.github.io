@@ -3,6 +3,7 @@
 
 User-agent: *
 Disallow: /boda/
+Disallow: /editorial/
 Allow: /
 
 # Explicit permission for major AI search engines, agents and scrapers

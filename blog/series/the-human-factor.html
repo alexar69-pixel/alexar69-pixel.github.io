@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="es" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Human Factor (HF) | Reliability, Resilience &amp; AI | Alexander Armentia</title>
+    <meta name="description" content="The Human Factor — La tecnología falla. Las personas deciden. Liderazgo, gestión de crisis, comunicación y cultura organizativa." />
+    <meta name="author" content="Alexander Armentia" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://alexanderarmentia.com/blog/series/the-human-factor.html" />
+    <meta property="og:title" content="The Human Factor (HF) | Alexander Armentia" />
+    <meta property="og:description" content="La tecnología falla. Las personas deciden. Liderazgo, gestión de crisis, comunicación y cultura organizativa." />
+    <meta property="og:image" content="https://alexanderarmentia.com/blog/assets/el-poder-del-incident-manager-war-room-liderazgo.png" />
+    <meta property="og:url" content="https://alexanderarmentia.com/blog/series/the-human-factor.html" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/blog/blog.css" />
+    <meta name="theme-color" content="#0d0d14" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    <div class="grid-overlay"></div>
+    <canvas id="bgCanvas"></canvas>
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo" id="nav-logo"><span class="logo-bracket">[</span><span class="logo-text" data-scramble="ALEX">ALEX</span><span class="logo-bracket">]</span></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/#yo" class="nav-link"><span class="nl-num">01.</span> Yo</a></li>
+                <li><a href="/#skills" class="nav-link"><span class="nl-num">02.</span> Skills</a></li>
+                <li><a href="/#vida" class="nav-link"><span class="nl-num">03.</span> Historia</a></li>
+                <li><a href="/#gustos" class="nav-link"><span class="nl-num">04.</span> Intereses</a></li>
+                <li><a href="/blog/" class="nav-link"><span class="nl-num">05.</span> Blog</a></li>
+                <li><a href="/#contacto" class="nav-link"><span class="nl-num">06.</span> Contacto</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <section class="section blog-section">
+        <div class="section-inner">
+            <a class="home mono" href="/blog/" style="color:#f59e0b; font-size:0.8rem; display:inline-block; margin-bottom:1.5rem;">&larr; [ volver_al_blog.sh ]</a>
+            <div style="padding:2rem; border-radius:14px; background:rgba(15,23,42,0.75); border:1px solid rgba(255,255,255,0.1); border-left:4px solid #f59e0b; margin-bottom:2rem;">
+                <span class="mono" style="color:#f59e0b; font-size:0.8rem; font-weight:700;">SERIE EDITORIAL · HF</span>
+                <h1 class="section-title" style="margin:0.35rem 0 0.5rem;">The Human Factor</h1>
+                <p style="font-size:1.15rem; color:#fff; font-weight:600; margin:0 0 0.5rem;">La tecnología falla. Las personas deciden.</p>
+                <p style="color:var(--tm); margin:0; max-width:720px;">Liderazgo, gestión de crisis, comunicación y cultura organizativa.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:2rem;"><a href='/blog/series/beyond-reliability.html' class='mono' style='padding:0.4rem 0.75rem; border:1px solid; border-radius:8px; font-size:0.75rem; text-decoration:none; border-color:rgba(255,255,255,0.12); color:var(--tm);'>BR · Beyond Reliability</a><a href='/blog/series/anatomy-of-failure.html' class='mono' style='padding:0.4rem 0.75rem; border:1px solid; border-radius:8px; font-size:0.75rem; text-decoration:none; border-color:rgba(255,255,255,0.12); color:var(--tm);'>AF · Anatomy of Failure</a><a href='/blog/series/autonomous-operations.html' class='mono' style='padding:0.4rem 0.75rem; border:1px solid; border-radius:8px; font-size:0.75rem; text-decoration:none; border-color:rgba(255,255,255,0.12); color:var(--tm);'>AO · Autonomous Operations</a><a href='/blog/series/the-human-factor.html' class='mono' style='padding:0.4rem 0.75rem; border:1px solid; border-radius:8px; font-size:0.75rem; text-decoration:none; border-color:#f59e0b; color:#fff; background:rgba(255,255,255,0.06);'>HF · The Human Factor</a><a href='/blog/series/digital-systemic-risk.html' class='mono' style='padding:0.4rem 0.75rem; border:1px solid; border-radius:8px; font-size:0.75rem; text-decoration:none; border-color:rgba(255,255,255,0.12); color:var(--tm);'>DSR · Digital Systemic Risk</a><a href='/blog/series/reliability-lab.html' class='mono' style='padding:0.4rem 0.75rem; border:1px solid; border-radius:8px; font-size:0.75rem; text-decoration:none; border-color:rgba(255,255,255,0.12); color:var(--tm);'>RL · Reliability Lab</a></div>
+            <div class="gustos-grid" id="post-list">                <a class="post-thumb-card glass-card vis" href="/blog/posts/el-poder-del-incident-manager-war-room-liderazgo.html" style="border-color: rgba(255,255,255,0.1);">
+                    <div class="post-thumb-wrap"><img class="post-thumb-img" src="/blog/assets/el-poder-del-incident-manager-war-room-liderazgo.png" alt="El Verdadero Poder del Incident Manager: Por Qué sin Autoridad de Mando no Hay Resiliencia" loading="lazy" /></div>
+                    <div class="post-thumb-body">
+                        <span class="mono" style="color:#f59e0b; font-size:0.72rem; font-weight:700;">// 20 de noviembre de 2026</span>
+                        <h3>El Verdadero Poder del Incident Manager: Por Qué sin Autoridad de Mando no Hay Resiliencia</h3>
+                        <p>Son las 3 de la madrugada y el servicio bancario crítico ha caído. En la War Room hay 35 personas discutiendo. En ese instante, la tecnología pasa a un segundo plano: el valor del Incident Manager, sus poderes frente a jerarquías, el dominio de plataforma y negocio, y la lectura del termómetro social ante crisis de alto impacto reputacional.</p>
+                    </div>
+                </a>                <a class="post-thumb-card glass-card vis" href="/blog/posts/anatomia-de-una-war-room-14-horas-incident-management.html" style="border-color: rgba(255,255,255,0.1);">
+                    <div class="post-thumb-wrap"><img class="post-thumb-img" src="/blog/assets/anatomia-de-una-war-room-14-horas-incident-management.png" alt="Anatomía de una War Room de 14 Horas: La Psicología del Incidente P1 y lo que Nadie Cuenta en los Manuales" loading="lazy" /></div>
+                    <div class="post-thumb-body">
+                        <span class="mono" style="color:#f59e0b; font-size:0.72rem; font-weight:700;">// 14 de octubre de 2026</span>
+                        <h3>Anatomía de una War Room de 14 Horas: La Psicología del Incidente P1 y lo que Nadie Cuenta en los Manuales</h3>
+                        <p>Crónica técnica y operativa desde el puente de mando de un incidente crítico en banca. El rol del Incident Commander, la contención del pánico directivo, el ruido en las llamadas y cómo tomar decisiones bajo niebla de guerra.</p>
+                    </div>
+                </a></div>
+        </div>
+    </section>
+    <footer class="footer" role="contentinfo">
+        <div class="footer-inner">
+            <span class="mono" style="font-size:0.8rem; color:var(--td);">// alexander.armentia &middot; The Human Factor &middot; 2026</span>
+            <a href="/blog/" class="back-top mono" style="font-size:0.8rem; color:#f59e0b;">[blog] &rarr;</a>
+        </div>
+    </footer>
+    <script src="/alx_v7.js" defer></script>
+</body>
+</html>
