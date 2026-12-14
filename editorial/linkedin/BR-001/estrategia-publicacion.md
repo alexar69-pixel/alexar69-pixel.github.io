@@ -9,8 +9,7 @@
 ## Hashtags Recomendados
 `#OperationalResilience #SRE #ReliabilityManagement #DORA #IncidentManagement #ChaosEngineering`
 
-## Registro de Bloqueo de Imagen IA y Prompts Preparados
-- **Bloqueo registrado:** La herramienta de generación de imágenes (`gemini-nano-banana-3`) devolvió `HTTP 503: No capacity available`.
-- **Resolución aplicada:** Se generó composición gráfica arquitectónica determinista propia mediante Python/Pillow en todos los formatos requeridos (`1600x900`, `1200x630`, `640x360`, `1200x627`, `1080x1350`, `1080x1920`, `carrusel.pdf`).
-- **Prompt base guardado para regeneración futura:**
+## Registro de Generación de Imagen IA
+- **Estado:** Resuelto. Tras un error temporal `HTTP 503` inicial, `gemini-nano-banana-3` generó la ilustración base cinematográfica (`deuda_resiliencia_cover_1797239884516.jpg`), sobre la que se compuso la tipografía editorial de la serie en `1600x900`, `1200x630`, `640x360`, `1200x627` y `1080x1350`.
+- **Prompt utilizado:**
   `Dark cinematic architectural cutaway of a modern glass-and-steel enterprise cloud data center on the surface glowing calmly in electric blue (#38bdf8), revealing beneath the groundline strained load-bearing pillars, structural micro-cracks, tangled fragile dependencies and amber stress nodes. Hyper-realistic editorial magazine aesthetic, 16:9, no text.`

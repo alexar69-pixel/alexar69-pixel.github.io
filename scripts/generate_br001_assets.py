@@ -84,9 +84,41 @@ def draw_architectural_cutaway(img, split_y_ratio=0.52):
         alpha = int(215 * (1 - x / (w * 0.58)))
         draw.line([(x, 0), (x, h)], fill=(6, 9, 20, alpha))
 
+BASE_IMG_PATH = Path(r"C:\Users\ALEX\.gemini\antigravity\brain\6a131a1e-9b4a-4355-a626-a964eeff5c54\deuda_resiliencia_cover_1797239884516.jpg")
+
 def compose_cover(w, h, vertical=False):
-    img = Image.new("RGBA", (w, h))
-    draw_architectural_cutaway(img, split_y_ratio=0.56 if vertical else 0.52)
+    if BASE_IMG_PATH.exists():
+        base = Image.open(BASE_IMG_PATH).convert("RGBA")
+        # Crop/resize cover-fit to (w, h)
+        bw_src, bh_src = base.size
+        target_ratio = w / h
+        src_ratio = bw_src / bh_src
+        if src_ratio > target_ratio:
+            new_w = int(bh_src * target_ratio)
+            left = (bw_src - new_w) // 2
+            base = base.crop((left, 0, left + new_w, bh_src))
+        else:
+            new_h = int(bw_src / target_ratio)
+            top = (bh_src - new_h) // 2
+            base = base.crop((0, top, bw_src, top + new_h))
+        img = base.resize((w, h), Image.Resampling.LANCZOS)
+        overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        odraw = ImageDraw.Draw(overlay, "RGBA")
+        if vertical:
+            for y in range(int(h * 0.65)):
+                alpha = int(210 * (1 - y / (h * 0.65)))
+                odraw.line([(0, y), (w, y)], fill=(5, 9, 20, alpha))
+            for y in range(int(h * 0.78), h):
+                alpha = int(220 * ((y - h * 0.78) / (h * 0.22)))
+                odraw.line([(0, y), (w, y)], fill=(5, 9, 20, alpha))
+        else:
+            for x in range(int(w * 0.62)):
+                alpha = int(225 * (1 - x / (w * 0.62)))
+                odraw.line([(x, 0), (x, h)], fill=(5, 9, 20, alpha))
+        img = Image.alpha_composite(img, overlay)
+    else:
+        img = Image.new("RGBA", (w, h))
+        draw_architectural_cutaway(img, split_y_ratio=0.56 if vertical else 0.52)
     draw = ImageDraw.Draw(img, "RGBA")
 
     pad_x = int(w * 0.065)
