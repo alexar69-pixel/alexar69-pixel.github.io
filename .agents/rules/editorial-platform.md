@@ -21,5 +21,10 @@ trigger: always_on
    - La carpeta `editorial/` es interna (excluida en `robots.txt` y `sitemap.xml`) y contiene investigación, estrategia y paquetes de LinkedIn.
    - Nunca publicar automáticamente en LinkedIn ni solicitar credenciales; entregar siempre los materiales listos en `editorial/linkedin/<EPISODE_ID>/`.
    - Toda metodología propia (RDI, ORI, HRI, ARI, SRI, PEI) debe presentarse como **propuesta experimental** con limitaciones explícitas mientras no exista validación empírica.
-4. **Compilación:**
+4. **Claridad y Accesibilidad Editorial (Público Mixto):**
+   - Escribir siempre para que un **directivo, profesional de negocio o lector curioso no especialista** comprenda el artículo sin esfuerzo, manteniendo el rigor técnico para expertos.
+   - Usar **analogías cotidianas claras** para explicar conceptos complejos.
+   - Traducir o explicar en español llano cualquier sigla o término en inglés (`MTTR`, `RTO`, `RPO`, `SLO`, `SPOF`, `Circuit Breaker`, `Error Budget`) la primera vez que aparezca.
+   - Colocar los detalles matemáticos o fórmulas densas en bloques colapsables (`<details>`) o explicados primero de forma intuitiva.
+5. **Compilación:**
    - Tras cualquier cambio en artículos, series o `posts.json`, ejecutar `pwsh scripts/build-blog.ps1` y verificar la salida sin errores.

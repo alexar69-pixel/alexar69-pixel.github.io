@@ -1,9 +1,10 @@
 # Protocolos Editoriales, de Investigación, QA y Despliegue
 
-## 1. Protocolo de Investigación y Fact-Checking
+## 1. Protocolo de Investigación, Claridad y Fact-Checking
 - Toda afirmación fáctica, fecha, cifra o marco normativo debe respaldarse con fuentes primarias verificadas (EUR-Lex, Google SRE, NIST, ENISA, CISA, IEEE, ACM, informes oficiales).
 - Distinguir explícitamente en el texto: **Hecho verificado**, **Interpretación / Opinión profesional**, **Hipótesis** y **Simulación / Ejemplo ilustrativo**.
 - Prohibido inventar estadísticas, citas, incidentes, clientes o experiencias personales.
+- **Regla de Accesibilidad para No Expertos:** Todo artículo debe poder leerse con fluidez por personas ajenas a la ingeniería (directivos, negocio, público general). Evitar muros de siglas sin explicar; usar analogías claras, ejemplos cotidianos y explicaciones en español llano antes de introducir tecnicismos.
 
 ## 2. Protocolo Visual y de Gráficos
 - **Gráficos de datos y diagramas técnicos:** Construir siempre con **SVG, CSS o JavaScript** determinista. Nunca usar generación de imágenes por IA para gráficos con valores numéricos exactos.
