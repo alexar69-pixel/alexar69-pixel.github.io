@@ -6,8 +6,8 @@ Los artículos no publicados permanecen en estado `PLANNED` dentro de `editorial
 ## Orden Inicial de Publicación (Primeros 12 Episodios)
 
 1. **BR-001** — La deuda de resiliencia: el riesgo que nadie contabiliza *(Serie: Beyond Reliability)* — **PUBLISHED (2026-12-14)**
-2. **HF-001** — El síndrome del héroe en los departamentos de tecnología *(Serie: The Human Factor)* — **PLANNED (Siguiente)**
-3. **DSR-001** — Anatomía de un apagón digital mundial *(Serie: Digital Systemic Risk)* — **PLANNED**
+2. **DSR-001** — Cuando el fútbol apaga Internet *(Serie: Digital Systemic Risk — Priorizado)* — **PUBLISHED (2026-12-14)**
+3. **HF-001** — El síndrome del héroe en los departamentos de tecnología *(Serie: The Human Factor)* — **PLANNED (Siguiente)**
 4. **AO-001** — Cuando la IA necesita su propio Incident Manager *(Serie: Autonomous Operations)* — **PLANNED**
 5. **RL-001** — Creando mi propia infraestructura de inteligencia artificial local *(Serie: Reliability Lab)* — **PLANNED**
 6. **AF-001** — Anatomía del incidente de CrowdStrike *(Serie: Anatomy of Failure)* — **PLANNED**

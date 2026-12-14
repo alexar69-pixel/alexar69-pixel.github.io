@@ -1,5 +1,25 @@
 [
   {
+    "slug": "cuando-el-futbol-apaga-internet",
+    "series": "DSR",
+    "episode": "DSR-001",
+    "readingTime": 7,
+    "title": "Cuando el fútbol apaga Internet",
+    "excerpt": "Los bloqueos de LaLiga y el riesgo invisible para los servicios digitales en España. Qué ocurre cuando cerramos una dirección IP compartida por cientos de miles de webs legítimas y qué enseña este caso sobre resiliencia digital.",
+    "date": "2026-12-14",
+    "tags": [
+      "digital systemic risk",
+      "laliga",
+      "cloudflare",
+      "ooni",
+      "bloqueos ip",
+      "resiliencia digital",
+      "sre",
+      "espana"
+    ],
+    "image": "/blog/assets/cuando-el-futbol-apaga-internet.png"
+  },
+  {
     "slug": "la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza",
     "series": "BR",
     "episode": "BR-001",

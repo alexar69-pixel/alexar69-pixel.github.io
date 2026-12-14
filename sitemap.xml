@@ -94,6 +94,12 @@
   </url>
   <!-- Artículos Nuevos -->
   <url>
+    <loc>https://alexanderarmentia.com/blog/posts/cuando-el-futbol-apaga-internet.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://alexanderarmentia.com/blog/posts/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>

@@ -5,12 +5,20 @@
   <link href="https://alexanderarmentia.com/feed.xml" rel="self" />
   <link href="https://alexanderarmentia.com/" />
   <id>https://alexanderarmentia.com/</id>
-  <updated>2026-12-14T08:30:00Z</updated>
+  <updated>2026-12-14T11:45:00Z</updated>
   <author>
     <name>Alexander Armentia</name>
     <email>alexar69@hotmail.com</email>
     <uri>https://alexanderarmentia.com/</uri>
   </author>
+
+  <entry>
+    <title>DSR-001 · Cuando el fútbol apaga Internet</title>
+    <link href="https://alexanderarmentia.com/blog/posts/cuando-el-futbol-apaga-internet.html" />
+    <id>https://alexanderarmentia.com/blog/posts/cuando-el-futbol-apaga-internet.html</id>
+    <updated>2026-12-14T11:45:00Z</updated>
+    <summary>Los bloqueos de LaLiga y el riesgo invisible para los servicios digitales en España. Análisis independiente y accesible basado en OONI, resoluciones judiciales y comunicados de Redsys y LaLiga.</summary>
+  </entry>
 
   <entry>
     <title>BR-001 · La deuda de resiliencia: el riesgo que nadie contabiliza</title>
