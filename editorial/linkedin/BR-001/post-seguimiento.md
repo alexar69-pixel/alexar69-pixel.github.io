@@ -1,12 +1,13 @@
-# Publicación de Seguimiento (Día 3) — Foco en Datos Desconocidos
+# Publicación de Seguimiento (Día 3) — La trampa del «No lo sé»
 
-Uno de los mayores sesgos al evaluar la resiliencia de un servicio es asignar un «cero» a lo que no hemos medido.
+Cuando preguntas en una empresa cuándo se probó por última vez si las copias de seguridad funcionan de verdad, muchas veces la respuesta es un silencio o un «supongo que bien».
 
-Si nadie recuerda cuándo fue la última restauración completa y verificada de una base de datos crítica, el riesgo no es cero: el riesgo es **incertidumbre operativa**.
+El problema es que, en cualquier evaluación, solemos apuntar un cero cuando no tenemos el dato. Pero no saber si tu salida de emergencia abre no equivale a riesgo cero: equivale a **riesgo desconocido**.
 
-Al diseñar la propuesta experimental **RDI v1.0-exp** decidí penalizar explícitamente cualquier dimensión marcada como «Desconocida» y mostrar un **Índice de Incertidumbre (%)** separado. Porque en operaciones críticas, saber qué no sabes es el primer paso para reducir el MTTR antes de la crisis.
+En la pequeña herramienta de chequeo que incluí en el artículo **La deuda de resiliencia**, marcar «No lo sé» en una pregunta suma cautela automáticamente al resultado. Porque reconocer qué no hemos comprobado es el paso más honesto para empezar a solucionarlo.
 
-Puedes revisar la fórmula, sus limitaciones y la calculadora local en el episodio BR-001:
+¿Qué pregunta de tu empresa crees que recibiría más «no lo sé» hoy?
+
 https://alexanderarmentia.com/blog/posts/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.html?utm_source=linkedin&utm_medium=organic_social&utm_campaign=beyond_reliability&utm_content=br_001_followup
 
-#OperationalResilience #SRE #RiskManagement #DORA
+#GestionDeCrisis #Resiliencia #Liderazgo #CulturaOrganizativa

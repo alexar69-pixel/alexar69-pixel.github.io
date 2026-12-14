@@ -3,9 +3,9 @@
     "slug": "la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza",
     "series": "BR",
     "episode": "BR-001",
-    "readingTime": 12,
+    "readingTime": 5,
     "title": "La deuda de resiliencia: el riesgo que nadie contabiliza",
-    "excerpt": "Todas las organizaciones conocen la deuda técnica, pero ¿cuántas conocen su deuda de resiliencia? Investigación desde Google SRE, NIST SP 800-160 y DORA, junto con la propuesta experimental RDI v1.0-exp y calculadora interactiva local.",
+    "excerpt": "Como una casa recién pintada que oculta una tubería rota: por qué que todo funcione hoy no significa que tu empresa esté preparada para cuando algo falle. Incluye un chequeo rápido de 2 minutos.",
     "date": "2026-12-14",
     "tags": [
       "beyond reliability",

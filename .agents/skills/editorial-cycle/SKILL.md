@@ -1,40 +1,27 @@
 ---
 name: editorial-cycle
 description: >-
-  Ejecuta el ciclo editorial completo de Alexander Armentia Editorial Platform para órdenes como
-  "Publica el siguiente artículo", "Desarrolla AO-001", "Investiga este incidente",
-  "Actualiza el artículo BR-001", "Prepara LinkedIn", "Revisa el estado editorial" o "Busca temas de actualidad".
+  Ejecuta el ciclo editorial completo de Alexander Armentia Editorial Platform bajo la filosofía de
+  divulgación rigurosa y accesible (3 niveles) para órdenes como "Publica el siguiente artículo",
+  "Desarrolla AO-001", "Investiga este incidente", "Actualiza BR-001", "Prepara LinkedIn" o "Revisa el estado editorial".
 ---
 
 # Workflow Editorial — Alexander Armentia
 
-## Órdenes Soportadas
-1. **«Publica el siguiente artículo»**: Consulta `editorial/EDITORIAL_CALENDAR.md` y `editorial/registry.json`, selecciona el siguiente episodio `PLANNED` según el orden del calendario y ejecuta las 20 fases del ciclo editorial.
-2. **«Desarrolla <ID>»** (ej. `AO-001`): Localiza el episodio en `editorial/registry.json` y ejecuta investigación, redacción, revisión, gráficos, portada, SEO y paquete de LinkedIn.
-3. **«Investiga este incidente»**: Realiza investigación documental con fuentes primarias (`search_web`), distingue hechos confirmados de hipótesis, evalúa su encaje en `AF` (*Anatomy of Failure*) y prepara el episodio (publicando solo si se autoriza).
-4. **«Actualiza el artículo <ID>»**: Revisa fuentes, datos, metodología y herramientas; documenta el cambio en `editorial/registry.json` (`changelog`) y recompila con `pwsh scripts/build-blog.ps1`.
-5. **«Prepara LinkedIn»**: Genera o actualiza `editorial/linkedin/<ID>/` con variantes A (Técnica), B (Estratégica), C (Breve), seguimiento, comentario, hashtags, imágenes (1080x1350 y 1200x627), infografía/carrusel si aplica y enlaces con UTM.
-6. **«Revisa el estado editorial»**: Resume el estado de `editorial/registry.json` (publicados, planificados, bloqueos y siguiente episodio).
-7. **«Busca temas de actualidad»**: Investiga noticias recientes en SRE, resiliencia, ciberseguridad e IA operativa y propone nuevos episodios verificables.
+## Filosofía de Redacción (Obligatoria en las 6 Series)
+- **Nivel 1 (Artículo principal):** 800–1.400 palabras (4–7 min), narrativa fluida y humana, párrafos cortos, títulos que despierten curiosidad, analogías cotidianas y cero jerga sin explicar.
+- **Nivel 2 (Herramientas y ejemplos):** Calculadoras en lenguaje natural y gráficos conceptuales sencillos.
+- **Nivel 3 (Profundización técnica opcional):** Fórmulas, normativa y metodología en bloques desplegables (`<details>`).
+- **Prueba del Lector No Experto:** Verificar las 9 preguntas de comprensión y legibilidad en español (índice Fernández-Huerta) antes de publicar (dejando constancia de que es una revisión simulada si no participan lectores reales).
 
-## Fases Obligatorias (Ciclo de 20 Fases)
-1. Planificación (`editorial/registry.json`)
-2. Investigación documental con fuentes primarias (`search_web`)
-3. Validación de fuentes y fact-checking
-4. Enfoque editorial y diferenciación hechos/hipótesis
-5. Redacción en `blog/posts-src/<slug>.html`
-6. Revisión técnica (SRE/Resilience/IA)
-7. Revisión científica (si hay métricas o modelos)
-8. Fact-checking independiente
-9. Portada base (sin texto) + composición tipográfica (1600x900, OG 1200x630, 640x360, LinkedIn 1080x1350 y 1200x627)
-10. Gráficos SVG/JS exactos (nunca IA para datos numéricos exactos)
-11. Herramientas/calculadoras locales si aplica
-12. Integración en `blog/data/posts.json` y página de serie
-13. SEO, Schema.org JSON-LD, `sitemap.xml`, `feed.xml`, `llms.txt`, `llms-full.txt`
-14. Paquete LinkedIn en `editorial/linkedin/<ID>/`
-15. QA funcional, responsive y accesibilidad
-16. Validación de seguridad (sin secretos ni datos confidenciales)
-17. Compilación (`pwsh scripts/build-blog.ps1`)
-18. Commit y push a `origin/main` (GitHub Pages)
-19. Verificación en producción (URL, OG, RSS, sitemap)
-20. Registro editorial en `editorial/registry.json` y entrega de informe final.
+## Órdenes Soportadas
+1. **«Publica el siguiente artículo»**: Consulta `editorial/EDITORIAL_CALENDAR.md` y `editorial/registry.json`, toma el siguiente episodio `PLANNED` y ejecuta el ciclo completo.
+2. **«Desarrolla <ID>»** / **«Actualiza el artículo <ID>»**: Ejecuta investigación con fuentes primarias (`search_web`), redacción en 3 niveles, revisión del lector no experto, gráficos/portada, SEO, paquete de LinkedIn en lenguaje cercano y despliegue.
+3. **«Investiga este incidente»**: Investigación documental con fuentes primarias distinguiendo hechos confirmados de hipótesis para `AF` (*Anatomy of Failure*).
+4. **«Prepara LinkedIn»**: Genera materiales en `editorial/linkedin/<ID>/` pensados para cualquier profesional (historias, preguntas, sin tecnicismos innecesarios) con URLs UTM. Nunca publicar automáticamente.
+5. **«Revisa el estado editorial»** / **«Busca temas de actualidad»**: Consulta `editorial/registry.json` o busca noticias verificables.
+
+## Compilación y Despliegue
+- Ejecutar `pwsh scripts/build-blog.ps1` para generar los HTML estáticos de `blog/posts/`, `blog/series/` y `blog/rss.xml`.
+- Actualizar `sitemap.xml`, `feed.xml`, `llms.txt` y `llms-full.txt`.
+- Hacer `git commit` y `git push origin main` (nunca `force push`) y verificar respuesta `200 OK` en producción.

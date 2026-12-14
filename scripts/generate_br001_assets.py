@@ -138,17 +138,17 @@ def build_infographic():
     f_small = font(FONT_MONO, 20)
 
     draw.text((70, 70), "BEYOND RELIABILITY · BR-001 · INFOGRAFÍA", font=f_tag, fill=(56, 189, 248, 255))
-    draw.text((70, 120), "DEUDA TÉCNICA vs", font=f_h1, fill=(255, 255, 255, 255))
+    draw.text((70, 120), "6 SEÑALES DE", font=f_h1, fill=(255, 255, 255, 255))
     draw.text((70, 188), "DEUDA DE RESILIENCIA", font=f_h1, fill=(56, 189, 248, 255))
-    draw.text((70, 270), "Modelo experimental RDI (Resilience Debt Index v1.0-exp)", font=f_body, fill=(186, 230, 253, 230))
+    draw.text((70, 270), "Guía sencilla para saber dónde está tu mayor riesgo oculto (RDI)", font=f_body, fill=(186, 230, 253, 230))
 
     dims = [
-        ("01. Recuperación (22%)", "RTO/RPO sin validar, backups sin prueba de restauración, rollback frágil."),
-        ("02. Pruebas & Caos (18%)", "Ausencia de GameDays, failover sin carga real ni inyección de fallos."),
-        ("03. Observabilidad (16%)", "Alertas reactivas sin SLOs ni trazabilidad de negocio."),
-        ("04. Dependencias (16%)", "SPOF externos, sin circuit breakers ni estrategia de salida."),
-        ("05. Factor Humano (14%)", "Cultura de héroes, bajo Bus Factor, runbooks desactualizados."),
-        ("06. Gobernanza (14%)", "Acciones de post-mortem abiertas y Error Budget ignorado."),
+        ("01. Recuperar copias (22%)", "Nadie ha comprobado hace poco si las copias de seguridad restauran."),
+        ("02. Simulacros de fallo (18%)", "Nunca ensayamos qué hacer si algo falla antes de una crisis real."),
+        ("03. Avisos a tiempo (16%)", "Nos enteramos por quejas de clientes y no por nuestros propios avisos."),
+        ("04. Proveedores externos (16%)", "Si cae un servicio externo clave, se paraliza toda la empresa."),
+        ("05. Factor humano (14%)", "Todo depende de una sola persona y no hay guías claras."),
+        ("06. Lecciones cerradas (14%)", "Tras un susto, las mejoras prometidas vuelven a quedar aparcadas."),
     ]
     y = 360
     for title, desc in dims:
@@ -169,14 +169,14 @@ def build_infographic():
 def build_carousel_pdf():
     w, h = 1080, 1350
     slides_content = [
-        ("BEYOND RELIABILITY · BR-001", "La Deuda de Resiliencia", ["El riesgo operativo que nadie contabiliza.", "", "Por Alexander Armentia", "alexanderarmentia.com/blog/"]),
-        ("01 / EL PROBLEMA", "Todo en verde... hasta la crisis", ["Un sistema puede operar rápido y sin errores", "durante meses mientras acumula deuda", "de resiliencia en silencio.", "", "La ausencia de incidentes visibles no", "implica ausencia de riesgo estructural."]),
-        ("02 / CONCEPTO", "Deuda Técnica vs Resiliencia", ["Deuda Técnica: ralentiza el desarrollo", "y encarece el mantenimiento del código.", "", "Deuda de Resiliencia: reduce la capacidad", "de soportar, absorber y recuperarse", "de fallos y disrupciones críticas."]),
-        ("03 / DÓNDE SE ACUMULA", "Las 6 fuentes de fragilidad", ["1. Recuperación no probada (RTO/RPO)", "2. Ausencia de pruebas de caos / failover", "3. Observabilidad sin SLOs de negocio", "4. Dependencias SPOF de terceros", "5. Dependencia de héroes (Bus Factor)", "6. Post-mortems sin cierre efectivo"]),
-        ("04 / MARCO NORMATIVO", "Exigencia regulatoria (DORA / NIST)", ["El Reglamento UE 2022/2554 (DORA) exige", "pruebas de resiliencia operativa periódicas", "y gestión estricta de terceros TIC.", "", "NIST SP 800-160 Vol. 2 propone diseñar", "para anticipar, resistir, recuperar y adaptar."]),
-        ("05 / PROPUESTA EXPERIMENTAL", "Resilience Debt Index (RDI v1.0-exp)", ["Índice compuesto experimental (0 a 100)", "para priorizar el backlog de resiliencia:", "", "RDI = Sum(w_i * d_i) con penalización", "conservadora explícita si faltan datos.", "No es predicción estadística ni estándar."]),
-        ("06 / ACCIÓN", "Cómo saldar deuda sin frenar todo", ["• Vincular Error Budgets a congelación", "• Probar backups y rollbacks en carga real", "• Eliminar héroes mediante runbooks", "• Medir acciones cerradas de post-mortem"]),
-        ("07 / CONCLUSIÓN", "¿Cuál es tu RDI hoy?", ["Evalúa tu servicio con la calculadora", "experimental local (sin envío de datos)", "y lee la investigación completa en:", "", "alexanderarmentia.com/blog/"])
+        ("BEYOND RELIABILITY · BR-001", "La Deuda de Resiliencia", ["El riesgo silencioso que nadie contabiliza.", "", "Por Alexander Armentia", "alexanderarmentia.com/blog/"]),
+        ("01 / UNA CASA IMPECABLE", "Todo brilla... hasta que falla", ["Imagina una vivienda recién pintada donde", "todo parece ir bien, pero la caldera no se", "revisa hace años y nadie sabe dónde está", "la llave de paso general.", "", "En las empresas ocurre exactamente igual."]),
+        ("02 / LA DIFERENCIA", "Prisas de hoy vs Golpe de mañana", ["La deuda técnica ralentiza el trabajo diario.", "", "La deuda de resiliencia NO molesta hoy,", "pero hace que una avería pequeña se convierta", "en horas de parada el día de la crisis."]),
+        ("03 / DÓNDE SE ESCONDE", "6 señales de fragilidad oculta", ["1. Copias de seguridad sin probar", "2. Falta de simulacros de emergencia", "3. Enterarnos tarde (cuando avisa el cliente)", "4. Depender sin plan B de un proveedor", "5. Confiar en una sola persona clave", "6. No aplicar mejoras tras un susto"]),
+        ("04 / LA TRAMPA DEL NO LO SÉ", "Lo desconocido también cuenta", ["No saber cuándo se comprobó por última vez", "si tu respaldo funciona no es riesgo cero:", "es incertidumbre.", "", "Por eso la normativa europea DORA exige", "pruebas reales y no promesas en papel."]),
+        ("05 / BRÚJULA PRÁCTICA", "Resilience Debt Index (RDI)", ["Una propuesta experimental sencilla de 0 a 100", "basada en seis preguntas cotidianas para", "decidir qué tubería oculta revisar primero.", "", "Sin jerga innecesaria."]),
+        ("06 / CÓMO EMPEZAR", "Pasos realistas sin parar todo", ["• Elige un servicio importante este trimestre", "• Comprueba si sabes restaurar una copia", "• Verifica qué pasa si cae tu proveedor", "• Asegura guías para que 3 personas actúen"]),
+        ("07 / REFLEXIÓN", "¿Qué descubrirías mañana?", ["Prueba el chequeo rápido de 2 minutos", "(sin enviar ningún dato) y lee el artículo", "completo en:", "", "alexanderarmentia.com/blog/"])
     ]
     pages = []
     f_tag = font(FONT_MONO, 24)

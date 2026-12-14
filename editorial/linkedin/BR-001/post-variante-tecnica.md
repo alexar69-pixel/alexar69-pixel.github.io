@@ -1,14 +1,12 @@
-# Variante A — Profesional y Técnica
+# Variante A — Enfoque Profesional / Equipos
 
-¿Cómo se mide la fragilidad oculta de un sistema antes de que falle en producción?
+¿Alguna vez te has preguntado por qué un sistema que llevaba meses «todo en verde» tarda de repente horas en recuperarse cuando por fin tiene un fallo?
 
-En ingeniería de software sabemos cuantificar la deuda técnica en el repositorio, pero solemos carecer de un modelo para la **deuda de resiliencia**: el déficit acumulado en recuperación (RTO/RPO no verificados), observabilidad sin SLOs de negocio, ausencia de *Chaos Engineering* y dependencias sin *circuit breakers*.
+No suele ser mala suerte. Suele ser **deuda de resiliencia** acumulada: pequeños recortes de margen, simulacros pospuestos, copias de seguridad que nunca se restauraron y soluciones temporales que se quedaron años.
 
-En **BR-001 (Beyond Reliability)** presento la primera versión experimental del **Resilience Debt Index (RDI v1.0-exp)**, un índice compuesto (0–100) basado en seis dimensiones ortogonales con tratamiento explícito de datos desconocidos (penalización conservadora e Índice de Incertidumbre) y análisis de sensibilidad.
+En **BR-001 (Beyond Reliability)** explico de forma sencilla qué distingue esta deuda silenciosa de la deuda técnica habitual y comparto un chequeo experimental abierto (**RDI**) de seis preguntas cotidianas para ayudar a equipos técnicos y de negocio a hablar el mismo idioma.
 
-Es una herramienta experimental de priorización técnica —no una predicción determinista de incidentes— que podéis probar localmente en el navegador sin enviar datos externos.
-
-Léelo y prueba la calculadora aquí:
+Puedes leerlo y probar el chequeo local aquí:
 https://alexanderarmentia.com/blog/posts/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.html?utm_source=linkedin&utm_medium=organic_social&utm_campaign=beyond_reliability&utm_content=br_001_tech
 
-#SiteReliabilityEngineering #SRE #ChaosEngineering #Observability #ResilienceEngineering
+#Resiliencia #Tecnologia #GestionDeRiesgos #SRE #DORA

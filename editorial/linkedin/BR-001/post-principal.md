@@ -1,19 +1,18 @@
-# Publicación Principal Recomendada (Variante B — Estratégica y Reflexiva)
+# Publicación Principal Recomendada (Para cualquier profesional, sin jerga)
 
-Todas las organizaciones conocen su deuda técnica. Casi ninguna contabiliza su **deuda de resiliencia**.
+Imagina una casa recién pintada donde todas las luces encienden y el agua sale con fuerza. Desde fuera parece impecable. Pero detrás de la cocina hay una tubería que gotea en silencio, la caldera lleva cuatro años sin revisarse y solo una persona recuerda dónde está la llave de paso general.
 
-Un sistema puede desplegar cambios cada semana y mostrar todos sus paneles en verde durante meses mientras acumula, en silencio, un déficit crítico: planes de recuperación sin probar bajo carga real, márgenes de reserva recortados, dependencias acopladas sin aislamiento y conocimiento concentrado en una sola persona.
+En muchas empresas pasa exactamente lo mismo con su tecnología.
 
-El problema de la deuda de resiliencia es que no se paga poco a poco en cada sprint. Permanece invisible durante la operación normal y cobra su interés de golpe durante una crisis, en forma de fallo en cascada o de MTTR disparado.
+Que hoy no haya fallado nada no significa que todo esté a salvo. A veces solo significa que aún no ha llegado la avería que destapa todas las copias de seguridad sin probar, los proveedores de los que dependemos sin plan B y las tareas que solo una persona sabe resolver.
 
-En el primer episodio de la serie **Beyond Reliability (BR-001)** analizo:
-- Qué diferencia la deuda de resiliencia de la deuda técnica clásica.
-- Qué exigen hoy marcos como **Google SRE** (Error Budgets), **NIST SP 800-160** y el **Reglamento europeo DORA**.
-- Una propuesta experimental abierta para priorizarla: el **Resilience Debt Index (RDI v1.0-exp)**, junto con una calculadora local sin envío de datos.
+A ese riesgo oculto que vamos aplazando para «más adelante» lo llamo **deuda de resiliencia**.
 
-¿Dónde creéis que se esconde hoy la mayor deuda de resiliencia en vuestras organizaciones: en la recuperación, en las pruebas o en las dependencias de terceros?
+En el primer episodio de **Beyond Reliability** lo explico sin tecnicismos, con una historia cotidiana y un chequeo rápido de 2 minutos para ver dónde suele esconderse este problema en cualquier organización.
 
-Artículo completo y calculadora experimental:
+Si mañana fallara el servicio más importante de tu empresa, ¿qué descubrirías primero: una copia que nadie había probado o una tarea urgente que solo una persona sabía hacer?
+
+Léelo aquí:
 https://alexanderarmentia.com/blog/posts/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.html?utm_source=linkedin&utm_medium=organic_social&utm_campaign=beyond_reliability&utm_content=br_001_main
 
-#OperationalResilience #SRE #ReliabilityManagement #DORA #IncidentManagement
+#Liderazgo #GestionDeCrisis #Resiliencia #ContinuidadDeNegocio #Tecnologia

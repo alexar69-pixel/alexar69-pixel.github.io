@@ -18,13 +18,13 @@
     <link rel="stylesheet" href="/blog/blog.css" />
     <meta name="theme-color" content="#0d0d14" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <meta name="description" content="Todas las organizaciones conocen la deuda técnica, pero ¿cuántas conocen su deuda de resiliencia? Investigación desde Google SRE, NIST SP 800-160 y DORA, junto con la propuesta experimental RDI v1.0-exp y calculadora interactiva local." />
+    <meta name="description" content="Como una casa recién pintada que oculta una tubería rota: por qué que todo funcione hoy no significa que tu empresa esté preparada para cuando algo falle. Incluye un chequeo rápido de 2 minutos." />
     <meta name="keywords" content="beyond reliability, deuda de resiliencia, rdi, sre, dora, resiliencia operativa, error budget, incident management, Alexander Armentia, SRE, Resiliencia, Incident Management, BBVA, Alta Disponibilidad" />
     <meta name="author" content="Alexander Armentia Bravo" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://alexanderarmentia.com/blog/posts/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.html" />
     <meta property="og:title" content="La deuda de resiliencia: el riesgo que nadie contabiliza | Alexander Armentia" />
-    <meta property="og:description" content="Todas las organizaciones conocen la deuda técnica, pero ¿cuántas conocen su deuda de resiliencia? Investigación desde Google SRE, NIST SP 800-160 y DORA, junto con la propuesta experimental RDI v1.0-exp y calculadora interactiva local." />
+    <meta property="og:description" content="Como una casa recién pintada que oculta una tubería rota: por qué que todo funcione hoy no significa que tu empresa esté preparada para cuando algo falle. Incluye un chequeo rápido de 2 minutos." />
     <meta property="og:image" content="https://alexanderarmentia.com/blog/assets/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.png" />
     <meta property="og:image:width" content="1376" />
     <meta property="og:image:height" content="768" />
@@ -38,7 +38,7 @@
     <meta property="article:section" content="Technology &amp; Resilience" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="La deuda de resiliencia: el riesgo que nadie contabiliza | Alexander Armentia" />
-    <meta name="twitter:description" content="Todas las organizaciones conocen la deuda técnica, pero ¿cuántas conocen su deuda de resiliencia? Investigación desde Google SRE, NIST SP 800-160 y DORA, junto con la propuesta experimental RDI v1.0-exp y calculadora interactiva local." />
+    <meta name="twitter:description" content="Como una casa recién pintada que oculta una tubería rota: por qué que todo funcione hoy no significa que tu empresa esté preparada para cuando algo falle. Incluye un chequeo rápido de 2 minutos." />
     <meta name="twitter:image" content="https://alexanderarmentia.com/blog/assets/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.png" />
     <meta name="twitter:label1" content="Escrito por" />
     <meta name="twitter:data1" content="Alexander Armentia" />
@@ -55,7 +55,7 @@
             "@id": "https://alexanderarmentia.com/blog/#blog"
           },
           "headline": "La deuda de resiliencia: el riesgo que nadie contabiliza",
-          "description": "Todas las organizaciones conocen la deuda técnica, pero ¿cuántas conocen su deuda de resiliencia? Investigación desde Google SRE, NIST SP 800-160 y DORA, junto con la propuesta experimental RDI v1.0-exp y calculadora interactiva local.",
+          "description": "Como una casa recién pintada que oculta una tubería rota: por qué que todo funcione hoy no significa que tu empresa esté preparada para cuando algo falle. Incluye un chequeo rápido de 2 minutos.",
           "image": {
             "@type": "ImageObject",
             "url": "https://alexanderarmentia.com/blog/assets/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.png",
@@ -177,268 +177,108 @@
     <span style="color:var(--td);">|</span>
     <span class="mono" style="color:#fff; font-size:0.78rem;">EPISODIO BR-001</span>
     <span style="color:var(--td);">|</span>
-    <span class="mono" style="color:var(--tm); font-size:0.78rem;">Lectura estimada: 10 min</span>
-    <span style="color:var(--td);">|</span>
-    <span class="mono" style="color:#38bdf8; font-size:0.78rem;">Propuesta: RDI v1.0-exp</span>
+    <span class="mono" style="color:var(--tm); font-size:0.78rem;">Lectura: 5 min</span>
 </div>
 
-<p><img src="/blog/assets/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.png" alt="Ilustración editorial conceptual: infraestructura tecnológica sólida en la superficie con grietas de deuda de resiliencia estructural en el subsuelo" loading="lazy" /></p>
-<p class="mono" style="font-size:0.75rem; color:var(--td); margin-top:-1.25rem; margin-bottom:1.75rem;">// Ilustración editorial conceptual (serie Beyond Reliability · BR-001). Por Alexander Armentia.</p>
+<p><img src="/blog/assets/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.png" alt="Ilustración editorial conceptual: edificio moderno impecable en la superficie con grietas ocultas bajo el suelo" loading="lazy" /></p>
+<p class="mono" style="font-size:0.75rem; color:var(--td); margin-top:-1.25rem; margin-bottom:1.75rem;">// Ilustración editorial conceptual (Beyond Reliability · BR-001). Por Alexander Armentia.</p>
 
-<p class="lead" style="font-size: 1.15rem; color: var(--t); font-weight: 500; line-height: 1.72; margin-bottom: 1.75rem;">
-    <strong>Imagina un edificio de oficinas recién inaugurado.</strong> La fachada brilla, los ascensores suben rápido y nadie se ha quejado nunca. Sin embargo, los extintores llevan dos años caducados, la salida de emergencia está bloqueada con cajas y solo una persona en toda la empresa sabe dónde está la llave general de la luz. Mientras no haya un incendio, todo parece perfecto. En tecnología, a ese peligro silencioso lo llamamos <strong>deuda de resiliencia</strong>.
+<p class="lead" style="font-size: 1.15rem; color: var(--t); font-weight: 500; line-height: 1.75; margin-bottom: 1.75rem;">
+    <strong>Todas las empresas conocen el coste de hacer las cosas con prisas. Lo que casi ninguna contabiliza es cuánto le costará el día en que algo falle y descubra que tampoco había revisado sus salidas de emergencia.</strong>
 </p>
 
-<div class="card-inner cyan-border" style="margin: 1.5rem 0 2rem; padding: 1.25rem; background: rgba(56, 189, 248, 0.06); border-left: 3px solid #38bdf8; border-radius: 0 10px 10px 0;">
-    <strong style="color: #38bdf8; display: block; margin-bottom: 0.35rem;">// EN POCAS PALABRAS (SIN TECNICISMOS):</strong>
-    <p style="margin: 0; font-size: 0.96rem; color: var(--t);">Que tus sistemas no se hayan caído en los últimos seis meses no significa que estén a salvo. A veces simplemente significa que aún no ha llegado el problema que destapa todas las soluciones provisionales, copias de seguridad sin probar y dependencias ocultas que fuiste dejando para «más adelante».</p>
-</div>
+<h2>La casa recién pintada que oculta una tubería rota</h2>
 
-<!-- ÍNDICE DE CONTENIDOS -->
-<nav aria-label="Índice de contenidos" style="margin:2rem 0; padding:1.25rem 1.5rem; background:rgba(15,23,42,0.7); border:1px solid rgba(56,189,248,0.2); border-radius:12px;">
-    <span class="mono" style="color:#38bdf8; font-size:0.78rem; display:block; margin-bottom:0.75rem; font-weight:700;">// QUÉ VAS A ENCONTRAR EN ESTE ARTÍCULO</span>
-    <ol style="margin:0; padding-left:1.25rem; font-size:0.92rem; line-height:1.75; color:var(--tm);">
-        <li><a href="#que-es-deuda-resiliencia" style="color:var(--t); text-decoration:none;">Qué es la deuda de resiliencia (y en qué se distingue de la deuda técnica)</a></li>
-        <li><a href="#como-se-acumula" style="color:var(--t); text-decoration:none;">Cómo se acumula sin que nadie se dé cuenta</a></li>
-        <li><a href="#marco-regulatorio" style="color:var(--t); text-decoration:none;">Por qué los reguladores y grandes tecnológicas ya exigen medirla</a></li>
-        <li><a href="#propuesta-rdi" style="color:var(--t); text-decoration:none;">Cómo priorizarla: propuesta experimental RDI (de 0 a 100)</a></li>
-        <li><a href="#simulacion-acumulacion" style="color:var(--t); text-decoration:none;">Por qué el golpe llega de repente (ejemplo simulado)</a></li>
-        <li><a href="#calculadora-rdi" style="color:var(--t); text-decoration:none;">Calculadora interactiva para probar en tu equipo</a></li>
-        <li><a href="#roles-reduccion" style="color:var(--t); text-decoration:none;">Quién debe hacerse cargo y cómo empezar a reducirla</a></li>
-        <li><a href="#bibliografia" style="color:var(--t); text-decoration:none;">Fuentes consultadas y artículos relacionados</a></li>
-    </ol>
-</nav>
+<p>Piensa en una vivienda en la que aparentemente todo funciona bien. Las paredes están recién pintadas, las luces se encienden al instante y el agua sale con fuerza cuando abres el grifo. Desde fuera, nadie diría que esa casa tiene un problema.</p>
 
-<h2 id="que-es-deuda-resiliencia">1. Qué es la deuda de resiliencia (y en qué se distingue de la deuda técnica)</h2>
+<p>Sin embargo, detrás del azulejo de la cocina hay una tubería que lleva meses perdiendo una gota cada hora. La caldera no ha pasado una revisión en cuatro años porque «nunca ha dado guerra». Y si mañana hubiera una fuga grave, solo una persona de la familia recuerda en qué armario quedó escondida la llave de paso general.</p>
 
-<p>En cualquier empresa tecnológica se habla a menudo de <strong>deuda técnica</strong>. El término lo acuñó el programador Ward Cunningham en 1992 para explicar a los directivos algo muy intuitivo: si entregas un programa con prisas y atajos para llegar a tiempo a una fecha comercial, ahorrarás tiempo hoy, pero pagarás un «interés» mañana cada vez que quieras añadir una función nueva, porque el código será más difícil de tocar.</p>
+<p>Mientras no ocurra nada extraordinario, la vivienda parece perfecta. El problema es que esa tranquilidad es prestada. Cada mes que pasa sin revisar la caldera o sin despejar la llave de paso no ahorra un problema: lo aplaza y lo encarece para el día en que llegue una helada fuerte.</p>
 
-<p>La <strong>deuda de resiliencia</strong> funciona con la misma lógica financiera de pedir prestado al futuro, pero afecta a algo distinto: <strong>la capacidad de la empresa para aguantar un golpe y recuperarse rápido cuando algo sale mal</strong>.</p>
+<p>En las empresas y en los sistemas tecnológicos ocurre exactamente lo mismo. A esa acumulación silenciosa de pequeños descuidos que no impiden trabajar hoy, pero comprometen nuestra capacidad de aguantar un golpe mañana, la llamamos <strong>deuda de resiliencia</strong>.</p>
 
-<p>Puedes tener una aplicación moderna, limpia y rapidísima en el día a día (baja deuda técnica) y, al mismo tiempo, arrastrar una enorme deuda de resiliencia porque:</p>
-<ul>
-    <li>Nunca has probado si tus copias de seguridad realmente sirven para restaurar el sistema entero.</li>
-    <li>Si cae un proveedor externo clave, tu web se queda bloqueada por completo en lugar de seguir funcionando con funciones básicas.</li>
-    <li>Solo una persona en la plantilla sabe cómo reiniciar un servidor crítico a las tres de la madrugada.</li>
-</ul>
+<h2>Por qué no es lo mismo que trabajar con prisas</h2>
 
-<!-- DIAGRAMA SVG 1: SUPERFICIE VS SUBSUELO -->
-<figure style="margin:2.25rem 0; padding:1.5rem; background:rgba(7,11,24,0.85); border:1px solid rgba(56,189,248,0.25); border-radius:12px;">
-    <figcaption class="mono" style="color:#38bdf8; font-size:0.78rem; margin-bottom:1rem;">// FIGURA 1 · LO QUE VEN LOS PANELES VS LO QUE OCURRE DEBAJO</figcaption>
-    <svg viewBox="0 0 820 340" role="img" aria-label="Diagrama conceptual: arriba operación normal en verde, abajo deuda de resiliencia acumulada" style="width:100%; height:auto; display:block;">
-        <rect x="0" y="0" width="820" height="145" rx="8" fill="#0b1528" stroke="#38bdf8" stroke-opacity="0.35"/>
-        <text x="24" y="32" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="bold">LO QUE SE VE EN LA SUPERFICIE (TODO EN VERDE)</text>
-        <rect x="24" y="52" width="180" height="70" rx="6" fill="#102542" stroke="#22c55e"/>
-        <text x="40" y="82" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">Servicio funcionando</text>
-        <text x="40" y="104" fill="#86efac" font-family="monospace" font-size="11">Sin caídas recientes</text>
-        <rect x="224" y="52" width="180" height="70" rx="6" fill="#102542" stroke="#22c55e"/>
-        <text x="240" y="82" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">Entregas rápidas</text>
-        <text x="240" y="104" fill="#86efac" font-family="monospace" font-size="11">Nuevas funciones cada semana</text>
-        <rect x="424" y="52" width="180" height="70" rx="6" fill="#102542" stroke="#22c55e"/>
-        <text x="440" y="82" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">Costes ajustados</text>
-        <text x="440" y="104" fill="#86efac" font-family="monospace" font-size="11">Sin "gastos extra" de respaldo</text>
-        <rect x="624" y="52" width="172" height="70" rx="6" fill="#102542" stroke="#38bdf8"/>
-        <text x="640" y="82" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">Sensación general</text>
-        <text x="640" y="104" fill="#bae6fd" font-family="monospace" font-size="11">"Todo va sobre ruedas"</text>
+<p>En tecnología se habla mucho de la «deuda técnica», una idea que el programador Ward Cunningham propuso en 1992. Cuando un equipo saca un proyecto con prisas para llegar a una fecha comercial, gana tiempo ese día, pero deja piezas mal encajadas. A partir de ese momento, cada cambio futuro cuesta más tiempo y dinero. Es una deuda que se nota casi a diario.</p>
 
-        <line x1="0" y1="162" x2="820" y2="162" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,4"/>
-        <text x="24" y="157" fill="#94a3b8" font-family="monospace" font-size="11">LO QUE QUEDA OCULTO HASTA EL DÍA DE LA AVERÍA</text>
+<p>La deuda de resiliencia es más traicionera porque <strong>no molesta en el día a día</strong>. Una aplicación puede ser rápida, moderna y muy fácil de actualizar, y al mismo tiempo ser extremadamente frágil si ocurre algo fuera de lo habitual.</p>
 
-        <rect x="0" y="176" width="820" height="164" rx="8" fill="#160f1a" stroke="#f97316" stroke-opacity="0.45"/>
-        <text x="24" y="204" fill="#f97316" font-family="monospace" font-size="13" font-weight="bold">DEUDA DE RESILIENCIA ACUMULADA EN SILENCIO</text>
-        <rect x="24" y="222" width="180" height="96" rx="6" fill="#23141f" stroke="#ef4444"/>
-        <text x="38" y="248" fill="#fca5a5" font-family="sans-serif" font-size="12" font-weight="bold">Copias sin probar</text>
-        <text x="38" y="270" fill="#cbd5e1" font-family="sans-serif" font-size="11">Nadie ha comprobado cuánto</text>
-        <text x="38" y="290" fill="#cbd5e1" font-family="sans-serif" font-size="11">se tarda en restaurarlas</text>
-        <rect x="224" y="222" width="180" height="96" rx="6" fill="#23141f" stroke="#f59e0b"/>
-        <text x="238" y="248" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="bold">Efecto dominó</text>
-        <text x="238" y="270" fill="#cbd5e1" font-family="sans-serif" font-size="11">Si falla un proveedor, se</text>
-        <text x="238" y="290" fill="#cbd5e1" font-family="sans-serif" font-size="11">arrastra a toda la empresa</text>
-        <rect x="424" y="222" width="180" height="96" rx="6" fill="#23141f" stroke="#f59e0b"/>
-        <text x="438" y="248" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="bold">Dependencia humana</text>
-        <text x="438" y="270" fill="#cbd5e1" font-family="sans-serif" font-size="11">Solo 1 persona sabe cómo</text>
-        <text x="438" y="290" fill="#cbd5e1" font-family="sans-serif" font-size="11">arreglarlo manualmente</text>
-        <rect x="624" y="222" width="172" height="96" rx="6" fill="#23141f" stroke="#ef4444"/>
-        <text x="638" y="248" fill="#fca5a5" font-family="sans-serif" font-size="12" font-weight="bold">Mejoras aparcadas</text>
-        <text x="638" y="270" fill="#cbd5e1" font-family="sans-serif" font-size="11">Fallos pasados cuyas</text>
-        <text x="638" y="290" fill="#cbd5e1" font-family="sans-serif" font-size="11">soluciones se pospusieron</text>
+<p>Puedes tener un negocio digital funcionando sin quejas durante todo el año mientras, por debajo, nadie ha comprobado si las copias de seguridad sirven de verdad, si un fallo de un proveedor externo bloquearía también tus cobros, o si todo depende de que un único empleado esté localizable el día que estalle una avería.</p>
+
+<!-- DIAGRAMA SENCILLO NIVEL 2 -->
+<figure style="margin:2rem 0; padding:1.35rem; background:rgba(7,11,24,0.85); border:1px solid rgba(56,189,248,0.25); border-radius:12px;">
+    <figcaption class="mono" style="color:#38bdf8; font-size:0.78rem; margin-bottom:0.9rem;">// LO QUE VES HOY VS LO QUE DESCUBRES EL DÍA DE LA CRISIS</figcaption>
+    <svg viewBox="0 0 800 250" role="img" aria-label="Comparación sencilla entre lo visible en un día normal y la deuda oculta bajo la superficie" style="width:100%; height:auto; display:block;">
+        <rect x="10" y="10" width="375" height="230" rx="10" fill="#0b1528" stroke="#22c55e" stroke-opacity="0.7"/>
+        <text x="30" y="42" fill="#86efac" font-family="sans-serif" font-size="15" font-weight="bold">En un martes cualquiera (Todo en verde)</text>
+        <text x="30" y="78" fill="#e2e8f0" font-family="sans-serif" font-size="13">✓ Los clientes entran y operan con normalidad</text>
+        <text x="30" y="112" fill="#e2e8f0" font-family="sans-serif" font-size="13">✓ Los paneles de control no muestran alertas</text>
+        <text x="30" y="146" fill="#e2e8f0" font-family="sans-serif" font-size="13">✓ El equipo lanza novedades cada semana</text>
+        <text x="30" y="180" fill="#e2e8f0" font-family="sans-serif" font-size="13">✓ Se ahorró dinero quitando sistemas de reserva</text>
+        <text x="30" y="218" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="bold">Sensación: «Nuestro sistema es muy fiable»</text>
+
+        <rect x="415" y="10" width="375" height="230" rx="10" fill="#1a1118" stroke="#f97316" stroke-opacity="0.7"/>
+        <text x="435" y="42" fill="#fdba74" font-family="sans-serif" font-size="15" font-weight="bold">El día que algo falla (La factura de golpe)</text>
+        <text x="435" y="78" fill="#e2e8f0" font-family="sans-serif" font-size="13">✕ Nadie probó si la copia de seguridad restauraba</text>
+        <text x="435" y="112" fill="#e2e8f0" font-family="sans-serif" font-size="13">✕ La caída de un proveedor paraliza todo el negocio</text>
+        <text x="435" y="146" fill="#e2e8f0" font-family="sans-serif" font-size="13">✕ La única persona que sabía arreglarlo está de viaje</text>
+        <text x="435" y="180" fill="#e2e8f0" font-family="sans-serif" font-size="13">✕ No había alertas: nos enteramos por las quejas</text>
+        <text x="435" y="218" fill="#fca5a5" font-family="sans-serif" font-size="12" font-weight="bold">Realidad: horas de parada y pérdida de confianza</text>
     </svg>
 </figure>
 
-<div style="overflow-x: auto; margin: 2rem 0;">
-    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; background: rgba(15, 23, 42, 0.7); border-radius: 10px; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.2);">
-        <thead>
-            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.15); background: rgba(56, 189, 248, 0.08);">
-                <th style="padding: 1rem; color: #38bdf8; font-family: var(--mono); font-size: 0.8rem;">EN QUÉ SE DIFERENCIAN</th>
-                <th style="padding: 1rem; color: #fff; font-weight: 700;">DEUDA TÉCNICA</th>
-                <th style="padding: 1rem; color: #fff; font-weight: 700;">DEUDA DE RESILIENCIA</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
-                <td style="padding: 1rem; font-weight: 600; color: #fff;">Dónde está el problema</td>
-                <td style="padding: 1rem; color: var(--tm);">En cómo está escrito el programa por dentro.</td>
-                <td style="padding: 1rem; color: var(--tm);">En cómo está preparada la empresa para resistir y recuperarse de una avería o ciberataque.</td>
-            </tr>
-            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
-                <td style="padding: 1rem; font-weight: 600; color: #fff;">Cuándo se nota</td>
-                <td style="padding: 1rem; color: var(--tm);">Todos los días: los equipos tardan más en sacar nuevas funciones.</td>
-                <td style="padding: 1rem; color: var(--tm);">Solo el día del desastre: cuando ocurre un pico extremo o cae una pieza clave.</td>
-            </tr>
-            <tr>
-                <td style="padding: 1rem; font-weight: 600; color: #fff;">Cuál es el precio</td>
-                <td style="padding: 1rem; color: var(--tm);">Proyectos más lentos y más pequeños errores cotidianos.</td>
-                <td style="padding: 1rem; color: var(--tm);">Horas o días sin servicio, pérdida de clientes, multas y daño reputacional.</td>
-            </tr>
-        </tbody>
-    </table>
-</div>
+<h2>Cómo se fabrica una fragilidad sin que nadie tenga mala intención</h2>
 
-<h2 id="como-se-acumula">2. Cómo se acumula sin que nadie se dé cuenta</h2>
+<p>Nadie se levanta por la mañana queriendo construir una empresa frágil. La deuda de resiliencia casi siempre nace de decisiones pequeñas y razonables tomadas bajo presión de tiempo o de presupuesto.</p>
 
-<p>La deuda de resiliencia casi nunca aparece por mala fe. Nace de decisiones comprensibles en el día a día cuando hay prisa por vender o presión por recortar gastos:</p>
+<p>Ocurre cuando posponemos un simulacro de emergencia porque este mes hay mucho trabajo. Ocurre cuando quitamos un servidor de respaldo para reducir la factura mensual, convencidos de que el principal casi nunca falla. Ocurre cuando un incidente se resuelve gracias a que un veterano del equipo recuerda un truco de memoria, y al día siguiente todo el mundo sigue adelante sin dejarlo escrito ni automatizado.</p>
 
-<ul>
-    <li><strong>Planes de emergencia que envejecen en un cajón:</strong> Un plan de recuperación probado hace dos años puede no servir de nada hoy si entretanto se han cambiado servidores, contraseñas o proveedores.</li>
-    <li><strong>Recortar el margen de seguridad para ahorrar:</strong> Quitar servidores de reserva ahorra dinero cada mes, hasta que falla el servidor principal y no hay donde absorber la carga.</li>
-    <li><strong>Confiar en los «héroes» de la oficina:</strong> Cuando una incidencia grave se resuelve porque alguien con mucha experiencia recuerda un truco de memoria, la empresa cree que está segura, pero en realidad depende de que esa persona no esté de vacaciones o enferma.</li>
-    <li><strong>Soluciones temporales que se quedan para siempre:</strong> El clásico «lo dejamos así sin respaldo este mes para llegar al lanzamiento y luego lo arreglamos» que acaba durando años.</li>
-</ul>
+<p>También pasa cuando un plan de recuperación que sí funcionaba hace dos años se queda en un cajón mientras la empresa cambia de herramientas, de contraseñas o de proveedores. Nadie rompe el plan a propósito; simplemente la realidad cambia más deprisa que las revisiones.</p>
 
-<h2 id="marco-regulatorio">3. Por qué los reguladores y grandes tecnológicas ya exigen medirla</h2>
+<h2>El día en que el problema deja de ser silencioso</h2>
 
-<p><strong>Hecho verificado:</strong> Hoy la resiliencia ha dejado de ser una buena intención para convertirse en un requisito medible y, en sectores como la banca, en una obligación legal:</p>
+<p>Lo engañoso de esta deuda es que no cobra intereses mensuales. Puedes acumularla durante trimestres enteros sin ver una sola señal roja en tus pantallas. Pero el día en que coincide un pico de clientes con la caída de un servicio externo, todas esas decisiones aplazadas aparecen juntas.</p>
 
-<ul>
-    <li><strong>La regla del «presupuesto de errores» (Google SRE):</strong> En su manual de ingeniería, Google popularizó el concepto de <em>Error Budget</em> (presupuesto de error). La idea es sencilla: ningún sistema es perfecto al 100%, así que negocio y tecnología pactan cuánto margen de fallo es aceptable al mes. Si ese margen se gasta por caídas o sustos, se frena el lanzamiento de novedades y todo el equipo se dedica a reforzar la estabilidad.</li>
-    <li><strong>Asumir que el fallo ocurrirá (NIST SP 800-160):</strong> El estándar de ingeniería estadounidense parte de una premisa realista: ninguna defensa es impenetrable. Por eso exige diseñar los sistemas para <em>anticipar, aguantar, recuperarse y adaptarse</em>, aislando las piezas para que un problema pequeño no tumbe todo el edificio.</li>
-    <li><strong>La ley europea DORA (Reglamento UE 2022/2554):</strong> En Europa, la normativa DORA obliga a bancos, aseguradoras y sus proveedores tecnológicos críticos a realizar pruebas reales de resistencia cada año (y simulacros avanzados de ataque al menos cada tres años), además de controlar estrechamente el riesgo de depender demasiado de un único proveedor externo.</li>
-</ul>
+<p>En lugar de resolver una avería pequeña en diez minutos, los equipos tardan horas en entender qué ha pasado porque no tenían avisos claros. Cuando intentan activar el sistema de respaldo, descubren que no soporta el volumen actual de clientes. Y si alguien propone volver a la versión anterior, nadie recuerda los pasos exactos sin la ayuda del compañero que hoy está librando.</p>
 
-<h2 id="propuesta-rdi">4. Cómo priorizarla: propuesta experimental RDI (de 0 a 100)</h2>
+<p>Por eso, mirar solo si un servicio ha estado disponible los últimos meses es como juzgar la salud de un conductor mirando únicamente que hoy no ha tenido ningún accidente. No dice nada sobre cómo están sus frenos.</p>
 
-<div class="card-inner amber-border" style="margin: 1.75rem 0; padding: 1.25rem; background: rgba(245, 158, 11, 0.06); border-left: 3px solid #f59e0b; border-radius: 0 10px 10px 0;">
-    <strong style="color: #f59e0b; display: block; margin-bottom: 0.35rem;">// ACLARACIÓN HONESTA: QUÉ ES Y QUÉ NO ES EL RDI</strong>
-    <p style="margin: 0; font-size: 0.94rem; color: var(--t);">El <strong>Resilience Debt Index (RDI v1.0-exp)</strong> es una propuesta experimental y abierta para ayudar a los equipos a decidir por dónde empezar a arreglar debilidades. No es un estándar oficial, no sustituye una auditoría legal ni predice en qué fecha va a fallar un sistema.</p>
-</div>
+<p>Precisamente por ese riesgo invisible, tanto las grandes empresas tecnológicas como las leyes europeas han empezado a exigir pruebas reales. En Europa, la normativa financiera conocida como DORA obliga a bancos y proveedores críticos a comprobar periódicamente con ensayos reales que pueden resistir y recuperarse de un fallo grave, sin conformarse con promesas sobre el papel.</p>
 
-<p>Para no perderse en decenas de listas técnicas, el modelo RDI agrupa el problema en <strong>seis preguntas claras</strong> que cualquier responsable técnico o de negocio puede entender. Cada una se puntúa de <code>0</code> (lo tenemos totalmente controlado y probado) a <code>100</code> (estamos expuestos y sin red de seguridad):</p>
+<h2>Una brújula sencilla: ¿dónde está tu mayor deuda oculta?</h2>
 
-<div style="overflow-x: auto; margin: 2rem 0;">
-    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; background: rgba(15, 23, 42, 0.7); border-radius: 10px; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.2);">
-        <thead>
-            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.15); background: rgba(56, 189, 248, 0.08);">
-                <th style="padding: 0.9rem; color: #38bdf8; font-family: var(--mono); font-size: 0.78rem;">ÁREA EVALUADA</th>
-                <th style="padding: 0.9rem; color: #fff;">PESO</th>
-                <th style="padding: 0.9rem; color: #fff;">LA PREGUNTA CLAVE EN LENGUAJE LLANO</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
-                <td style="padding: 0.9rem; font-weight: 600; color: #fff;">1. Capacidad de Recuperación</td>
-                <td style="padding: 0.9rem; color: #38bdf8; font-family: var(--mono);">22%</td>
-                <td style="padding: 0.9rem; color: var(--tm);">Si todo cae ahora mismo, ¿sabemos restaurar copias y volver atrás rápido porque lo hemos probado hace poco? (Pesa más porque decide cuánto dura una crisis).</td>
-            </tr>
-            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
-                <td style="padding: 0.9rem; font-weight: 600; color: #fff;">2. Simulacros y Pruebas de Fallo</td>
-                <td style="padding: 0.9rem; color: #38bdf8; font-family: var(--mono);">18%</td>
-                <td style="padding: 0.9rem; color: var(--tm);">¿Ensayamos averías controladas de vez en cuando (simulacros) o esperamos a que ocurran en la vida real con clientes dentro?</td>
-            </tr>
-            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
-                <td style="padding: 0.9rem; font-weight: 600; color: #fff;">3. Visibilidad y Alertas</td>
-                <td style="padding: 0.9rem; color: #38bdf8; font-family: var(--mono);">16%</td>
-                <td style="padding: 0.9rem; color: var(--tm);">Cuando algo se rompe, ¿nos enteramos en segundos por nuestros propios avisos o nos avisan los clientes enfadados por teléfono?</td>
-            </tr>
-            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
-                <td style="padding: 0.9rem; font-weight: 600; color: #fff;">4. Dependencias Externas</td>
-                <td style="padding: 0.9rem; color: #38bdf8; font-family: var(--mono);">16%</td>
-                <td style="padding: 0.9rem; color: var(--tm);">Si falla un proveedor o una pieza secundaria, ¿podemos aislar el problema o se cae toda la empresa en bloque?</td>
-            </tr>
-            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
-                <td style="padding: 0.9rem; font-weight: 600; color: #fff;">5. Factor Humano y Guías</td>
-                <td style="padding: 0.9rem; color: #38bdf8; font-family: var(--mono);">14%</td>
-                <td style="padding: 0.9rem; color: var(--tm);">¿Cualquier persona de guardia puede seguir una guía clara para arreglarlo o dependemos de una única persona insustituible?</td>
-            </tr>
-            <tr>
-                <td style="padding: 0.9rem; font-weight: 600; color: #fff;">6. Cierre de Lecciones Aprendidas</td>
-                <td style="padding: 0.9rem; color: #38bdf8; font-family: var(--mono);">14%</td>
-                <td style="padding: 0.9rem; color: var(--tm);">Cuando ocurre un fallo, ¿cerramos de verdad las mejoras acordadas o vuelven a caer en el olvido dos semanas después?</td>
-            </tr>
-        </tbody>
-    </table>
-</div>
+<p>Para ayudar a equipos técnicos y responsables de negocio a hablar el mismo idioma sin perderse en informes interminables, he trabajado en una propuesta experimental sencilla llamada <strong>Resilience Debt Index</strong> (Índice de Deuda de Resiliencia). No es una certificación oficial ni una bola de cristal para adivinar el futuro: es simplemente una brújula de 0 a 100 para saber por dónde empezar a ordenar la casa.</p>
 
-<p><strong>Qué pasa cuando no sabemos el dato:</strong> En muchas empresas, al preguntar cuándo se probó por última vez una copia de seguridad, nadie lo sabe. Poner un «cero» ahí sería engañarse. Por eso, si marcas un área como <em>Desconocida</em>, el modelo le asigna por precaución una puntuación alta (<code>75/100</code>) y muestra un porcentaje de incertidumbre para recordar qué falta por comprobar.</p>
+<p>La idea se resume en seis preguntas cotidianas que cualquier responsable debería poder responder con honestidad:</p>
 
-<details style="margin:1.5rem 0; padding:1rem 1.25rem; background:rgba(15,23,42,0.65); border:1px solid rgba(56,189,248,0.25); border-radius:10px;">
-    <summary class="mono" style="cursor:pointer; color:#38bdf8; font-size:0.84rem; font-weight:700;">+ Ver detalle técnico y fórmula matemática (para especialistas SRE)</summary>
-    <div style="margin-top:1rem; font-size:0.9rem; color:var(--tm); line-height:1.65;">
-        <p>El índice compuesto se calcula como suma ponderada de las seis dimensiones ortogonales:</p>
-        <pre><code>RDI = (0.22 × D_rec) + (0.18 × D_pru) + (0.16 × D_obs) + (0.16 × D_dep) + (0.14 × D_hum) + (0.14 × D_gob)</code></pre>
-        <p><strong>Sensibilidad:</strong> Una variación de ±15 puntos en la dimensión de mayor peso (<code>D_rec</code>, 22%) desplaza el RDI global en ±3,3 puntos. Desconocer dos dimensiones centrales introduce hasta un 40% de incertidumbre en la lectura. La escala es ordinal/compuesta para priorización de backlog.</p>
-    </div>
-</details>
+<p><strong>1. ¿Sabemos recuperarnos?</strong> Si todo se apagara ahora mismo, ¿hemos comprobado hace poco que sabemos restaurar nuestras copias y volver atrás sin perder datos?</p>
 
-<h2 id="simulacion-acumulacion">5. Por qué el golpe llega de repente (ejemplo simulado)</h2>
+<p><strong>2. ¿Hacemos simulacros?</strong> ¿Ensayamos fallos controlados de vez en cuando para ver cómo respondemos, o esperamos a que la primera prueba sea una crisis real con clientes esperando?</p>
 
-<p><em>Nota:</em> El siguiente gráfico es una <strong>simulación ilustrativa</strong> para explicar cómo funciona el problema; no son datos reales de ninguna compañía.</p>
+<p><strong>3. ¿Nos enteramos antes que el cliente?</strong> Cuando algo empieza a ir mal, ¿nos avisan nuestros propios controles en segundos o nos enteramos por redes sociales y llamadas de usuarios?</p>
 
-<!-- GRÁFICO SVG 2: SIMULACIÓN DE ACUMULACIÓN -->
-<figure style="margin:2.25rem 0; padding:1.5rem; background:rgba(7,11,24,0.85); border:1px solid rgba(56,189,248,0.25); border-radius:12px;">
-    <figcaption class="mono" style="color:#38bdf8; font-size:0.78rem; margin-bottom:1rem;">// FIGURA 2 · SIMULACIÓN ILUSTRATIVA: RIESGO QUE SUBE EN SILENCIO VS IMPACTO REPENTINO</figcaption>
-    <svg viewBox="0 0 820 300" role="img" aria-label="Gráfico simulado de acumulación de deuda de resiliencia a lo largo de 6 trimestres" style="width:100%; height:auto; display:block;">
-        <line x1="70" y1="40" x2="770" y2="40" stroke="#334155" stroke-dasharray="4,4"/>
-        <line x1="70" y1="95" x2="770" y2="95" stroke="#334155" stroke-dasharray="4,4"/>
-        <line x1="70" y1="150" x2="770" y2="150" stroke="#334155" stroke-dasharray="4,4"/>
-        <line x1="70" y1="205" x2="770" y2="205" stroke="#334155" stroke-dasharray="4,4"/>
-        <line x1="70" y1="255" x2="770" y2="255" stroke="#64748b"/>
-        <line x1="70" y1="30" x2="70" y2="255" stroke="#64748b"/>
+<p><strong>4. ¿Qué pasa si falla un proveedor?</strong> Si hoy deja de funcionar una herramienta externa que usamos, ¿podemos seguir operando aunque sea a medio gas, o nos quedamos totalmente bloqueados?</p>
 
-        <text x="20" y="45" fill="#94a3b8" font-family="monospace" font-size="11">100</text>
-        <text x="28" y="100" fill="#94a3b8" font-family="monospace" font-size="11">75</text>
-        <text x="28" y="155" fill="#94a3b8" font-family="monospace" font-size="11">50</text>
-        <text x="28" y="210" fill="#94a3b8" font-family="monospace" font-size="11">25</text>
-        <text x="36" y="260" fill="#94a3b8" font-family="monospace" font-size="11">0</text>
+<p><strong>5. ¿Dependemos de héroes?</strong> ¿Cualquier persona del equipo puede seguir una guía clara para resolver una urgencia, o todo descansa en la memoria de una o dos personas insustituibles?</p>
 
-        <text x="90" y="278" fill="#cbd5e1" font-family="monospace" font-size="11">Trim. 1</text>
-        <text x="215" y="278" fill="#cbd5e1" font-family="monospace" font-size="11">Trim. 2</text>
-        <text x="340" y="278" fill="#cbd5e1" font-family="monospace" font-size="11">Trim. 3</text>
-        <text x="465" y="278" fill="#cbd5e1" font-family="monospace" font-size="11">Trim. 4</text>
-        <text x="590" y="278" fill="#cbd5e1" font-family="monospace" font-size="11">Trim. 5</text>
-        <text x="705" y="278" fill="#fca5a5" font-family="monospace" font-size="11">Trim. 6 (Crisis)</text>
+<p><strong>6. ¿Cerramos lo que aprendemos?</strong> Después de un susto, ¿aplicamos de verdad las mejoras acordadas o vuelven a quedar aparcadas en cuanto vuelve la calma?</p>
 
-        <polyline fill="none" stroke="#38bdf8" stroke-width="3" points="110,215 235,195 360,170 485,142 610,115 735,92"/>
-        <circle cx="110" cy="215" r="5" fill="#38bdf8"/><circle cx="235" cy="195" r="5" fill="#38bdf8"/>
-        <circle cx="360" cy="170" r="5" fill="#38bdf8"/><circle cx="485" cy="142" r="5" fill="#38bdf8"/>
-        <circle cx="610" cy="115" r="5" fill="#38bdf8"/><circle cx="735" cy="92" r="5" fill="#38bdf8"/>
+<p>Y hay un detalle fundamental: cuando alguien responde <em>«no lo sé»</em> a una de estas preguntas, el riesgo no es cero. No saber cuándo se probó por última vez una copia de seguridad es, en sí mismo, una señal de alerta que conviene revisar cuanto antes.</p>
 
-        <polyline fill="none" stroke="#f97316" stroke-width="3" points="110,242 235,240 360,238 485,235 610,232 735,48"/>
-        <circle cx="110" cy="242" r="5" fill="#f97316"/><circle cx="235" cy="240" r="5" fill="#f97316"/>
-        <circle cx="360" cy="238" r="5" fill="#f97316"/><circle cx="485" cy="235" r="5" fill="#f97316"/>
-        <circle cx="610" cy="232" r="5" fill="#f97316"/><circle cx="735" cy="48" r="6" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+<h2 id="calculadora-rdi">Pruébalo en dos minutos: ¿cuánta deuda oculta tiene tu equipo?</h2>
 
-        <rect x="95" y="34" width="12" height="12" fill="#38bdf8"/>
-        <text x="115" y="45" fill="#e2e8f0" font-family="sans-serif" font-size="12">Deuda acumulada poco a poco (invisible)</text>
-        <rect x="395" y="34" width="12" height="12" fill="#f97316"/>
-        <text x="415" y="45" fill="#e2e8f0" font-family="sans-serif" font-size="12">Daño visible / Duración de la caída cuando estalla</text>
-    </svg>
-</figure>
+<p>Esta pequeña herramienta interactiva funciona <strong>solo en tu navegador</strong> (no guarda ni envía ningún dato fuera de tu pantalla). Te permite valorar esas seis preguntas de forma orientativa para ver qué área merece tu atención primero.</p>
 
-<p>Como muestra el dibujo, durante cinco trimestres seguidos parece que no pasa nada (la línea naranja está plana abajo), aunque el riesgo oculto (línea azul) no deja de crecer. Cuando finalmente llega un fallo serio en el sexto trimestre, la empresa paga de golpe toda la deuda acumulada.</p>
-
-<h2 id="calculadora-rdi">6. Calculadora interactiva para probar en tu equipo</h2>
-
-<p>Mueve los controles de abajo para hacer una prueba rápida de cómo está tu servicio. Todo se calcula <strong>en tu propio navegador</strong> (no se envía ningún dato fuera de tu ordenador).</p>
-
+<!-- NIVEL 2: CALCULADORA SENCILLA PARA NO EXPERTOS -->
 <div id="rdi-calculator" style="margin:2rem 0; padding:1.75rem; background:rgba(10,16,34,0.88); border:1px solid rgba(56,189,248,0.35); border-radius:14px;">
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.08);">
         <div>
-            <span class="mono" style="color:#38bdf8; font-size:0.76rem; font-weight:700;">// CALCULADORA RDI · VERSIÓN v1.0-exp</span>
-            <h3 style="margin:0.25rem 0 0; color:#fff; font-size:1.25rem;">¿Cuánta deuda de resiliencia acumula tu servicio?</h3>
+            <span class="mono" style="color:#38bdf8; font-size:0.76rem; font-weight:700;">// CHEQUEO RÁPIDO · PROPUESTA EXPERIMENTAL RDI</span>
+            <h3 style="margin:0.25rem 0 0; color:#fff; font-size:1.25rem;">¿Cómo de preparada está tu organización si mañana algo falla?</h3>
         </div>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button type="button" id="rdi-btn-example" class="btn btn-ghost" style="padding:0.45rem 0.9rem; font-size:0.78rem; border-color:rgba(56,189,248,0.4); color:#38bdf8;">Cargar ejemplo ficticio</button>
-            <button type="button" id="rdi-btn-reset" class="btn btn-ghost" style="padding:0.45rem 0.9rem; font-size:0.78rem; border-color:rgba(255,255,255,0.2); color:#cbd5e1;">Poner a cero</button>
+            <button type="button" id="rdi-btn-example" class="btn btn-ghost" style="padding:0.45rem 0.9rem; font-size:0.78rem; border-color:rgba(56,189,248,0.4); color:#38bdf8;">Ver ejemplo ficticio</button>
+            <button type="button" id="rdi-btn-reset" class="btn btn-ghost" style="padding:0.45rem 0.9rem; font-size:0.78rem; border-color:rgba(255,255,255,0.2); color:#cbd5e1;">Empezar de cero</button>
         </div>
     </div>
 
@@ -446,39 +286,39 @@
 
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; padding:1.25rem; background:rgba(3,7,18,0.75); border-radius:10px; border:1px solid rgba(255,255,255,0.08);">
         <div>
-            <span class="mono" style="font-size:0.75rem; color:var(--td);">RESULTADO ORIENTATIVO (0–100)</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--td);">NIVEL ORIENTATIVO DE DEUDA OCULTA (0–100)</span>
             <div style="display:flex; align-items:baseline; gap:0.75rem; margin:0.4rem 0;">
                 <span id="rdi-score" style="font-size:2.8rem; font-weight:800; color:#38bdf8; line-height:1;">0.0</span>
-                <span id="rdi-band" class="mono" style="font-size:0.85rem; padding:0.2rem 0.6rem; border-radius:6px; background:rgba(56,189,248,0.15); color:#38bdf8;">BAJA</span>
+                <span id="rdi-band" class="mono" style="font-size:0.85rem; padding:0.25rem 0.65rem; border-radius:6px; background:rgba(56,189,248,0.15); color:#38bdf8;">BIEN CUBIERTO</span>
             </div>
-            <p id="rdi-uncertainty" class="mono" style="font-size:0.78rem; color:#f59e0b; margin:0.35rem 0 0.75rem;">Incertidumbre por datos desconocidos: 0%</p>
-            <div id="rdi-priorities" style="font-size:0.86rem; color:var(--tm); line-height:1.55;"></div>
+            <p id="rdi-uncertainty" class="mono" style="font-size:0.78rem; color:#f59e0b; margin:0.35rem 0 0.75rem;"></p>
+            <div id="rdi-priorities" style="font-size:0.88rem; color:var(--tm); line-height:1.6;"></div>
         </div>
         <div>
-            <span class="mono" style="font-size:0.75rem; color:var(--td); display:block; margin-bottom:0.5rem;">PESO DE CADA ÁREA EN TU RESULTADO</span>
+            <span class="mono" style="font-size:0.75rem; color:var(--td); display:block; margin-bottom:0.5rem;">DÓNDE HAY MÁS MARGEN DE MEJORA</span>
             <svg id="rdi-chart" viewBox="0 0 400 210" style="width:100%; height:auto; display:block;"></svg>
             <div style="margin-top:0.75rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-                <button type="button" id="rdi-btn-export" class="btn btn-ghost" style="padding:0.4rem 0.85rem; font-size:0.76rem; border-color:rgba(34,197,94,0.4); color:#4ade80;">Descargar resumen (.md)</button>
+                <button type="button" id="rdi-btn-export" class="btn btn-ghost" style="padding:0.4rem 0.85rem; font-size:0.76rem; border-color:rgba(34,197,94,0.4); color:#4ade80;">Guardar resumen (.md)</button>
             </div>
         </div>
     </div>
 
     <p style="margin:1rem 0 0; font-size:0.78rem; color:var(--td); line-height:1.5;">
-        <strong>Aviso:</strong> Herramienta experimental para ayudar a priorizar mejoras internas. No sustituye una auditoría formal ni predice cuándo ocurrirá un incidente.
+        <strong>Nota:</strong> Esta calculadora es una guía orientativa experimental para abrir conversaciones en equipo. No predice incidentes ni equivale a una auditoría profesional.
     </p>
 </div>
 
 <script>
 (function () {
     const dims = [
-        { id: 'rec', name: '1. Recuperación y copias', weight: 0.22, hint: '0 = probado hace poco · 100 = sin probar' },
-        { id: 'pru', name: '2. Simulacros de fallo', weight: 0.18, hint: '0 = ensayos frecuentes · 100 = nunca ensayado' },
-        { id: 'obs', name: '3. Alertas y visibilidad', weight: 0.16, hint: '0 = aviso inmediato · 100 = avisa el cliente' },
-        { id: 'dep', name: '4. Dependencias externas', weight: 0.16, hint: '0 = fallo aislado · 100 = efecto dominó' },
-        { id: 'hum', name: '5. Factor humano y guías', weight: 0.14, hint: '0 = guías claras · 100 = depende de 1 persona' },
-        { id: 'gob', name: '6. Cierre de mejoras', weight: 0.14, hint: '0 = todo resuelto · 100 = mejoras aparcadas' }
+        { id: 'rec', name: '1. Recuperar copias y volver atrás', weight: 0.22, hint: '0 = probado hace poco · 100 = sin probar' },
+        { id: 'pru', name: '2. Hacer simulacros de fallo', weight: 0.18, hint: '0 = ensayamos seguido · 100 = nunca ensayamos' },
+        { id: 'obs', name: '3. Enterarnos antes que el cliente', weight: 0.16, hint: '0 = aviso inmediato · 100 = nos avisa el cliente' },
+        { id: 'dep', name: '4. Aguantar si cae un proveedor', weight: 0.16, hint: '0 = seguimos operando · 100 = se para todo' },
+        { id: 'hum', name: '5. No depender de una sola persona', weight: 0.14, hint: '0 = guías claras · 100 = solo 1 persona sabe' },
+        { id: 'gob', name: '6. Arreglar lo que ya falló antes', weight: 0.14, hint: '0 = mejoras cerradas · 100 = promesas aparcadas' }
     ];
-    const state = { values: { rec: 35, pru: 45, obs: 25, dep: 40, hum: 30, gob: 35 }, unknown: {} };
+    const state = { values: { rec: 30, pru: 45, obs: 25, dep: 40, hum: 30, gob: 35 }, unknown: {} };
     const inputsEl = document.getElementById('rdi-inputs');
     if (!inputsEl) return;
 
@@ -489,8 +329,8 @@
             return `
             <div style="padding:0.9rem; background:rgba(15,23,42,0.65); border:1px solid rgba(255,255,255,0.08); border-radius:10px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
-                    <label for="rdi-in-${d.id}" style="font-size:0.86rem; font-weight:700; color:#fff;">${d.name} <span class="mono" style="color:#38bdf8;">(${Math.round(d.weight*100)}%)</span></label>
-                    <span class="mono" id="rdi-val-${d.id}" style="font-size:0.82rem; color:${isUnk ? '#f59e0b' : '#38bdf8'};">${isUnk ? '75 (No lo sé)' : val}</span>
+                    <label for="rdi-in-${d.id}" style="font-size:0.86rem; font-weight:700; color:#fff;">${d.name}</label>
+                    <span class="mono" id="rdi-val-${d.id}" style="font-size:0.82rem; color:${isUnk ? '#f59e0b' : '#38bdf8'};">${isUnk ? 'Sin comprobar' : val + '/100'}</span>
                 </div>
                 <input id="rdi-in-${d.id}" type="range" min="0" max="100" value="${val}" ${isUnk ? 'disabled' : ''} style="width:100%; accent-color:#38bdf8;" />
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.35rem;">
@@ -506,7 +346,7 @@
             const slider = document.getElementById(`rdi-in-${d.id}`);
             slider.addEventListener('input', e => {
                 state.values[d.id] = Number(e.target.value);
-                document.getElementById(`rdi-val-${d.id}`).textContent = state.values[d.id];
+                document.getElementById(`rdi-val-${d.id}`).textContent = state.values[d.id] + '/100';
                 calculate();
             });
             const chk = inputsEl.querySelector(`input[data-unk="${d.id}"]`);
@@ -537,34 +377,37 @@
         const chartEl = document.getElementById('rdi-chart');
 
         scoreEl.textContent = total.toFixed(1);
-        let band = 'BAJA';
+        let band = 'RIESGO BAJO';
         let color = '#22c55e';
-        if (total >= 70) { band = 'CRÍTICA'; color = '#ef4444'; }
-        else if (total >= 45) { band = 'ELEVADA'; color = '#f97316'; }
+        if (total >= 70) { band = 'DEUDA ALTA'; color = '#ef4444'; }
+        else if (total >= 45) { band = 'ATENCIÓN'; color = '#f97316'; }
         else if (total >= 25) { band = 'MODERADA'; color = '#38bdf8'; }
         scoreEl.style.color = color;
         bandEl.textContent = band;
         bandEl.style.color = color;
         bandEl.style.background = color + '22';
 
-        unkEl.textContent = `Incertidumbre por datos sin comprobar: ${Math.round(unkWeight * 100)}%` + (unkWeight > 0 ? ' (se aplica 75/100 por precaución)' : '');
+        unkEl.textContent = unkWeight > 0
+            ? `Tienes un ${Math.round(unkWeight * 100)}% de áreas sin comprobar (marcadas con cautela en 75/100).`
+            : 'Todas las áreas tienen una valoración conocida.';
 
         const top = [...contribs].sort((a, b) => b.contrib - a.contrib).slice(0, 2);
-        prioEl.innerHTML = `<strong style="color:#fff;">Por dónde empezar a mejorar:</strong><br/>1. ${top[0].name}: aporta <strong>${top[0].contrib.toFixed(1)}</strong> pts.<br/>2. ${top[1].name}: aporta <strong>${top[1].contrib.toFixed(1)}</strong> pts.`;
+        prioEl.innerHTML = `<strong style="color:#fff;">Por dónde empezar primero:</strong><br/>1. ${top[0].name}<br/>2. ${top[1].name}`;
 
         chartEl.innerHTML = contribs.map((c, idx) => {
             const y = 12 + idx * 32;
-            const barW = Math.max(4, (c.value / 100) * 200);
+            const barW = Math.max(4, (c.value / 100) * 195);
             const barColor = c.isUnk ? '#f59e0b' : (c.value >= 70 ? '#ef4444' : c.value >= 45 ? '#f97316' : '#38bdf8');
-            return `<text x="0" y="${y + 14}" fill="#cbd5e1" font-family="sans-serif" font-size="11">${c.name.slice(3, 18)}</text>
-                    <rect x="125" y="${y + 2}" width="200" height="14" rx="4" fill="#1e293b"/>
-                    <rect x="125" y="${y + 2}" width="${barW}" height="14" rx="4" fill="${barColor}"/>
-                    <text x="335" y="${y + 13}" fill="#e2e8f0" font-family="monospace" font-size="11">${c.value}/100</text>`;
+            const shortName = c.name.replace(/^\d+\.\s*/, '').slice(0, 18);
+            return `<text x="0" y="${y + 14}" fill="#cbd5e1" font-family="sans-serif" font-size="11">${shortName}</text>
+                    <rect x="135" y="${y + 2}" width="195" height="14" rx="4" fill="#1e293b"/>
+                    <rect x="135" y="${y + 2}" width="${barW}" height="14" rx="4" fill="${barColor}"/>
+                    <text x="338" y="${y + 13}" fill="#e2e8f0" font-family="monospace" font-size="11">${c.value}</text>`;
         }).join('');
     }
 
     document.getElementById('rdi-btn-example').addEventListener('click', () => {
-        state.values = { rec: 72, pru: 80, obs: 40, dep: 68, hum: 65, gob: 55 };
+        state.values = { rec: 70, pru: 80, obs: 35, dep: 65, hum: 60, gob: 50 };
         state.unknown = { pru: true };
         renderInputs();
         calculate();
@@ -581,16 +424,16 @@
         const score = document.getElementById('rdi-score').textContent;
         const band = document.getElementById('rdi-band').textContent;
         const lines = [
-            '# Evaluación Experimental RDI v1.0-exp',
-            `- Resultado: ${score}/100 (${band})`,
-            ...dims.map(d => `- ${d.name} (${Math.round(d.weight*100)}%): ${state.unknown[d.id] ? '75 (No lo sé)' : state.values[d.id]}/100`),
+            '# Chequeo de Deuda de Resiliencia (RDI v1.0-exp)',
+            `- Resultado orientativo: ${score}/100 (${band})`,
+            ...dims.map(d => `- ${d.name}: ${state.unknown[d.id] ? 'No lo sé (75/100 por cautela)' : state.values[d.id] + '/100'}`),
             '',
-            '> Nota: Herramienta experimental de priorización. No constituye predicción ni certificación.'
+            '> Nota: Herramienta experimental orientativa. No predice fallos ni sustituye una auditoría.'
         ].join('\n');
         const blob = new Blob([lines], { type: 'text/markdown;charset=utf-8' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'evaluacion-rdi-v1-exp.md';
+        a.download = 'chequeo-deuda-resiliencia.md';
         a.click();
     });
 
@@ -599,33 +442,39 @@
 })();
 </script>
 
-<h2 id="roles-reduccion">7. Quién debe hacerse cargo y cómo empezar a reducirla</h2>
+<h2>Cómo empezar a reducirla sin paralizar el negocio</h2>
 
-<p>La deuda de resiliencia no se arregla solo pidiendo más esfuerzo a los ingenieros; requiere decisiones de gestión claras:</p>
+<p>Eliminar por completo cualquier riesgo sería carísimo y paralizaría la empresa. No se trata de vivir con miedo a cambiar nada, sino de saber exactamente qué fragilidades estamos asumiendo y decidir cuáles toca arreglar primero.</p>
 
-<ul>
-    <li><strong>Responsables de Fiabilidad (Reliability Managers):</strong> Llevan la contabilidad de estos riesgos pendientes y ponen fecha de caducidad a las excepciones temporales.</li>
-    <li><strong>Coordinadores de Crisis (Incident Managers):</strong> Tras cada susto o caída, señalan exactamente qué fallo tardó en detectarse o qué guía faltaba para que no vuelva a repetirse.</li>
-    <li><strong>Dirección y Negocio:</strong> Entienden que dedicar tiempo a probar copias y aislar dependencias no es «frenar el negocio», sino comprar el seguro que permite seguir facturando cuando llega una tormenta.</li>
-</ul>
+<p>Un primer paso realista consiste en elegir un servicio importante —por ejemplo, la página donde cobran los clientes— y hacer un ensayo sencillo este trimestre: comprobar si sabemos restaurar una copia, revisar qué pasaría si falla nuestro proveedor principal y asegurarnos de que al menos tres personas distintas saben seguir la guía de recuperación.</p>
+
+<p>Cuando una empresa empieza a revisar sus tuberías ocultas antes de que llegue la tormenta, ocurre algo muy valioso: deja de confiar en la suerte y empieza a construir tranquilidad real.</p>
 
 <div class="card-inner cyan-border" style="margin: 2rem 0; padding: 1.25rem; background: rgba(56, 189, 248, 0.06); border-left: 3px solid #38bdf8; border-radius: 0 10px 10px 0;">
-    <strong style="color: #38bdf8; display: block; margin-bottom: 0.35rem;">// PREGUNTA PARA EL DEBATE:</strong>
-    <p style="margin: 0; font-size: 1rem; color: #fff;">Si mañana hicieras una revisión rápida en tu empresa, ¿qué descubrirías primero: una copia de seguridad que nadie ha probado nunca, o una tarea crítica que solo sabe hacer una persona?</p>
+    <strong style="color: #38bdf8; display: block; margin-bottom: 0.35rem;">// PARA PENSAR EN EQUIPO:</strong>
+    <p style="margin: 0; font-size: 1rem; color: #fff;">Si mañana fallara el servicio más importante de tu empresa, ¿qué descubrirías primero: una copia de seguridad que nadie había probado, o una tarea urgente que solo una persona sabía hacer?</p>
 </div>
 
-<h2 id="bibliografia">8. Fuentes consultadas y artículos relacionados</h2>
-
-<ol style="font-size:0.9rem; line-height:1.7; color:var(--tm);">
-    <li><strong>Unión Europea (2022).</strong> <em>Reglamento (UE) 2022/2554 sobre la resiliencia operativa digital del sector financiero (DORA)</em>. EUR-Lex. <a href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj" target="_blank" rel="noopener" style="color:#38bdf8;">https://eur-lex.europa.eu/eli/reg/2022/2554/oj</a></li>
-    <li><strong>Beyer, B., Jones, C., Petoff, J., &amp; Murphy, N. R. (2016).</strong> <em>Site Reliability Engineering</em> — Capítulo 3: Embracing Risk &amp; Error Budgets. <a href="https://sre.google/sre-book/embracing-risk/" target="_blank" rel="noopener" style="color:#38bdf8;">https://sre.google/sre-book/embracing-risk/</a></li>
-    <li><strong>NIST (2021).</strong> <em>SP 800-160 Vol. 2 Rev. 1: Developing Cyber-Resilient Systems</em>. <a href="https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final" target="_blank" rel="noopener" style="color:#38bdf8;">https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final</a></li>
-    <li><strong>Cunningham, W. (1992).</strong> <em>The WyCash Portfolio Management System</em> (origen del concepto de deuda técnica). <a href="https://c2.com/doc/oopsla92.html" target="_blank" rel="noopener" style="color:#38bdf8;">https://c2.com/doc/oopsla92.html</a></li>
-</ol>
+<!-- NIVEL 3: PROFUNDIZACIÓN TÉCNICA OPCIONAL -->
+<details style="margin:2.25rem 0; padding:1.25rem 1.5rem; background:rgba(15,23,42,0.75); border:1px solid rgba(56,189,248,0.28); border-radius:12px;">
+    <summary class="mono" style="cursor:pointer; color:#38bdf8; font-size:0.86rem; font-weight:700;">+ NIVEL TÉCNICO OPCIONAL: Fórmulas RDI v1.0-exp, marco normativo (DORA / NIST / Google SRE) y bibliografía</summary>
+    <div style="margin-top:1.25rem; font-size:0.92rem; color:var(--tm); line-height:1.7;">
+        <h3 style="margin-top:0; color:#fff;">Metodología experimental: Resilience Debt Index (RDI v1.0-exp)</h3>
+        <p>En la literatura de ingeniería existen conceptos relacionados como <em>Architecture Debt Index (ADI)</em> y <em>Technical Debt Ratio (TDR)</em>. El modelo <strong>RDI v1.0-exp</strong> es una propuesta experimental abierta de priorización operativa (no es un estándar reconocido ni predice probabilidades estadísticas de fallo):</p>
+        <pre><code>RDI = (0.22 × D_rec) + (0.18 × D_pru) + (0.16 × D_obs) + (0.16 × D_dep) + (0.14 × D_hum) + (0.14 × D_gob)</code></pre>
+        <p><strong>Tratamiento de incertidumbre y sensibilidad:</strong> Cualquier dimensión marcada como desconocida recibe un valor conservador de <code>75/100</code> y se reporta el peso acumulado sin comprobar. Una variación de ±15 puntos en la dimensión de recuperación (22%) desplaza el índice en ±3,3 puntos.</p>
+        <h3 style="color:#fff;">Fuentes primarias verificadas</h3>
+        <ol style="padding-left:1.25rem;">
+            <li><strong>Unión Europea (2022).</strong> <em>Reglamento (UE) 2022/2554 sobre resiliencia operativa digital del sector financiero (DORA)</em>, Capítulos IV y V. <a href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj" target="_blank" rel="noopener" style="color:#38bdf8;">EUR-Lex</a></li>
+            <li><strong>Beyer, B. et al. (2016).</strong> <em>Site Reliability Engineering</em> — Capítulo 3: Embracing Risk &amp; Error Budgets. <a href="https://sre.google/sre-book/embracing-risk/" target="_blank" rel="noopener" style="color:#38bdf8;">Google SRE</a></li>
+            <li><strong>NIST (2021).</strong> <em>SP 800-160 Vol. 2 Rev. 1: Developing Cyber-Resilient Systems</em>. <a href="https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final" target="_blank" rel="noopener" style="color:#38bdf8;">NIST CSRC</a></li>
+            <li><strong>Cunningham, W. (1992).</strong> <em>The WyCash Portfolio Management System</em> (OOPSLA '92). <a href="https://c2.com/doc/oopsla92.html" target="_blank" rel="noopener" style="color:#38bdf8;">c2.com</a></li>
+        </ol>
+    </div>
+</details>
 
 <h3>Artículos relacionados en esta bitácora</h3>
 <ul>
-    <li><a href="/blog/posts/resilience-scorecard-plantilla-blameless-post-mortem.html" style="color:#38bdf8;">El Resilience Scorecard y la Plantilla Definitiva de Blameless Post-Mortem</a></li>
     <li><a href="/blog/posts/adamuz-urda-kpis-seguridad-ave.html" style="color:#38bdf8;">¿Eficiencia o Seguridad? Las Lecciones de Adamuz y Urda sobre la Trampa de los KPIs</a></li>
     <li><a href="/blog/posts/el-poder-del-incident-manager-war-room-liderazgo.html" style="color:#38bdf8;">El Verdadero Poder del Incident Manager: Por Qué sin Autoridad de Mando no Hay Resiliencia</a></li>
 </ul>

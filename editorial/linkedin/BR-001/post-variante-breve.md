@@ -1,12 +1,10 @@
-# Variante C — Breve y de Alto Impacto
+# Variante C — Breve y Directa
 
-Que todos tus paneles de monitorización estén en verde no significa que tu organización sea resiliente. A veces solo significa que todavía no ha llegado el evento que activa tu deuda oculta.
+Que tu coche no haya tenido ningún problema este año no significa que tus frenos estén en buen estado.
 
-En el episodio 01 de **Beyond Reliability** explico qué es la **deuda de resiliencia**, por qué el Reglamento **DORA** obliga a medirla mediante pruebas reales y cómo priorizarla con un modelo experimental abierto (RDI v1.0-exp).
+Con la tecnología y las empresas pasa lo mismo: la calma diaria puede ocultar **deuda de resiliencia** —copias sin probar, dependencias de terceros sin alternativa o tareas que solo sabe hacer una persona.
 
-¿En cuál de estas áreas tienes hoy mayor riesgo invisible: recuperación, pruebas, observabilidad, dependencias, factor humano o gobernanza?
-
-Lee el artículo completo:
+En mi nuevo artículo te cuento cómo detectarla en dos minutos sin necesidad de saber informática:
 https://alexanderarmentia.com/blog/posts/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.html?utm_source=linkedin&utm_medium=organic_social&utm_campaign=beyond_reliability&utm_content=br_001_short
 
-#ResilienciaOperativa #SRE #DORA #ContinuidadDeNegocio
+#Resiliencia #Empresa #ContinuidadDeNegocio #Liderazgo

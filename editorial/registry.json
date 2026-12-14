@@ -113,7 +113,7 @@
         "SRE",
         "error budget"
       ],
-      "readingTimeMinutes": 12,
+      "readingTimeMinutes": 5,
       "coverImage": "/blog/assets/br-001-deuda-de-resiliencia.png",
       "ogImage": "/blog/assets/br-001-deuda-de-resiliencia-og.png",
       "altText": "Ilustración editorial conceptual generada mediante IA: infraestructura tecnológica sólida en la superficie con grietas de deuda de resiliencia estructural en el subsuelo",
@@ -141,12 +141,17 @@
       "publicationStatus": "PUBLISHED",
       "linkedinStatus": "READY_FOR_MANUAL_POST",
       "url": "https://alexanderarmentia.com/blog/posts/la-deuda-de-resiliencia-el-riesgo-que-nadie-contabiliza.html",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "changelog": [
         {
           "date": "2026-12-14",
           "version": "1.0.0",
           "note": "Publicación inicial de BR-001 y metodología experimental RDI v1.0-exp."
+        },
+        {
+          "date": "2026-12-14",
+          "version": "1.1.0",
+          "note": "Reescritura completa bajo nueva filosofía divulgativa en 3 niveles y simplificación de calculadora."
         }
       ]
     },
