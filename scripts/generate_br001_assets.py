@@ -142,10 +142,10 @@ def compose_cover(w, h, vertical=False):
 
     # Subtitle
     sub_y = title_y + len(lines) * int(f_title.size * 1.15) + int(h * 0.03)
-    f_sub = font(FONT_REG, max(18, int(w * (0.032 if vertical else 0.021))))
-    sub_lines = ["El riesgo que nadie contabiliza", "(Propuesta experimental: RDI v1.0-exp)"] if not vertical else ["El riesgo que nadie", "contabiliza · RDI v1.0-exp"]
+    f_sub = font(FONT_REG, max(20, int(w * (0.036 if vertical else 0.024))))
+    sub_lines = ["El riesgo que nadie contabiliza"] if not vertical else ["El riesgo que nadie", "contabiliza"]
     for i, sl in enumerate(sub_lines):
-        draw.text((pad_x, sub_y + i * int(f_sub.size * 1.35)), sl, font=f_sub, fill=(186, 230, 253, 235))
+        draw.text((pad_x, sub_y + i * int(f_sub.size * 1.35)), sl, font=f_sub, fill=(186, 230, 253, 245))
 
     # Author footer signature
     f_auth = font(FONT_BOLD, max(18, int(w * (0.025 if vertical else 0.016))))
@@ -172,7 +172,7 @@ def build_infographic():
     draw.text((70, 70), "BEYOND RELIABILITY · BR-001 · INFOGRAFÍA", font=f_tag, fill=(56, 189, 248, 255))
     draw.text((70, 120), "6 SEÑALES DE", font=f_h1, fill=(255, 255, 255, 255))
     draw.text((70, 188), "DEUDA DE RESILIENCIA", font=f_h1, fill=(56, 189, 248, 255))
-    draw.text((70, 270), "Guía sencilla para saber dónde está tu mayor riesgo oculto (RDI)", font=f_body, fill=(186, 230, 253, 230))
+    draw.text((70, 270), "Guía sencilla para detectar dónde está tu mayor riesgo oculto", font=f_body, fill=(186, 230, 253, 230))
 
     dims = [
         ("01. Recuperar copias (22%)", "Nadie ha comprobado hace poco si las copias de seguridad restauran."),
@@ -192,8 +192,8 @@ def build_infographic():
         y += 220
 
     draw.rounded_rectangle([70, 1690, w - 70, 1800], radius=14, fill=(249, 115, 22, 30), outline=(249, 115, 22, 200), width=2)
-    draw.text((100, 1715), "Nota: RDI v1.0-exp es una herramienta experimental de priorización,", font=f_small, fill=(253, 186, 116, 255))
-    draw.text((100, 1748), "no predice incidentes ni sustituye auditorías DORA / ISO 22301.", font=f_small, fill=(253, 186, 116, 255))
+    draw.text((100, 1715), "Nota: Guía orientativa para abrir conversación en equipo;", font=f_small, fill=(253, 186, 116, 255))
+    draw.text((100, 1748), "no predice incidentes ni sustituye una auditoría formal.", font=f_small, fill=(253, 186, 116, 255))
 
     draw.text((70, 1845), "Alexander Armentia · alexanderarmentia.com/blog/", font=f_small, fill=(148, 163, 184, 255))
     img.save(li_dir / "infografia.webp", format="WEBP", quality=92)
@@ -206,7 +206,7 @@ def build_carousel_pdf():
         ("02 / LA DIFERENCIA", "Prisas de hoy vs Golpe de mañana", ["La deuda técnica ralentiza el trabajo diario.", "", "La deuda de resiliencia NO molesta hoy,", "pero hace que una avería pequeña se convierta", "en horas de parada el día de la crisis."]),
         ("03 / DÓNDE SE ESCONDE", "6 señales de fragilidad oculta", ["1. Copias de seguridad sin probar", "2. Falta de simulacros de emergencia", "3. Enterarnos tarde (cuando avisa el cliente)", "4. Depender sin plan B de un proveedor", "5. Confiar en una sola persona clave", "6. No aplicar mejoras tras un susto"]),
         ("04 / LA TRAMPA DEL NO LO SÉ", "Lo desconocido también cuenta", ["No saber cuándo se comprobó por última vez", "si tu respaldo funciona no es riesgo cero:", "es incertidumbre.", "", "Por eso la normativa europea DORA exige", "pruebas reales y no promesas en papel."]),
-        ("05 / BRÚJULA PRÁCTICA", "Resilience Debt Index (RDI)", ["Una propuesta experimental sencilla de 0 a 100", "basada en seis preguntas cotidianas para", "decidir qué tubería oculta revisar primero.", "", "Sin jerga innecesaria."]),
+        ("05 / BRÚJULA PRÁCTICA", "Termómetro de Deuda de Resiliencia", ["Una guía sencilla de 0 a 100 basada en", "seis preguntas cotidianas para decidir qué", "tubería oculta revisar primero.", "", "Sin jerga innecesaria."]),
         ("06 / CÓMO EMPEZAR", "Pasos realistas sin parar todo", ["• Elige un servicio importante este trimestre", "• Comprueba si sabes restaurar una copia", "• Verifica qué pasa si cae tu proveedor", "• Asegura guías para que 3 personas actúen"]),
         ("07 / REFLEXIÓN", "¿Qué descubrirías mañana?", ["Prueba el chequeo rápido de 2 minutos", "(sin enviar ningún dato) y lee el artículo", "completo en:", "", "alexanderarmentia.com/blog/"])
     ]
