@@ -71,9 +71,40 @@ def draw_autonomous_loop_artwork(img, vertical=False):
             alpha = int(225 * (1 - x / (w * 0.60)))
             draw.line([(x, 0), (x, h)], fill=(8, 6, 18, alpha))
 
+BASE_IMG = Path(r"C:\Users\ALEX\.gemini\antigravity\brain\6a131a1e-9b4a-4355-a626-a964eeff5c54\ai_incident_manager_cover_1798110293746.jpg")
+
 def compose_cover(w, h, vertical=False):
-    img = Image.new("RGBA", (w, h))
-    draw_autonomous_loop_artwork(img, vertical=vertical)
+    if BASE_IMG.exists():
+        base = Image.open(BASE_IMG).convert("RGBA")
+        bw_src, bh_src = base.size
+        target_ratio = w / h
+        src_ratio = bw_src / bh_src
+        if src_ratio > target_ratio:
+            new_w = int(bh_src * target_ratio)
+            left = (bw_src - new_w) // 2
+            base = base.crop((left, 0, left + new_w, bh_src))
+        else:
+            new_h = int(bw_src / target_ratio)
+            top = (bh_src - new_h) // 2
+            base = base.crop((0, top, bw_src, top + new_h))
+        img = base.resize((w, h), Image.Resampling.LANCZOS)
+        overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        odraw = ImageDraw.Draw(overlay, "RGBA")
+        if vertical:
+            for y in range(int(h * 0.65)):
+                alpha = int(215 * (1 - y / (h * 0.65)))
+                odraw.line([(0, y), (w, y)], fill=(8, 6, 18, alpha))
+            for y in range(int(h * 0.78), h):
+                alpha = int(225 * ((y - h * 0.78) / (h * 0.22)))
+                odraw.line([(0, y), (w, y)], fill=(8, 6, 18, alpha))
+        else:
+            for x in range(int(w * 0.62)):
+                alpha = int(225 * (1 - x / (w * 0.62)))
+                odraw.line([(x, 0), (x, h)], fill=(8, 6, 18, alpha))
+        img = Image.alpha_composite(img, overlay)
+    else:
+        img = Image.new("RGBA", (w, h))
+        draw_autonomous_loop_artwork(img, vertical=vertical)
     draw = ImageDraw.Draw(img, "RGBA")
 
     pad_x = int(w * 0.065)
