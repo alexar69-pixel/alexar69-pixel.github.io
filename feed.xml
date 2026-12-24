@@ -5,12 +5,20 @@
   <link href="https://alexanderarmentia.com/feed.xml" rel="self" />
   <link href="https://alexanderarmentia.com/" />
   <id>https://alexanderarmentia.com/</id>
-  <updated>2026-12-17T09:00:00Z</updated>
+  <updated>2026-12-24T11:05:00Z</updated>
   <author>
     <name>Alexander Armentia</name>
     <email>alexar69@hotmail.com</email>
     <uri>https://alexanderarmentia.com/</uri>
   </author>
+
+  <entry>
+    <title>2026 bajo la lupa y lo que nos espera en 2027: especial Navidad</title>
+    <link href="https://alexanderarmentia.com/blog/posts/navidad-2026-balance-y-retos-2027.html" />
+    <id>https://alexanderarmentia.com/blog/posts/navidad-2026-balance-y-retos-2027.html</id>
+    <updated>2026-12-24T11:05:00Z</updated>
+    <summary>Una pausa navideña para repasar sin tecnicismos lo que nos ha enseñado 2026 —desde grandes caídas hasta el salto de la IA autónoma— y mirar con calma los cuatro retos que marcarán 2027.</summary>
+  </entry>
 
   <entry>
     <title>AO-001 · Cuando la IA necesita su propio Incident Manager</title>
