@@ -1,5 +1,23 @@
 [
   {
+    "slug": "cuando-la-ia-necesita-su-propio-incident-manager",
+    "series": "AO",
+    "episode": "AO-001",
+    "readingTime": 5,
+    "title": "Cuando la IA necesita su propio Incident Manager",
+    "excerpt": "Cuando la inteligencia artificial pasa de responder preguntas a ejecutar acciones por su cuenta, también necesita frenos de emergencia y un responsable humano que sepa cuándo retomar los mandos.",
+    "date": "2026-12-17",
+    "tags": [
+      "autonomous operations",
+      "inteligencia artificial",
+      "incident management",
+      "ai act",
+      "resiliencia",
+      "supervision humana"
+    ],
+    "image": "/blog/assets/cuando-la-ia-necesita-su-propio-incident-manager.png"
+  },
+  {
     "slug": "cuando-el-futbol-apaga-internet",
     "series": "DSR",
     "episode": "DSR-001",

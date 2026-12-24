@@ -1,0 +1,312 @@
+﻿<!DOCTYPE html>
+<html lang="es" prefix="og: https://ogp.me/ns#">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cuando la IA necesita su propio Incident Manager | Blog | Alexander Armentia</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Caveat:wght@400;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+
+    <!-- Style sheets -->
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/blog/blog.css" />
+    <meta name="theme-color" content="#0d0d14" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="description" content="Cuando la inteligencia artificial pasa de responder preguntas a ejecutar acciones por su cuenta, también necesita frenos de emergencia y un responsable humano que sepa cuándo retomar los mandos." />
+    <meta name="keywords" content="autonomous operations, inteligencia artificial, incident management, ai act, resiliencia, supervision humana, Alexander Armentia, SRE, Resiliencia, Incident Management, BBVA, Alta Disponibilidad" />
+    <meta name="author" content="Alexander Armentia Bravo" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://alexanderarmentia.com/blog/posts/cuando-la-ia-necesita-su-propio-incident-manager.html" />
+    <meta property="og:title" content="Cuando la IA necesita su propio Incident Manager | Alexander Armentia" />
+    <meta property="og:description" content="Cuando la inteligencia artificial pasa de responder preguntas a ejecutar acciones por su cuenta, también necesita frenos de emergencia y un responsable humano que sepa cuándo retomar los mandos." />
+    <meta property="og:image" content="https://alexanderarmentia.com/blog/assets/cuando-la-ia-necesita-su-propio-incident-manager.png" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:alt" content="Cuando la IA necesita su propio Incident Manager" />
+    <meta property="og:url" content="https://alexanderarmentia.com/blog/posts/cuando-la-ia-necesita-su-propio-incident-manager.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Alexander Armentia — Resilience &amp; SRE" />
+    <meta property="article:author" content="https://www.linkedin.com/in/alexander-armentia-bravo-30205515/" />
+    <meta property="article:published_time" content="2026-12-17T00:00:00Z" />
+    <meta property="article:modified_time" content="2026-12-17T00:00:00Z" />
+    <meta property="article:section" content="Technology &amp; Resilience" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cuando la IA necesita su propio Incident Manager | Alexander Armentia" />
+    <meta name="twitter:description" content="Cuando la inteligencia artificial pasa de responder preguntas a ejecutar acciones por su cuenta, también necesita frenos de emergencia y un responsable humano que sepa cuándo retomar los mandos." />
+    <meta name="twitter:image" content="https://alexanderarmentia.com/blog/assets/cuando-la-ia-necesita-su-propio-incident-manager.png" />
+    <meta name="twitter:label1" content="Escrito por" />
+    <meta name="twitter:data1" content="Alexander Armentia" />
+    <meta name="twitter:label2" content="Especialidad" />
+    <meta name="twitter:data2" content="Reliability &amp; Resilience Manager" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://alexanderarmentia.com/blog/posts/cuando-la-ia-necesita-su-propio-incident-manager.html#article",
+          "isPartOf": {
+            "@id": "https://alexanderarmentia.com/blog/#blog"
+          },
+          "headline": "Cuando la IA necesita su propio Incident Manager",
+          "description": "Cuando la inteligencia artificial pasa de responder preguntas a ejecutar acciones por su cuenta, también necesita frenos de emergencia y un responsable humano que sepa cuándo retomar los mandos.",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://alexanderarmentia.com/blog/assets/cuando-la-ia-necesita-su-propio-incident-manager.png",
+            "width": 1376,
+            "height": 768
+          },
+          "datePublished": "2026-12-17T00:00:00Z",
+          "dateModified": "2026-12-17T00:00:00Z",
+          "mainEntityOfPage": "https://alexanderarmentia.com/blog/posts/cuando-la-ia-necesita-su-propio-incident-manager.html",
+          "keywords": ["autonomous operations", "inteligencia artificial", "incident management", "ai act", "resiliencia", "supervision humana"],
+          "inLanguage": "es",
+          "author": {
+            "@type": "Person",
+            "name": "Alexander Armentia",
+            "jobTitle": "Reliability & Resilience Manager",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "BBVA",
+              "url": "https://www.bbva.es"
+            },
+            "url": "https://alexanderarmentia.com/#alexander-armentia",
+            "sameAs": [
+              "https://www.linkedin.com/in/alexander-armentia-bravo-30205515/",
+              "https://github.com/alexar69-pixel"
+            ]
+          },
+          "publisher": {
+            "@type": "Person",
+            "name": "Alexander Armentia",
+            "url": "https://alexanderarmentia.com/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://alexanderarmentia.com/blog/posts/cuando-la-ia-necesita-su-propio-incident-manager.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://alexanderarmentia.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://alexanderarmentia.com/blog/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Cuando la IA necesita su propio Incident Manager",
+              "item": "https://alexanderarmentia.com/blog/posts/cuando-la-ia-necesita-su-propio-incident-manager.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+
+<body>
+    <!-- OVERLAYS -->
+    <div class="noise-overlay"></div>
+    <div class="grid-overlay"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- CURSOR -->
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <canvas class="cursor-trail" id="trailCanvas"></canvas>
+
+    <!-- BG CANVAS -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- NAV -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo" id="nav-logo">
+                <span class="logo-bracket">[</span>
+                <span class="logo-text" data-scramble="ALEX">ALEX</span>
+                <span class="logo-bracket">]</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/#yo" class="nav-link"><span class="nl-num">01.</span> Yo</a></li>
+                <li><a href="/#skills" class="nav-link"><span class="nl-num">02.</span> Skills</a></li>
+                <li><a href="/#vida" class="nav-link"><span class="nl-num">03.</span> Historia</a></li>
+                <li><a href="/#gustos" class="nav-link"><span class="nl-num">04.</span> Intereses</a></li>
+                <li><a href="/blog/" class="nav-link"><span class="nl-num">05.</span> Blog</a></li>
+                <li><a href="/#contacto" class="nav-link"><span class="nl-num">06.</span> Contacto</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== POST SECTION ========== -->
+    <section class="section post-section" id="post-section">
+        <div class="section-inner">
+            <a class="home mono reveal-up" href="/blog/" style="color: var(--a); font-size: 0.8rem; display: inline-block; margin-bottom: 2rem;">&larr; [ volver_al_blog.sh ]</a>
+
+            <div class="glass-card post-card reveal-up">
+                <!-- Terminal Header -->
+                <div class="terminal-bar" style="margin-bottom: 2rem;">
+                    <span class="term-dot td-red"></span>
+                    <span class="term-dot td-yellow"></span>
+                    <span class="term-dot td-green"></span>
+                    <code class="term-text">
+                        <span class="term-prefix">~</span>/blog/posts/<span class='term-cmd' id='terminal-post-slug'>cuando-la-ia-necesita-su-propio-incident-manager.md</span>
+                    </code>
+                </div>
+
+                <!-- Injected Article Content -->
+                <article id="post" class="post"><span class="mono" style="color: var(--a); font-size: 0.8rem; display: block; margin-bottom: 0.5rem;">// Publicado el 17 de diciembre de 2026</span>
+                    <h1 class="post-title" style="margin-top: 0.25rem; margin-bottom: 1.5rem; color: var(--t); font-weight: 800; font-size: clamp(1.8rem, 3.5vw, 2.8rem); line-height: 1.15;">Cuando la IA necesita su propio Incident Manager</h1>
+                    <div class="content"><div class="episode-meta-bar" style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; margin-bottom:1.5rem; padding:0.75rem 1rem; background:rgba(168,85,247,0.08); border:1px solid rgba(168,85,247,0.32); border-radius:10px;">
+    <a href="/blog/series/autonomous-operations.html" class="mono" style="color:#a855f7; font-weight:700; font-size:0.78rem; text-decoration:none; letter-spacing:0.05em;">SERIE 03 · AUTONOMOUS OPERATIONS</a>
+    <span style="color:var(--td);">|</span>
+    <span class="mono" style="color:#fff; font-size:0.78rem;">EPISODIO AO-001</span>
+    <span style="color:var(--td);">|</span>
+    <span class="mono" style="color:var(--tm); font-size:0.78rem;">Lectura: 5 min</span>
+</div>
+
+<p><img src="/blog/assets/cuando-la-ia-necesita-su-propio-incident-manager.png" alt="Ilustración editorial conceptual: centro de control en tonos violeta donde un flujo autónomo entra en bucle y se activa un cortacircuitos de seguridad" loading="lazy" /></p>
+<p class="mono" style="font-size:0.75rem; color:var(--td); margin-top:-1.25rem; margin-bottom:1.75rem;">// Ilustración editorial conceptual (Autonomous Operations · AO-001). Por Alexander Armentia.</p>
+
+<p class="lead" style="font-size: 1.15rem; color: var(--t); font-weight: 500; line-height: 1.75; margin-bottom: 1.75rem;">
+    <strong>Durante años nos acostumbramos a pensar en la inteligencia artificial como un asistente que responde preguntas en una pantalla.</strong> Pero cuando pasa de escribir textos a tomar decisiones y ejecutar acciones por su cuenta, aparece una pregunta incómoda: ¿quién controla la situación el día en que la propia IA se equivoca a toda velocidad?
+</p>
+
+<h2>El piloto automático bajo una tormenta inesperada</h2>
+
+<p>Imagina que conduces por autopista con un asistente automático moderno. En condiciones normales mantiene la velocidad, respeta la distancia con el coche de delante y corrige el volante con suavidad. Es cómodo y seguro en el noventa y nueve por ciento del trayecto.</p>
+
+<p>Pero imagina que entra de golpe una tormenta fuerte, las líneas de la carretera desaparecen bajo el agua y un sensor empieza a leer mal una señal de obras. En ese segundo, el problema no es que el coche sea malo; el problema es qué ocurre si el conductor se ha confiado tanto que tarda diez segundos en reaccionar, o si el botón para desactivar el piloto automático está escondido en tres menús de la pantalla.</p>
+
+<p>En las empresas está ocurriendo algo muy parecido con la nueva generación de inteligencia artificial. Ya no hablamos solo de herramientas que redactan un correo cuando se lo pides. Cada vez más organizaciones conectan sistemas autónomos —lo que en el sector se suele llamar <em>agentes de IA</em>— para responder a clientes, revisar facturas, ajustar precios o incluso reiniciar programas informáticos sin esperar a que una persona pulse aceptar.</p>
+
+<h2>Por qué la IA no falla como los programas de toda la vida</h2>
+
+<p>Un programa informático tradicional suele ser bastante predecible cuando se estropea: si falta un dato o falla una conexión, se detiene y muestra un mensaje de error. Se queda quieto hasta que alguien lo arregla.</p>
+
+<p>Un sistema autónomo basado en inteligencia artificial funciona de otra manera. Está diseñado para buscar salidas y resolver objetivos paso a paso. Si intenta hacer una tarea y recibe un error, no siempre se para: prueba otro camino, vuelve a intentarlo, consulta otra herramienta y sigue tomando decisiones en cadena.</p>
+
+<p>Esa iniciativa es precisamente lo que hace tan útil a la inteligencia artificial. Pero también es lo que la vuelve peligrosa cuando pierde el rumbo. Sin límites claros, un bucle de intentos fallidos puede multiplicarse en cuestión de minutos: puede enviar cientos de respuestas erróneas a clientes, disparar la factura de uso en la nube en una sola noche o ejecutar cambios difíciles de deshacer antes de que nadie del equipo se dé cuenta.</p>
+
+<!-- DIAGRAMA SVG NIVEL 2 -->
+<figure style="margin:2rem 0; padding:1.35rem; background:rgba(7,11,24,0.85); border:1px solid rgba(168,85,247,0.3); border-radius:12px;">
+    <figcaption class="mono" style="color:#c084fc; font-size:0.78rem; margin-bottom:0.9rem;">// FIGURA 1 · AUTOMATIZACIÓN SIN FRENO VS OPERACIÓN CON MANDO DE CRISIS</figcaption>
+    <svg viewBox="0 0 800 240" role="img" aria-label="Comparación sencilla entre un agente de IA sin freno y un agente supervisado con cortacircuitos y parada manual" style="width:100%; height:auto; display:block;">
+        <rect x="10" y="10" width="375" height="220" rx="10" fill="#1a1024" stroke="#ef4444" stroke-opacity="0.75"/>
+        <text x="30" y="42" fill="#fca5a5" font-family="sans-serif" font-size="14" font-weight="bold">Sin supervisión ni freno</text>
+        <text x="30" y="78" fill="#e2e8f0" font-family="sans-serif" font-size="12">1. La IA interpreta mal un dato o contexto</text>
+        <text x="30" y="110" fill="#e2e8f0" font-family="sans-serif" font-size="12">2. Reintenta sola decenas de veces por minuto</text>
+        <text x="30" y="142" fill="#e2e8f0" font-family="sans-serif" font-size="12">3. Toma acciones irreversibles sin pedir permiso</text>
+        <text x="30" y="174" fill="#e2e8f0" font-family="sans-serif" font-size="12">4. El equipo humano se entera tarde</text>
+        <text x="30" y="208" fill="#fca5a5" font-family="sans-serif" font-size="12" font-weight="bold">Resultado: incidente rápido y difícil de frenar</text>
+
+        <rect x="415" y="10" width="375" height="220" rx="10" fill="#120f24" stroke="#a855f7" stroke-opacity="0.85"/>
+        <text x="435" y="42" fill="#d8b4fe" font-family="sans-serif" font-size="14" font-weight="bold">Con «Incident Manager» y cortacircuitos</text>
+        <text x="435" y="78" fill="#e2e8f0" font-family="sans-serif" font-size="12">1. Tope automático de intentos y de gasto</text>
+        <text x="435" y="110" fill="#e2e8f0" font-family="sans-serif" font-size="12">2. Si algo se repite, el sistema se frena solo</text>
+        <text x="435" y="142" fill="#e2e8f0" font-family="sans-serif" font-size="12">3. Las acciones delicadas esperan visto bueno humano</text>
+        <text x="435" y="174" fill="#e2e8f0" font-family="sans-serif" font-size="12">4. Botón de parada inmediata siempre visible</text>
+        <text x="435" y="208" fill="#86efac" font-family="sans-serif" font-size="12" font-weight="bold">Resultado: fallo contenido en segundos</text>
+    </svg>
+</figure>
+
+<h2>Qué significa tener un «Incident Manager» para la IA</h2>
+
+<p>En cualquier servicio crítico —un banco, un hospital o una gran tienda online— existe la figura del responsable de incidentes (<em>Incident Manager</em>): la persona encargada de coordinar la respuesta cuando algo importante falla, poner orden y devolver el servicio a la normalidad cuanto antes.</p>
+
+<p>Cuando introducimos sistemas de inteligencia artificial autónomos en la empresa, necesitamos trasladar exactamente esa misma mentalidad de control. No hace falta que esa persona sepa programar redes neuronales ni entrenar modelos; su trabajo consiste en asegurarse de que la máquina nunca pueda causar un daño mayor del que intentaba evitar.</p>
+
+<p>En la práctica, esa vigilancia se apoya en cuatro reglas sencillas pero firmes:</p>
+
+<p><strong>1. Poner cortacircuitos automáticos.</strong> Igual que los plomos de una vivienda saltan cuando hay una sobrecarga eléctrica para evitar un incendio, todo sistema autónomo necesita topes automáticos: si repite la misma acción varias veces sin éxito o supera un límite razonable de coste por hora, debe detenerse solo y avisar.</p>
+
+<p><strong>2. Tener un botón de parada real.</strong> Si un agente empieza a comportarse de forma extraña, el equipo de guardia debe poder cortarle el acceso a las herramientas de la empresa en cuestión de segundos, sin tener que buscar al proveedor ni esperar aprobaciones burocráticas.</p>
+
+<p><strong>3. Pedir confirmación humana en decisiones sin marcha atrás.</strong> Dejar que una IA redacte un borrador o consulte un dato es muy seguro. Dejar que borre información, transfiera dinero o envíe comunicaciones masivas sin que una persona pulse confirmar es asumir un riesgo innecesario.</p>
+
+<p><strong>4. Desconfiar del «sesgo de automatización».</strong> Los seres humanos tendemos a fiarnos demasiado de lo que sugiere una máquina cuando funciona bien casi siempre. Parte de la labor de supervisión consiste precisamente en mantener la vista crítica y comprobar qué está haciendo el sistema con datos reales.</p>
+
+<h2>De sentido común a obligación legal en Europa</h2>
+
+<p><strong>Hecho verificado:</strong> Esta necesidad de control humano ha dejado de ser solo una recomendación técnica. El Reglamento Europeo de Inteligencia Artificial (Reglamento UE 2024/1689, conocido como <em>AI Act</em>), en su artículo 14, exige expresamente que los sistemas de alto riesgo se diseñen para permitir una vigilancia humana efectiva.</p>
+
+<p>La norma europea señala explícitamente que quienes supervisan estos sistemas deben comprender sus limitaciones, ser conscientes del riesgo de confiar ciegamente en sus respuestas y contar con la autoridad y las herramientas necesarias para ignorar una decisión automática o detener el sistema de forma segura mediante un botón de parada.</p>
+
+<h2>Conclusión</h2>
+
+<p>La inteligencia artificial autónoma multiplicará la capacidad de las organizaciones para resolver problemas rutinarios en segundos. Pero delegar tareas no significa renunciar a la responsabilidad.</p>
+
+<p>Las empresas más maduras no serán las que conecten más automatismos a ciegas, sino las que sepan disfrutar del piloto automático en los tramos despejados manteniendo siempre a un responsable atento, con el freno a mano y un plan claro para retomar los mandos cuando cambie el tiempo.</p>
+
+<div class="card-inner" style="margin: 2rem 0; padding: 1.25rem; background: rgba(168, 85, 247, 0.08); border-left: 3px solid #a855f7; border-radius: 0 10px 10px 0;">
+    <strong style="color: #c084fc; display: block; margin-bottom: 0.35rem;">// PARA PENSAR EN EQUIPO:</strong>
+    <p style="margin: 0; font-size: 1rem; color: #fff;">Si mañana un sistema automático de tu empresa empezara a tomar decisiones equivocadas en cadena, ¿quién sabría detectarlo a tiempo y cuántos segundos tardaríais en detenerlo?</p>
+</div>
+
+<!-- NIVEL 3: PROFUNDIZACIÓN TÉCNICA OPCIONAL -->
+<details style="margin:2.25rem 0; padding:1.25rem 1.5rem; background:rgba(15,23,42,0.75); border:1px solid rgba(168,85,247,0.3); border-radius:12px;">
+    <summary class="mono" style="cursor:pointer; color:#c084fc; font-size:0.86rem; font-weight:700;">+ NIVEL TÉCNICO OPCIONAL: Controles de producción (Circuit Breakers, Kill Switches) y marco regulatorio</summary>
+    <div style="margin-top:1.25rem; font-size:0.92rem; color:var(--tm); line-height:1.7;">
+        <p><strong>Controles recomendados en arquitecturas agénticas:</strong></p>
+        <ul>
+            <li><strong>AI Circuit Breakers:</strong> Interrupción programática ante bucles repetitivos de llamadas a herramientas, tasas anómalas de error o picos de consumo de tokens/gasto.</li>
+            <li><strong>Kill Switches globales y por alcance:</strong> Revocación inmediata de credenciales efímeras de agentes y congelación de permisos de escritura en producción.</li>
+            <li><strong>Principio de mínimo privilegio y Human-in-the-Loop (HITL):</strong> Identidades aisladas por tarea, validación determinista de entradas/salidas y aprobación humana obligatoria para acciones irreversibles.</li>
+        </ul>
+        <h3 style="color:#fff;">Fuentes primarias verificadas</h3>
+        <ol style="padding-left:1.25rem;">
+            <li><strong>Unión Europea (2024).</strong> <em>Reglamento (UE) 2024/1689 (Artificial Intelligence Act) — Artículo 14: Vigilancia humana</em>. <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener" style="color:#c084fc;">EUR-Lex</a></li>
+            <li><strong>NIST (2023).</strong> <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0 — NIST AI 100-1)</em>: funciones Govern, Map, Measure y Manage. <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener" style="color:#c084fc;">NIST</a></li>
+        </ol>
+    </div>
+</details>
+</div></article>
+
+                <!-- Sharing Panel -->
+                                <div class="share-panel">
+                    <span class="mono share-hdr">// compartir_articulo.sh</span>
+                    <div class="share-btns">
+                        <a id="share-linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Falexanderarmentia.com%2Fblog%2Fposts%2Fcuando-la-ia-necesita-su-propio-incident-manager.html" class="btn btn-ghost mag-btn" target="_blank" rel="noopener">
+                            <span>LinkedIn</span>
+                        </a>
+                        <a id="share-twitter" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Falexanderarmentia.com%2Fblog%2Fposts%2Fcuando-la-ia-necesita-su-propio-incident-manager.html&text=Cuando%20la%20IA%20necesita%20su%20propio%20Incident%20Manager%20-%20por%20Alexander%20Armentia" class="btn btn-ghost mag-btn" target="_blank" rel="noopener">
+                            <span>Compartir en X</span>
+                        </a>
+                        <button id="share-copy" class="btn btn-ghost mag-btn" onclick="navigator.clipboard.writeText(window.location.href); document.getElementById('copy-btn-text').textContent='Copiar Enlace'; alert('Enlace copiado al portapapeles');">
+                            <span id="copy-btn-text">Copiar Enlace</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-inner">
+            <span class="mono" style="font-size: 0.8rem; color: var(--td);">// alexander.armentia &middot; madrid &middot; 2026 &middot; blog &nbsp;⚡</span>
+            <a href="/blog/" class="back-top mono" style="font-size: 0.8rem; color: var(--a);">&larr; [blog]</a>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- Script dinámico removido para renderizado estático nativo -->
+    <script src="/alx_v7.js" defer></script>
+</body>
+
+</html>
