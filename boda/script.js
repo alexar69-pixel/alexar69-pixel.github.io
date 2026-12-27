@@ -653,7 +653,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'METHOD:PUBLISH',
             'BEGIN:VEVENT',
             'SUMMARY:🎉 Boda Fiesta - Maqui & Alex',
-            'DESCRIPTION:¡Nos casamos y se viene fiestón! Cóctel cena gourmet, barra libre sin fin y recena en la terraza al aire libre del Centro Nacional de Golf.\\n\\nInfo web: https://alexanderarmentia.com/boda',
+            'DESCRIPTION:¡Nos casamos y se viene fiestón! Cóctel cena gourmet, música en directo, DJ y recena en la terraza al aire libre del Centro Nacional de Golf.\\n\\nInfo web: https://alexanderarmentia.com/boda',
             'LOCATION:Centro Nacional de Golf, Calle Arroyo del Monte 5, 28049 Madrid',
             'DTSTART:20270626T183000Z',
             'DTEND:20270627T023000Z',
@@ -799,7 +799,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.strokeRect(370, 380, 240, 42);
             ctx.fillStyle = '#fef3c7';
             ctx.font = 'bold 15px sans-serif';
-            ctx.fillText('BARRA LIBRE & RECENA', 490, 407);
+            ctx.fillText('MÚSICA EN VIVO & RECENA', 490, 407);
 
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 23px sans-serif';
@@ -819,7 +819,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.font = '17px sans-serif';
             ctx.fillText('20:30 H  •  Cóctel Cena Gourmet & Brindis', 350, 630);
             ctx.fillText('23:15 H  •  Grupo en Directo: Pop Español', 350, 658);
-            ctx.fillText('00:45 H  •  DJ Session Remember & Barra Libre', 350, 686);
+            ctx.fillText('00:45 H  •  DJ Session: Música Remember', 350, 686);
             ctx.fillText('02:30 H  •  Recena de Medianoche', 350, 712);
 
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
