@@ -1528,25 +1528,13 @@ footer p span {
 }
 
 /* 🪩 Party Mode (Modo Discoteca) Styles */
+/* Nota: No aplicar filter/transform sobre body para no romper position: fixed en botones flotantes */
 body.party-mode-active {
   background: radial-gradient(circle at 50% 20%, #2e0854, #0f051d, #05020a) !important;
-  animation: neonPartyGlow 8s infinite alternate ease-in-out;
-}
-
-@keyframes neonPartyGlow {
-  0% {
-    filter: hue-rotate(0deg) contrast(1.05);
-  }
-  50% {
-    filter: hue-rotate(60deg) contrast(1.15);
-  }
-  100% {
-    filter: hue-rotate(120deg) contrast(1.05);
-  }
 }
 
 body.party-mode-active .hero-section::before {
-  background: radial-gradient(circle at 50% 50%, rgba(244, 63, 94, 0.4), rgba(168, 85, 247, 0.3), rgba(6, 182, 212, 0.2), transparent 70%);
+  background: radial-gradient(circle at 50% 50%, rgba(244, 63, 94, 0.45), rgba(168, 85, 247, 0.35), rgba(6, 182, 212, 0.25), transparent 70%);
   animation: discoPulse 2.5s infinite alternate ease-in-out;
 }
 
@@ -1557,32 +1545,59 @@ body.party-mode-active .hero-section::before {
 
 .floating-party-toggle-btn {
   position: fixed;
-  bottom: 24px;
-  left: 24px;
+  bottom: 20px;
+  right: 20px;
   z-index: 999;
-  background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  background: rgba(168, 85, 247, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: #fff;
-  border: 2px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 50px;
-  padding: 12px 20px;
-  font-size: 0.9rem;
+  padding: 9px 16px;
+  font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 10px 25px rgba(168, 85, 247, 0.5);
-  transition: all 0.3s ease;
+  box-shadow: 0 8px 22px rgba(168, 85, 247, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  opacity: 0.9;
 }
 
 .floating-party-toggle-btn:hover {
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 15px 35px rgba(236, 72, 153, 0.7);
+  transform: translateY(-2px) scale(1.04);
+  opacity: 1;
+  box-shadow: 0 12px 28px rgba(236, 72, 153, 0.55);
 }
 
 body.party-mode-active .floating-party-toggle-btn {
-  background: linear-gradient(135deg, #eab308 0%, #f97316 100%);
-  box-shadow: 0 0 20px #eab308, 0 0 40px #f97316;
+  background: rgba(234, 179, 8, 0.9);
+  color: #09090b;
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 18px rgba(234, 179, 8, 0.65);
+}
+
+footer {
+  padding-bottom: 84px !important;
+}
+
+@media (max-width: 768px) {
+  .floating-party-toggle-btn {
+    bottom: 14px;
+    right: 14px;
+    padding: 0;
+    width: 46px;
+    height: 46px;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    opacity: 0.88;
+  }
+  .floating-party-toggle-btn .party-toggle-label {
+    display: none;
+  }
 }
 
 
