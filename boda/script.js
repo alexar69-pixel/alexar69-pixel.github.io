@@ -334,6 +334,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function addGuestbookCard(author, text, dateStr, prepend = true) {
         if (!gbWall) return;
+        const emptyMsg = document.getElementById('gb-empty-msg');
+        if (emptyMsg) emptyMsg.style.display = 'none';
         const card = document.createElement('div');
         card.className = 'gb-card';
         card.innerHTML = `
