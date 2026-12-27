@@ -171,6 +171,59 @@
         </div>
     </section>
 
+    <!-- RSVP Section -->
+    <section id="rsvp" class="rsvp-section">
+        <div class="rsvp-container fade-in">
+            <h2>¡Confirma Asistencia! 🎉</h2>
+            <p>Por favor, dinos si contamos contigo antes del 15 de Mayo de 2027.</p>
+            
+            <form id="rsvp-form" class="rsvp-form">
+                <div class="form-group">
+                    <label for="name">Nombre completo</label>
+                    <input type="text" id="name" autocomplete="name" required placeholder="Ej: María García">
+                </div>
+                <div class="form-group">
+                    <label for="attendance">¿Asistirás al fiestón?</label>
+                    <select id="attendance" required>
+                        <option value="">Selecciona una opción...</option>
+                        <option value="yes">¡De cabeza! No me lo pierdo por nada 🔥</option>
+                        <option value="no">Lo siento, me será imposible ir 😢</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="plusone">¿Vienes con acompañante?</label>
+                    <select id="plusone">
+                        <option value="0">Voy solo/a (¡a conocer gente!)</option>
+                        <option value="1">+1 (1 Acompañante)</option>
+                        <option value="2">+2 o Familia</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transport">¿Cómo tienes pensado volver? 🚕</label>
+                    <select id="transport">
+                        <option value="Aún no lo sé">Aún no lo sé</option>
+                        <option value="Coche propio">Coche propio (parking gratuito en el club)</option>
+                        <option value="Taxi / Uber / Cabify">Taxi / Uber / Cabify</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="diet">Restricciones alimentarias / Alergias</label>
+                    <textarea id="diet" rows="2" placeholder="Alergias, intolerancias, vegetariano, vegano..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="song">Pide tu temazo imprescindible para la pista 🎵</label>
+                    <input type="text" id="song" placeholder="Ej: Danza Kuduro, Tití me preguntó, Flying Free...">
+                </div>
+                <button type="submit" class="btn-primary full-width">🎉 ¡Enviar y que empiece la fiesta!</button>
+            </form>
+            <div id="rsvp-success" class="success-message" style="display:none;">
+                <div class="success-icon">🪩🎉</div>
+                <h3>¡CONFIRMADO CON ÉXITO!</h3>
+                <p>Tu respuesta ha sido guardada. ¡Prepara los zapatos de bailar porque la vamos a liar gordísima!</p>
+            </div>
+        </div>
+    </section>
+
     <!-- Timeline Program Section -->
     <section id="programa" class="story-section section-alt">
         <div class="container text-center">
@@ -493,59 +546,6 @@
                         ¡Por supuesto! A las 02:30 h tendremos recena caliente con mini hamburguesas, salados y churros recién hechos para mantener la energía hasta el final.
                     </p>
                 </details>
-            </div>
-        </div>
-    </section>
-
-    <!-- RSVP Section -->
-    <section id="rsvp" class="rsvp-section">
-        <div class="rsvp-container fade-in">
-            <h2>¡Confirma Asistencia! 🎉</h2>
-            <p>Por favor, dinos si contamos contigo antes del 15 de Mayo de 2027.</p>
-            
-            <form id="rsvp-form" class="rsvp-form">
-                <div class="form-group">
-                    <label for="name">Nombre completo</label>
-                    <input type="text" id="name" autocomplete="name" required placeholder="Ej: María García">
-                </div>
-                <div class="form-group">
-                    <label for="attendance">¿Asistirás al fiestón?</label>
-                    <select id="attendance" required>
-                        <option value="">Selecciona una opción...</option>
-                        <option value="yes">¡De cabeza! No me lo pierdo por nada 🔥</option>
-                        <option value="no">Lo siento, me será imposible ir 😢</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="plusone">¿Vienes con acompañante?</label>
-                    <select id="plusone">
-                        <option value="0">Voy solo/a (¡a conocer gente!)</option>
-                        <option value="1">+1 (1 Acompañante)</option>
-                        <option value="2">+2 o Familia</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="transport">¿Cómo tienes pensado volver? 🚕</label>
-                    <select id="transport">
-                        <option value="Aún no lo sé">Aún no lo sé</option>
-                        <option value="Coche propio">Coche propio (parking gratuito en el club)</option>
-                        <option value="Taxi / Uber / Cabify">Taxi / Uber / Cabify</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="diet">Restricciones alimentarias / Alergias</label>
-                    <textarea id="diet" rows="2" placeholder="Alergias, intolerancias, vegetariano, vegano..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="song">Pide tu temazo imprescindible para la pista 🎵</label>
-                    <input type="text" id="song" placeholder="Ej: Danza Kuduro, Tití me preguntó, Flying Free...">
-                </div>
-                <button type="submit" class="btn-primary full-width">🎉 ¡Enviar y que empiece la fiesta!</button>
-            </form>
-            <div id="rsvp-success" class="success-message" style="display:none;">
-                <div class="success-icon">🪩🎉</div>
-                <h3>¡CONFIRMADO CON ÉXITO!</h3>
-                <p>Tu respuesta ha sido guardada. ¡Prepara los zapatos de bailar porque la vamos a liar gordísima!</p>
             </div>
         </div>
     </section>
