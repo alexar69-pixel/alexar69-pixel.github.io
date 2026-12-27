@@ -16,9 +16,14 @@ function doPost(e) {
   if (data.type === 'rsvp') {
     var sheet = ss.getSheetByName('Confirmaciones') || ss.insertSheet('Confirmaciones');
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(['Fecha', 'Nombre', 'Asistencia', 'Acompañantes', 'Alergias / Dieta', 'Canción sugerida', 'Transporte']);
-    } else if (!sheet.getRange(1, 7).getValue()) {
-      sheet.getRange(1, 7).setValue('Transporte');
+      sheet.appendRow(['Fecha', 'Nombre', 'Asistencia', 'Acompañantes', 'Alergias / Dieta', 'Canción sugerida', 'Transporte', 'Nombres acompañantes']);
+    } else {
+      if (!sheet.getRange(1, 7).getValue()) {
+        sheet.getRange(1, 7).setValue('Transporte');
+      }
+      if (!sheet.getRange(1, 8).getValue()) {
+        sheet.getRange(1, 8).setValue('Nombres acompañantes');
+      }
     }
     sheet.appendRow([
       now,
@@ -27,7 +32,8 @@ function doPost(e) {
       data.plusone || '0',
       data.diet || '',
       data.song || '',
-      data.transport || ''
+      data.transport || '',
+      data.companions || ''
     ]);
   } else if (data.type === 'guestbook') {
     var gbSheet = ss.getSheetByName('Deseos') || ss.insertSheet('Deseos');

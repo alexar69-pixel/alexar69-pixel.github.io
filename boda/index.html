@@ -191,12 +191,12 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="plusone">¿Vienes con acompañante?</label>
-                    <select id="plusone">
-                        <option value="0">Voy solo/a (¡a conocer gente!)</option>
-                        <option value="1">+1 (1 Acompañante)</option>
-                        <option value="2">+2 o Familia</option>
-                    </select>
+                    <label for="plusone">¿Cuántos acompañantes vienen contigo? (0 si vienes solo/a)</label>
+                    <input type="number" id="plusone" min="0" max="30" value="0" inputmode="numeric" required style="width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05); color: #fff; font-size: 1rem;">
+                </div>
+                <div id="companions-wrapper" class="form-group" style="display: none; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 14px; padding: 16px;">
+                    <label style="color: var(--accent-blue); margin-bottom: 10px; display: block;">Nombres completos de tus acompañantes (obligatorio) 👥</label>
+                    <div id="companions-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
                 </div>
                 <div class="form-group">
                     <label for="transport">¿Cómo vendrás? (Coche particular o VTC / Taxi) 🚗🚕</label>
@@ -1055,6 +1055,6 @@
             setInterval(updateVipLock, 1000);
         })();
     </script>
-    <script src="script.js?v=20261227m"></script>
+    <script src="script.js?v=20261227n"></script>
 </body>
 </html>

@@ -243,6 +243,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxepWlkn9TCkCLya8Ktu-Pk1gk4GkIY5p-vTsMREIfcPol2LbttWf8LZb-D7bxW4PWG/exec';
     const rsvpForm = document.getElementById('rsvp-form');
     const rsvpSuccess = document.getElementById('rsvp-success');
+    const plusoneInput = document.getElementById('plusone');
+    const companionsWrapper = document.getElementById('companions-wrapper');
+    const companionsList = document.getElementById('companions-list');
+
+    function syncCompanionFields() {
+        if (!plusoneInput || !companionsWrapper || !companionsList) return;
+        let count = parseInt(plusoneInput.value, 10);
+        if (isNaN(count) || count < 0) count = 0;
+        if (count > 30) {
+            count = 30;
+            plusoneInput.value = '30';
+        }
+
+        const existingValues = Array.from(companionsList.querySelectorAll('.companion-name-input')).map(el => el.value);
+        companionsList.innerHTML = '';
+
+        if (count === 0) {
+            companionsWrapper.style.display = 'none';
+            return;
+        }
+
+        companionsWrapper.style.display = 'block';
+        for (let i = 0; i < count; i++) {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'companion-name-input';
+            input.required = true;
+            input.placeholder = `Nombre completo del acompañante ${i + 1}`;
+            input.value = existingValues[i] || '';
+            input.style.cssText = 'width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); background: rgba(9,9,11,0.7); color: #fff; font-size: 0.95rem;';
+            companionsList.appendChild(input);
+        }
+    }
+
+    if (plusoneInput) {
+        plusoneInput.addEventListener('input', syncCompanionFields);
+        plusoneInput.addEventListener('change', syncCompanionFields);
+    }
 
     // Check if user already submitted before
     const existingSubmission = localStorage.getItem('wedding_rsvp');
@@ -262,12 +300,18 @@ document.addEventListener('DOMContentLoaded', () => {
             const name = document.getElementById('name').value;
             const attendance = document.getElementById('attendance').value;
             const plusone = document.getElementById('plusone').value;
+            const companions = companionsList
+                ? Array.from(companionsList.querySelectorAll('.companion-name-input'))
+                    .map(el => el.value.trim())
+                    .filter(Boolean)
+                    .join(', ')
+                : '';
             const transportEl = document.getElementById('transport');
             const transport = transportEl ? transportEl.value : 'Aún no lo sé';
             const diet = document.getElementById('diet').value;
             const song = document.getElementById('song').value;
 
-            const formData = { type: 'rsvp', name, attendance, plusone, transport, diet, song, timestamp: new Date().toISOString() };
+            const formData = { type: 'rsvp', name, attendance, plusone, companions, transport, diet, song, timestamp: new Date().toISOString() };
 
             try {
                 if (GOOGLE_SCRIPT_URL) {
