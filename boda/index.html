@@ -638,40 +638,25 @@
     <!-- VIP Pass Festival Modal -->
     <div id="modal-vip-pass" class="modal-overlay" aria-hidden="true">
         <div class="modal-content" style="max-width: 480px; padding: 0; background: transparent; border: none; box-shadow: none;">
-            <div class="vip-ticket-card festival-pass-card" style="border-radius: 24px; padding: 30px 24px; color: #fff; text-align: center; position: relative; overflow: hidden;">
-                <div class="festival-lanyard-strip">
-                    <span class="festival-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-                    <span>OFFICIAL FESTIVAL PASS • EDITION 2027</span>
-                    <span class="festival-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-                </div>
-                <button class="modal-close" id="btn-close-vip-modal" onclick="closeVipModalDirectly()" aria-label="Cerrar ventana" style="top: 46px; right: 15px;">&times;</button>
+            <div class="vip-ticket-card" style="background: linear-gradient(145deg, #18181b 0%, #09090b 100%); border: 2px solid var(--accent-gold); border-radius: 24px; padding: 30px 24px; color: #fff; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.8); overflow: hidden;">
+                <button class="modal-close" id="btn-close-vip-modal" onclick="closeVipModalDirectly()" aria-label="Cerrar ventana" style="top: 15px; right: 15px;">&times;</button>
+                
+                <div style="font-size: 0.75rem; letter-spacing: 3px; color: var(--accent-gold); text-transform: uppercase; font-weight: 700; margin-bottom: 6px;">OFFICIAL FESTIVAL PASS • MADRID 2027</div>
+                <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 4px;">MAQUI <span style="color: var(--accent-gold);">&</span> ALEX</h3>
+                <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">BODA FIESTA • 26 JUNIO 2027 • 20:00 H</div>
 
-                <div style="font-size: 0.72rem; letter-spacing: 3px; color: #22d3ee; text-transform: uppercase; font-weight: 800; margin-bottom: 4px;">MAIN STAGE • MADRID SUMMER FEST</div>
-                <h3 style="font-family: var(--font-heading); font-size: 2rem; margin-bottom: 4px; text-shadow: 0 0 20px rgba(236,72,153,0.45);">MAQUI <span style="color: #fbbf24;">&amp;</span> ALEX <span style="font-size: 1.1rem; color: #ec4899;">FEST</span></h3>
-                <div style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 18px;">26 JUNIO 2027 • PUERTAS 20:00 H • HASTA EL AMANECER</div>
-
-                <div style="background: rgba(255,255,255,0.05); border: 1px dashed rgba(236, 72, 153, 0.45); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px;">
-                    <label for="vip-guest-name" style="font-size: 0.74rem; color: #fbbf24; display: block; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;">Titular del Pase Backstage</label>
-                    <input type="text" id="vip-guest-name" placeholder="Escribe tu nombre artístico o real..." style="width: 100%; text-align: center; font-size: 1.18rem; font-weight: 700; background: transparent; border: none; border-bottom: 2px solid #22d3ee; color: #fff; padding: 6px; outline: none;">
-
-                    <div style="display: flex; gap: 6px; justify-content: center; margin-top: 14px; flex-wrap: wrap;">
-                        <span style="background: rgba(236, 72, 153, 0.22); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.5); padding: 4px 11px; border-radius: 50px; font-size: 0.72rem; font-weight: 700;">🎧 BACKSTAGE VIP</span>
-                        <span style="background: rgba(34, 211, 238, 0.18); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.45); padding: 4px 11px; border-radius: 50px; font-size: 0.72rem; font-weight: 700;">⚡ ALL STAGES</span>
-                        <span style="background: rgba(251, 191, 36, 0.18); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.45); padding: 4px 11px; border-radius: 50px; font-size: 0.72rem; font-weight: 700;">🍸 BARRA LIBRE</span>
+                <div style="background: rgba(255,255,255,0.05); border: 1px dashed rgba(255,255,255,0.2); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+                    <label for="vip-guest-name" style="font-size: 0.8rem; color: var(--accent-gold); display: block; margin-bottom: 8px; font-weight: 600; text-transform: uppercase;">Nombre del Titular VIP</label>
+                    <input type="text" id="vip-guest-name" placeholder="Escribe tu nombre..." style="width: 100%; text-align: center; font-size: 1.2rem; font-weight: 700; background: transparent; border: none; border-bottom: 2px solid var(--accent-gold); color: #fff; padding: 6px; outline: none;">
+                    
+                    <div style="display: flex; gap: 8px; justify-content: center; margin-top: 15px; flex-wrap: wrap;">
+                        <span style="background: rgba(244, 63, 94, 0.2); color: #f43f5e; border: 1px solid rgba(244, 63, 94, 0.4); padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 700;">ACCESO FULL VIP</span>
+                        <span style="background: rgba(212, 175, 55, 0.2); color: #d4af37; border: 1px solid rgba(212, 175, 55, 0.4); padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 700;">BARRA LIBRE & RECENA</span>
                     </div>
                 </div>
 
-                <div class="festival-lineup-box">
-                    <div style="font-size: 0.7rem; letter-spacing: 2px; color: #22d3ee; font-weight: 800; margin-bottom: 6px; text-align: center;">🔥 LINE-UP &amp; SET TIMES</div>
-                    <div class="festival-lineup-row"><span style="color:#fbbf24; font-weight:700;">20:00 H</span><span>🌅 Sunset Stage · Cóctel &amp; Brindis</span></div>
-                    <div class="festival-lineup-row"><span style="color:#f472b6; font-weight:700;">22:30 H</span><span>🎛️ Main Stage · DJ Live Set &amp; Pista</span></div>
-                    <div class="festival-lineup-row"><span style="color:#22d3ee; font-weight:700;">02:30 H</span><span>🍔 Afterhours · Recena &amp; Bis Final</span></div>
-                </div>
-
-                <div class="festival-stub-divider"></div>
-
-                <div style="font-family: monospace; font-size: 1.7rem; letter-spacing: 5px; color: rgba(255,255,255,0.72); margin-bottom: 6px;">||| | |||| | ||| ||||</div>
-                <div style="font-size: 0.72rem; letter-spacing: 1.5px; color: var(--text-secondary); margin-bottom: 16px;">PASS #MA-2027-VIP • CENTRO NACIONAL DE GOLF · MADRID</div>
+                <div style="font-family: monospace; font-size: 1.8rem; letter-spacing: 6px; color: rgba(255,255,255,0.6); margin-bottom: 15px;">||| | |||| | ||| ||||</div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 18px;">CENTRO NACIONAL DE GOLF • MADRID</div>
 
                 <!-- Wallet & Save Actions -->
                 <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 18px; margin-top: 10px;">
