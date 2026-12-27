@@ -327,11 +327,29 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             localStorage.setItem('wedding_rsvp', JSON.stringify(formData));
+            submitBtn.textContent = '🎉 ¡Enviar y que empiece la fiesta!';
+            submitBtn.disabled = false;
             rsvpForm.style.display = 'none';
             if (rsvpSuccess) {
                 rsvpSuccess.style.display = 'block';
             }
             launchConfetti();
+        });
+    }
+
+    const btnRsvpAnother = document.getElementById('btn-rsvp-another');
+    if (btnRsvpAnother && rsvpForm && rsvpSuccess) {
+        btnRsvpAnother.addEventListener('click', () => {
+            rsvpForm.reset();
+            if (plusoneInput) plusoneInput.value = '0';
+            syncCompanionFields();
+            const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.textContent = '🎉 ¡Enviar y que empiece la fiesta!';
+                submitBtn.disabled = false;
+            }
+            rsvpSuccess.style.display = 'none';
+            rsvpForm.style.display = 'block';
         });
     }
 
