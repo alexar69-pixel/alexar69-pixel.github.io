@@ -697,17 +697,18 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.fillText('Calle Arroyo del Monte, 5 • Apertura de Puertas 20:00 H', 350, 545);
 
         ctx.fillStyle = 'rgba(255,255,255,0.06)';
-        ctx.fillRect(70, 580, 560, 145);
+        ctx.fillRect(70, 580, 560, 152);
         ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
-        ctx.strokeRect(70, 580, 560, 145);
+        ctx.strokeRect(70, 580, 560, 152);
         ctx.fillStyle = '#22d3ee';
         ctx.font = 'bold 19px sans-serif';
-        ctx.fillText('LINE-UP & SET TIMES', 350, 614);
+        ctx.fillText('LINE-UP & SET TIMES', 350, 610);
         ctx.fillStyle = '#ffffff';
-        ctx.font = '18px sans-serif';
-        ctx.fillText('20:00 H  •  Sunset Stage: Cóctel & Brindis', 350, 650);
-        ctx.fillText('22:30 H  •  Main Stage: Headliner DJ Set & Pista', 350, 680);
-        ctx.fillText('02:30 H  •  Afterhours: Recena & Bis Final', 350, 710);
+        ctx.font = '17px sans-serif';
+        ctx.fillText('20:00 H  •  Cóctel Cena Gourmet & Brindis', 350, 640);
+        ctx.fillText('23:00 H  •  Grupo en Directo: Pop Español', 350, 668);
+        ctx.fillText('00:30 H  •  DJ Session Remember & Barra Libre', 350, 696);
+        ctx.fillText('02:30 H  •  Recena de Medianoche', 350, 724);
 
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
         ctx.setLineDash([10, 8]);
