@@ -302,7 +302,9 @@
 
             <!-- Guest Uploaded Photos Grid -->
             <div class="polaroid-grid fade-in" id="guest-photos-grid">
-                <!-- Dynamically rendered guest photos -->
+                <div id="empty-photos-msg" style="grid-column: 1 / -1; text-align: center; opacity: 0.75; padding: 20px; background: rgba(255,255,255,0.03); border-radius: 16px; border: 1px dashed rgba(255,255,255,0.12);">
+                    Todavía no hay fotos en el muro. ¡Estrena el álbum subiendo la primera! 📸✨
+                </div>
             </div>
         </div>
     </section>
@@ -1060,6 +1062,6 @@
             setInterval(updateVipLock, 1000);
         })();
     </script>
-    <script src="script.js?v=20261227f"></script>
+    <script src="script.js?v=20261227g"></script>
 </body>
 </html>

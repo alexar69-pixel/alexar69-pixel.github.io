@@ -6,6 +6,8 @@
 //   - Quién tiene acceso: Cualquier usuario
 // ============================================================================
 
+var DRIVE_FOLDER_ID = '1F6XGTyXOsC2gkzGyc4vgpech0YUMIe31';
+
 function doPost(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var data = JSON.parse(e.postData.contents);
@@ -14,12 +16,12 @@ function doPost(e) {
   if (data.type === 'rsvp') {
     var sheet = ss.getSheetByName('Confirmaciones') || ss.insertSheet('Confirmaciones');
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(['Fecha', 'Nombre', 'Email', 'Acompañantes', 'Alergias / Dieta', 'Canción sugerida']);
+      sheet.appendRow(['Fecha', 'Nombre', 'Asistencia', 'Acompañantes', 'Alergias / Dieta', 'Canción sugerida']);
     }
     sheet.appendRow([
       now,
       data.name || '',
-      data.email || '',
+      data.attendance || '',
       data.plusone || '0',
       data.diet || '',
       data.song || ''
@@ -34,6 +36,32 @@ function doPost(e) {
       data.author || '',
       data.text || ''
     ]);
+  } else if (data.type === 'photo' && data.imageData) {
+    var photoSheet = ss.getSheetByName('Fotos') || ss.insertSheet('Fotos');
+    if (photoSheet.getLastRow() === 0) {
+      photoSheet.appendRow(['Fecha', 'Autor', 'Pie de foto', 'FileId', 'URL']);
+    }
+
+    var base64 = data.imageData.split(',')[1] || data.imageData;
+    var decoded = Utilities.base64Decode(base64);
+    var safeAuthor = (data.author || 'invitado').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 30);
+    var fileName = 'boda_' + Utilities.formatDate(now, 'Europe/Madrid', 'yyyyMMdd_HHmmss') + '_' + safeAuthor + '.jpg';
+    var blob = Utilities.newBlob(decoded, 'image/jpeg', fileName);
+
+    var folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
+    var file = folder.createFile(blob);
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+
+    var fileId = file.getId();
+    var publicUrl = 'https://lh3.googleusercontent.com/d/' + fileId + '=w800';
+
+    photoSheet.appendRow([
+      now,
+      data.author || '',
+      data.caption || '',
+      fileId,
+      publicUrl
+    ]);
   }
 
   return ContentService
@@ -44,7 +72,9 @@ function doPost(e) {
 function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var gbSheet = ss.getSheetByName('Deseos');
+  var photoSheet = ss.getSheetByName('Fotos');
   var messages = [];
+  var photos = [];
 
   if (gbSheet && gbSheet.getLastRow() > 1) {
     var rows = gbSheet.getRange(2, 1, gbSheet.getLastRow() - 1, 3).getValues();
@@ -59,7 +89,21 @@ function doGet(e) {
     }
   }
 
+  if (photoSheet && photoSheet.getLastRow() > 1) {
+    var photoRows = photoSheet.getRange(2, 1, photoSheet.getLastRow() - 1, 5).getValues();
+    for (var j = photoRows.length - 1; j >= 0; j--) {
+      var pd = photoRows[j][0];
+      var pDateLabel = pd instanceof Date ? Utilities.formatDate(pd, 'Europe/Madrid', 'dd/MM/yyyy HH:mm') : String(pd);
+      photos.push({
+        dateStr: pDateLabel,
+        author: String(photoRows[j][1]),
+        caption: String(photoRows[j][2]),
+        dataUrl: String(photoRows[j][4])
+      });
+    }
+  }
+
   return ContentService
-    .createTextOutput(JSON.stringify({ status: 'ok', messages: messages }))
+    .createTextOutput(JSON.stringify({ status: 'ok', messages: messages, photos: photos }))
     .setMimeType(ContentService.MimeType.JSON);
 }

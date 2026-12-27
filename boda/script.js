@@ -345,6 +345,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function loadLocalPhotos() {
+        const savedPhotos = JSON.parse(localStorage.getItem('wedding_user_photos') || '[]');
+        if (savedPhotos.length > 0) {
+            savedPhotos.forEach(p => renderGuestPhoto(p.author, p.caption, p.dataUrl, p.dateStr, false));
+        }
+    }
+
     if (GOOGLE_SCRIPT_URL) {
         fetch(GOOGLE_SCRIPT_URL)
             .then(res => res.json())
@@ -356,8 +363,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     loadLocalGuestbook();
                 }
+
+                if (data && Array.isArray(data.photos) && data.photos.length > 0) {
+                    data.photos.forEach(p => {
+                        renderGuestPhoto(p.author, p.caption, p.dataUrl, p.dateStr || 'En la fiesta 🪩', false);
+                    });
+                } else {
+                    loadLocalPhotos();
+                }
             })
-            .catch(() => loadLocalGuestbook());
+            .catch(() => {
+                loadLocalGuestbook();
+                loadLocalPhotos();
+            });
     } else {
         loadLocalGuestbook();
     }
@@ -387,10 +405,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (gbForm) {
         gbForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const author = document.getElementById('gb-name').value;
-            const text = document.getElementById('gb-message').value;
+            const author = document.getElementById('gb-name').value.trim();
+            const text = document.getElementById('gb-message').value.trim();
+            const submitBtn = gbForm.querySelector('button[type="submit"]');
 
             if (author && text) {
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Publicando...';
+                }
+
                 const dateStr = 'Justo ahora';
                 addGuestbookCard(author, text, dateStr, true);
 
@@ -414,6 +438,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Reset form & trigger confetti
                 gbForm.reset();
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '💬 Publicar Mensaje';
+                }
                 launchConfetti();
             }
         });
@@ -502,17 +530,43 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Load saved guest photos from localStorage
-    const savedPhotos = JSON.parse(localStorage.getItem('wedding_user_photos') || '[]');
-    if (savedPhotos.length > 0) {
-        savedPhotos.forEach(p => renderGuestPhoto(p.author, p.caption, p.dataUrl, p.dateStr, false));
+    // Load saved guest photos from localStorage when Google Script is not configured
+    if (!GOOGLE_SCRIPT_URL) {
+        loadLocalPhotos();
+    }
+
+    function compressPhotoDataUrl(rawDataUrl, maxSide = 1000, quality = 0.78) {
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => {
+                let width = img.width;
+                let height = img.height;
+                if (width > maxSide || height > maxSide) {
+                    if (width >= height) {
+                        height = Math.round((height * maxSide) / width);
+                        width = maxSide;
+                    } else {
+                        width = Math.round((width * maxSide) / height);
+                        height = maxSide;
+                    }
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+                resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = () => resolve(rawDataUrl);
+            img.src = rawDataUrl;
+        });
     }
 
     if (photoForm) {
         photoForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const author = document.getElementById('photo-author').value;
-            const caption = document.getElementById('photo-caption').value;
+            const author = document.getElementById('photo-author').value.trim();
+            const caption = document.getElementById('photo-caption').value.trim();
             const file = photoFileInput.files[0];
 
             if (author && file) {
@@ -521,20 +575,39 @@ document.addEventListener('DOMContentLoaded', () => {
                 submitBtn.disabled = true;
 
                 const reader = new FileReader();
-                reader.onload = (evt) => {
-                    const dataUrl = evt.target.result;
+                reader.onload = async (evt) => {
+                    const dataUrl = await compressPhotoDataUrl(evt.target.result);
                     const dateStr = 'En la fiesta 🪩';
 
                     renderGuestPhoto(author, caption, dataUrl, dateStr, true);
 
-                    // Save to localStorage (limiting max 10 photos for storage safety)
+                    // Save to localStorage (limiting max 10 compressed photos for storage safety)
                     try {
                         const currentPhotos = JSON.parse(localStorage.getItem('wedding_user_photos') || '[]');
                         currentPhotos.unshift({ author, caption, dataUrl, dateStr });
                         if (currentPhotos.length > 10) currentPhotos.pop();
                         localStorage.setItem('wedding_user_photos', JSON.stringify(currentPhotos));
-                    } catch(err) {
+                    } catch (err) {
                         console.warn('Storage limit exceeded:', err);
+                    }
+
+                    // Sync shared photo to Google Drive + Google Sheets when configured
+                    try {
+                        if (GOOGLE_SCRIPT_URL) {
+                            await fetch(GOOGLE_SCRIPT_URL, {
+                                method: 'POST',
+                                mode: 'no-cors',
+                                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                body: JSON.stringify({
+                                    type: 'photo',
+                                    author,
+                                    caption,
+                                    imageData: dataUrl
+                                })
+                            });
+                        }
+                    } catch (err) {
+                        console.warn('No se pudo subir la foto a Google Drive:', err);
                     }
 
                     // Reset form & close modal
