@@ -588,23 +588,40 @@ document.addEventListener('DOMContentLoaded', () => {
         const ctx = canvas.getContext('2d');
 
         const grad = ctx.createLinearGradient(0, 0, 700, 1050);
-        grad.addColorStop(0, '#16092b');
-        grad.addColorStop(0.45, '#0b0616');
-        grad.addColorStop(1, '#040409');
+        grad.addColorStop(0, '#2a0845');
+        grad.addColorStop(0.45, '#120726');
+        grad.addColorStop(1, '#05030d');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, 700, 1050);
 
-        const beam1 = ctx.createRadialGradient(120, 80, 10, 120, 80, 420);
-        beam1.addColorStop(0, 'rgba(236, 72, 153, 0.28)');
-        beam1.addColorStop(1, 'rgba(236, 72, 153, 0)');
-        ctx.fillStyle = beam1;
-        ctx.fillRect(0, 0, 700, 600);
+        const lasers = [
+            { x0: 110, x1: 420, col: 'rgba(236, 72, 153, 0.22)' },
+            { x0: 590, x1: 260, col: 'rgba(34, 211, 238, 0.22)' },
+            { x0: 350, x1: 90,  col: 'rgba(168, 85, 247, 0.18)' },
+            { x0: 350, x1: 610, col: 'rgba(251, 191, 36, 0.15)' }
+        ];
+        for (let l = 0; l < lasers.length; l++) {
+            ctx.fillStyle = lasers[l].col;
+            ctx.beginPath();
+            ctx.moveTo(lasers[l].x0, 75);
+            ctx.lineTo(lasers[l].x1 - 110, 740);
+            ctx.lineTo(lasers[l].x1 + 110, 740);
+            ctx.closePath();
+            ctx.fill();
+        }
 
-        const beam2 = ctx.createRadialGradient(580, 80, 10, 580, 80, 420);
-        beam2.addColorStop(0, 'rgba(34, 211, 238, 0.25)');
-        beam2.addColorStop(1, 'rgba(34, 211, 238, 0)');
-        ctx.fillStyle = beam2;
-        ctx.fillRect(0, 0, 700, 600);
+        ctx.fillStyle = 'rgba(5, 3, 13, 0.85)';
+        for (let c = 25; c < 675; c += 22) {
+            const ch = 18 + ((c * 13) % 16);
+            ctx.beginPath();
+            ctx.arc(c, 752 - ch, 9, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillRect(c - 10, 752 - ch, 20, ch);
+            if (c % 44 === 25) {
+                ctx.fillRect(c - 12, 752 - ch - 18, 4, 18);
+                ctx.fillRect(c + 8, 752 - ch - 15, 4, 15);
+            }
+        }
 
         const ribbonGrad = ctx.createLinearGradient(20, 20, 680, 78);
         ribbonGrad.addColorStop(0, '#ec4899');
