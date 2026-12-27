@@ -16,6 +16,8 @@
   --accent-main: #F43F5E; /* Vibrant Rose / Neon Pink */
   --accent-glow: rgba(244, 63, 94, 0.5); /* Glow effect */
   --accent-gold: #D4AF37; /* Touch of classic elegance */
+  --accent-blue: #38BDF8; /* Luminous Blue */
+  --accent-blue-glow: rgba(56, 189, 248, 0.35);
   
   /* Typography */
   --font-heading: 'Playfair Display', serif; /* Elegante */
@@ -175,7 +177,8 @@ a:hover {
 
 .countdown-box:hover {
   transform: translateY(-4px);
-  border-color: var(--accent-main);
+  border-color: var(--accent-blue);
+  box-shadow: 0 10px 28px var(--accent-blue-glow);
 }
 
 .countdown-num {
@@ -376,12 +379,14 @@ nav.scrolled {
   position: absolute;
   top: -10%;
   left: -10%;
-  width: 50vw;
-  height: 50vw;
-  background: radial-gradient(circle, rgba(244, 63, 94, 0.15) 0%, transparent 70%);
+  width: 52vw;
+  height: 52vw;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(14, 165, 233, 0.08) 45%, transparent 70%);
   border-radius: 50%;
   filter: blur(60px);
   z-index: 0;
+  will-change: transform;
+  transform: translate3d(0, calc(var(--parallax-y, 0px) * 0.35), 0);
 }
 
 .hero::after {
@@ -391,10 +396,12 @@ nav.scrolled {
   right: -10%;
   width: 50vw;
   height: 50vw;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, transparent 70%);
   border-radius: 50%;
   filter: blur(60px);
   z-index: 0;
+  will-change: transform;
+  transform: translate3d(0, calc(var(--parallax-y, 0px) * -0.25), 0);
 }
 
 .hero-content {
@@ -402,6 +409,21 @@ nav.scrolled {
   z-index: 10;
   padding: 0 20px;
   max-width: 800px;
+  will-change: transform;
+  transform: translate3d(0, calc(var(--parallax-y, 0px) * 0.12), 0);
+}
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-blue));
+  box-shadow: 0 0 10px var(--accent-blue-glow);
+  z-index: 1005;
+  pointer-events: none;
+  transition: width 0.08s linear;
 }
 
 .subtitle {
@@ -1481,6 +1503,18 @@ footer p span {
     max-height: 88vh;
   }
 
+  .story-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .story-image {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .story-image::after {
+    top: 12px;
+    left: 12px;
+  }
   .stats-grid {
     grid-template-columns: 1fr;
   }
@@ -1492,6 +1526,15 @@ footer p span {
   }
   .form-row {
     flex-direction: column;
+  }
+  .timeline-container::before {
+    left: 14px;
+  }
+  .timeline-item {
+    padding-left: 38px;
+  }
+  .timeline-icon {
+    left: 0;
   }
 }
 

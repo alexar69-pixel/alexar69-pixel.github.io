@@ -962,6 +962,37 @@ document.addEventListener('DOMContentLoaded', () => {
             if (text) text.textContent = 'Modo Fiesta';
         }
     };
+
+    // 15. Hero Parallax & Scroll Progress Bar (GPU-friendly)
+    const heroSection = document.querySelector('.hero');
+    const scrollProgressBar = document.getElementById('scroll-progress');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let scrollTicking = false;
+
+    function updateScrollEffects() {
+        const scrollY = window.scrollY || window.pageYOffset;
+
+        if (scrollProgressBar) {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+            scrollProgressBar.style.width = pct + '%';
+        }
+
+        if (heroSection && !prefersReducedMotion) {
+            const clampedY = Math.min(scrollY, window.innerHeight);
+            heroSection.style.setProperty('--parallax-y', clampedY + 'px');
+        }
+
+        scrollTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+            window.requestAnimationFrame(updateScrollEffects);
+            scrollTicking = true;
+        }
+    }, { passive: true });
+    updateScrollEffects();
 });
 
 
