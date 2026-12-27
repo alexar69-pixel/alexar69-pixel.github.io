@@ -240,7 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(launchConfetti, 800);
 
     // 5. RSVP Form Handling with Transparent Google Sheets Integration + LocalStorage Fallback
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxepWlkn9TCkCLya8Ktu-Pk1gk4GkIY5p-vTsMREIfcPol2LbttWf8LZb-D7bxW4PWG/exec';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyfL5Dx_IzVqgsICeuDE2yF-tsehxpbEF8NCw7DcsSXbdp6ziVF9KpTvQtfjfdAXbjV/exec';
     const rsvpForm = document.getElementById('rsvp-form');
     const rsvpSuccess = document.getElementById('rsvp-success');
     const plusoneInput = document.getElementById('plusone');
