@@ -576,9 +576,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     window.generateVipTicketImage = function() {
-        if (typeof generateVipTicketImage === 'function') {
-            // Function in inline script or defined globally
-        }
         const guestNameInput = document.getElementById('vip-guest-name');
         const guestName = (guestNameInput && guestNameInput.value.trim()) ? guestNameInput.value.trim() : 'INVITADO VIP';
 
@@ -587,169 +584,154 @@ document.addEventListener('DOMContentLoaded', () => {
         canvas.height = 1050;
         const ctx = canvas.getContext('2d');
 
-        const grad = ctx.createLinearGradient(0, 0, 700, 1050);
-        grad.addColorStop(0, '#2a0845');
-        grad.addColorStop(0.45, '#120726');
-        grad.addColorStop(1, '#05030d');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 700, 1050);
-
-        const lasers = [
-            { x0: 110, x1: 420, col: 'rgba(236, 72, 153, 0.22)' },
-            { x0: 590, x1: 260, col: 'rgba(34, 211, 238, 0.22)' },
-            { x0: 350, x1: 90,  col: 'rgba(168, 85, 247, 0.18)' },
-            { x0: 350, x1: 610, col: 'rgba(251, 191, 36, 0.15)' }
-        ];
-        for (let l = 0; l < lasers.length; l++) {
-            ctx.fillStyle = lasers[l].col;
-            ctx.beginPath();
-            ctx.moveTo(lasers[l].x0, 75);
-            ctx.lineTo(lasers[l].x1 - 110, 740);
-            ctx.lineTo(lasers[l].x1 + 110, 740);
-            ctx.closePath();
-            ctx.fill();
-        }
-
-        ctx.fillStyle = 'rgba(5, 3, 13, 0.85)';
-        for (let c = 25; c < 675; c += 22) {
-            const ch = 18 + ((c * 13) % 16);
-            ctx.beginPath();
-            ctx.arc(c, 752 - ch, 9, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillRect(c - 10, 752 - ch, 20, ch);
-            if (c % 44 === 25) {
-                ctx.fillRect(c - 12, 752 - ch - 18, 4, 18);
-                ctx.fillRect(c + 8, 752 - ch - 15, 4, 15);
+        function drawTicket(bgImg) {
+            if (bgImg) {
+                const scale = Math.max(700 / bgImg.width, 1050 / bgImg.height);
+                const dw = bgImg.width * scale;
+                const dh = bgImg.height * scale;
+                ctx.drawImage(bgImg, (700 - dw) / 2, (1050 - dh) / 2, dw, dh);
+                const shade = ctx.createLinearGradient(0, 0, 0, 1050);
+                shade.addColorStop(0, 'rgba(10, 6, 18, 0.72)');
+                shade.addColorStop(0.5, 'rgba(10, 6, 18, 0.45)');
+                shade.addColorStop(1, 'rgba(5, 3, 12, 0.85)');
+                ctx.fillStyle = shade;
+                ctx.fillRect(0, 0, 700, 1050);
+            } else {
+                const grad = ctx.createLinearGradient(0, 0, 700, 1050);
+                grad.addColorStop(0, '#2a0845');
+                grad.addColorStop(0.5, '#120726');
+                grad.addColorStop(1, '#05030d');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, 700, 1050);
             }
-        }
 
-        const ribbonGrad = ctx.createLinearGradient(20, 20, 680, 78);
-        ribbonGrad.addColorStop(0, '#ec4899');
-        ribbonGrad.addColorStop(0.5, '#8b5cf6');
-        ribbonGrad.addColorStop(1, '#06b6d4');
-        ctx.fillStyle = ribbonGrad;
-        ctx.fillRect(20, 20, 660, 56);
+            const ribbonGrad = ctx.createLinearGradient(20, 20, 680, 78);
+            ribbonGrad.addColorStop(0, '#f59e0b');
+            ribbonGrad.addColorStop(0.5, '#ec4899');
+            ribbonGrad.addColorStop(1, '#8b5cf6');
+            ctx.fillStyle = ribbonGrad;
+            ctx.fillRect(20, 20, 660, 56);
 
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 6;
-        if (ctx.roundRect) {
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 6;
+            if (ctx.roundRect) {
+                ctx.beginPath();
+                ctx.roundRect(20, 20, 660, 1010, 32);
+                ctx.stroke();
+            } else {
+                ctx.strokeRect(20, 20, 660, 1010);
+            }
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.fillText('OFFICIAL FESTIVAL PASS • EDITION 2027', 350, 55);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 50px serif';
+            ctx.fillText('MAQUI & ALEX FEST', 350, 165);
+
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 19px sans-serif';
+            ctx.fillText('MAIN STAGE • 26 JUNIO 2027 • 20:00 H', 350, 206);
+
+            ctx.fillStyle = 'rgba(10, 6, 18, 0.72)';
+            ctx.fillRect(70, 250, 560, 195);
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(70, 250, 560, 195);
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 17px sans-serif';
+            ctx.fillText('TITULAR DEL PASE BACKSTAGE VIP', 350, 290);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 36px sans-serif';
+            ctx.fillText(guestName.toUpperCase(), 350, 347);
+
+            ctx.fillStyle = 'rgba(236, 72, 153, 0.35)';
+            ctx.fillRect(90, 380, 240, 42);
+            ctx.strokeStyle = '#f472b6';
+            ctx.strokeRect(90, 380, 240, 42);
+            ctx.fillStyle = '#fdf2f8';
+            ctx.font = 'bold 15px sans-serif';
+            ctx.fillText('BACKSTAGE & ALL STAGES', 210, 407);
+
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.28)';
+            ctx.fillRect(370, 380, 240, 42);
+            ctx.strokeStyle = '#fbbf24';
+            ctx.strokeRect(370, 380, 240, 42);
+            ctx.fillStyle = '#fef3c7';
+            ctx.font = 'bold 15px sans-serif';
+            ctx.fillText('BARRA LIBRE & RECENA', 490, 407);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 23px sans-serif';
+            ctx.fillText('CENTRO NACIONAL DE GOLF • MADRID', 350, 495);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.font = '17px sans-serif';
+            ctx.fillText('Calle Arroyo del Monte, 5 • Apertura de Puertas 20:00 H', 350, 528);
+
+            ctx.fillStyle = 'rgba(10, 6, 18, 0.78)';
+            ctx.fillRect(70, 565, 560, 156);
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+            ctx.strokeRect(70, 565, 560, 156);
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 19px sans-serif';
+            ctx.fillText('LINE-UP & SET TIMES', 350, 598);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '17px sans-serif';
+            ctx.fillText('20:00 H  •  Cóctel Cena Gourmet & Brindis', 350, 630);
+            ctx.fillText('23:00 H  •  Grupo en Directo: Pop Español', 350, 658);
+            ctx.fillText('00:30 H  •  DJ Session Remember & Barra Libre', 350, 686);
+            ctx.fillText('02:30 H  •  Recena de Medianoche', 350, 712);
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+            ctx.setLineDash([10, 8]);
             ctx.beginPath();
-            ctx.roundRect(20, 20, 660, 1010, 32);
+            ctx.moveTo(45, 752);
+            ctx.lineTo(655, 752);
             ctx.stroke();
-        } else {
-            ctx.strokeRect(20, 20, 660, 1010);
-        }
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#05030c';
+            ctx.beginPath(); ctx.arc(20, 752, 18, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(680, 752, 18, 0, Math.PI * 2); ctx.fill();
 
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 18px sans-serif';
-        ctx.fillText('OFFICIAL FESTIVAL PASS • EDITION 2027', 350, 55);
-
-        const eqHeights = [14, 26, 18, 34, 22, 30, 16, 28, 20, 32, 16, 24];
-        for (let e = 0; e < eqHeights.length; e++) {
-            ctx.fillStyle = e % 2 === 0 ? '#22d3ee' : '#f472b6';
-            ctx.fillRect(254 + e * 16, 126 - eqHeights[e], 8, eqHeights[e]);
-        }
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 50px serif';
-        ctx.fillText('MAQUI & ALEX FEST', 350, 185);
-
-        ctx.fillStyle = '#22d3ee';
-        ctx.font = 'bold 19px sans-serif';
-        ctx.fillText('MAIN STAGE • 26 JUNIO 2027 • 20:00 H', 350, 222);
-
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
-        ctx.fillRect(70, 265, 560, 195);
-        ctx.strokeStyle = 'rgba(236, 72, 153, 0.65)';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(70, 265, 560, 195);
-
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = 'bold 17px sans-serif';
-        ctx.fillText('TITULAR DEL PASE BACKSTAGE VIP', 350, 305);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 36px sans-serif';
-        ctx.fillText(guestName.toUpperCase(), 350, 362);
-
-        ctx.fillStyle = 'rgba(236, 72, 153, 0.28)';
-        ctx.fillRect(90, 395, 240, 42);
-        ctx.strokeStyle = '#f472b6';
-        ctx.strokeRect(90, 395, 240, 42);
-        ctx.fillStyle = '#f472b6';
-        ctx.font = 'bold 15px sans-serif';
-        ctx.fillText('BACKSTAGE & ALL STAGES', 210, 422);
-
-        ctx.fillStyle = 'rgba(34, 211, 238, 0.22)';
-        ctx.fillRect(370, 395, 240, 42);
-        ctx.strokeStyle = '#22d3ee';
-        ctx.strokeRect(370, 395, 240, 42);
-        ctx.fillStyle = '#22d3ee';
-        ctx.font = 'bold 15px sans-serif';
-        ctx.fillText('BARRA LIBRE & RECENA', 490, 422);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 23px sans-serif';
-        ctx.fillText('CENTRO NACIONAL DE GOLF • MADRID', 350, 512);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
-        ctx.font = '17px sans-serif';
-        ctx.fillText('Calle Arroyo del Monte, 5 • Apertura de Puertas 20:00 H', 350, 545);
-
-        ctx.fillStyle = 'rgba(255,255,255,0.06)';
-        ctx.fillRect(70, 580, 560, 152);
-        ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
-        ctx.strokeRect(70, 580, 560, 152);
-        ctx.fillStyle = '#22d3ee';
-        ctx.font = 'bold 19px sans-serif';
-        ctx.fillText('LINE-UP & SET TIMES', 350, 610);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '17px sans-serif';
-        ctx.fillText('20:00 H  •  Cóctel Cena Gourmet & Brindis', 350, 640);
-        ctx.fillText('23:00 H  •  Grupo en Directo: Pop Español', 350, 668);
-        ctx.fillText('00:30 H  •  DJ Session Remember & Barra Libre', 350, 696);
-        ctx.fillText('02:30 H  •  Recena de Medianoche', 350, 724);
-
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
-        ctx.setLineDash([10, 8]);
-        ctx.beginPath();
-        ctx.moveTo(45, 752);
-        ctx.lineTo(655, 752);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.fillStyle = '#040409';
-        ctx.beginPath(); ctx.arc(20, 752, 18, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(680, 752, 18, 0, Math.PI * 2); ctx.fill();
-
-        ctx.fillStyle = '#ffffff';
-        const barWidths = [4, 2, 6, 2, 8, 3, 2, 5, 2, 8, 4, 2, 6, 3, 8, 2, 4, 6, 2, 5, 3, 7, 2, 4, 6, 3];
-        let startX = 130;
-        for (let i = 0; i < barWidths.length; i++) {
-            const w = barWidths[i] * 2.5;
-            if (i % 2 === 0) {
-                ctx.fillRect(startX, 780, w, 90);
+            ctx.fillStyle = '#ffffff';
+            const barWidths = [4, 2, 6, 2, 8, 3, 2, 5, 2, 8, 4, 2, 6, 3, 8, 2, 4, 6, 2, 5, 3, 7, 2, 4, 6, 3];
+            let startX = 130;
+            for (let i = 0; i < barWidths.length; i++) {
+                const w = barWidths[i] * 2.5;
+                if (i % 2 === 0) {
+                    ctx.fillRect(startX, 780, w, 90);
+                }
+                startX += w + 4;
             }
-            startX += w + 4;
+
+            ctx.fillStyle = 'rgba(255,255,255,0.65)';
+            ctx.font = '16px monospace';
+            ctx.fillText('* MAQUI-ALEX-2027-VIP *', 350, 900);
+
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.fillText('¡NOS VEMOS EN LA PISTA DE BAILE! 🪩', 350, 980);
+
+            const image = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            const cleanFilenameName = guestName.replace(/[^a-zA-Z0-9]/g, '-');
+            link.download = `Pase-VIP-Boda-${cleanFilenameName}.png`;
+            link.href = image;
+            document.body.appendChild(link);
+            link.click();
+            setTimeout(() => {
+                if (link.parentNode) document.body.removeChild(link);
+            }, 100);
         }
 
-        ctx.fillStyle = 'rgba(255,255,255,0.5)';
-        ctx.font = '16px monospace';
-        ctx.fillText('* MAQUI-ALEX-2027-VIP *', 350, 900);
-
-        ctx.fillStyle = '#d4af37';
-        ctx.font = '18px sans-serif';
-        ctx.fillText('¡NOS VEMOS EN LA PISTA DE BAILE! 🪩', 350, 980);
-
-        const image = canvas.toDataURL('image/png');
-        const link = document.createElement('a');
-        const cleanFilenameName = guestName.replace(/[^a-zA-Z0-9]/g, '-');
-        link.download = `Pase-VIP-Boda-${cleanFilenameName}.png`;
-        link.href = image;
-        document.body.appendChild(link);
-        link.click();
-        setTimeout(() => {
-            if (link.parentNode) document.body.removeChild(link);
-        }, 100);
+        const bgImg = new Image();
+        bgImg.onload = () => drawTicket(bgImg);
+        bgImg.onerror = () => drawTicket(null);
+        bgImg.src = 'festival-bg.jpg?v=1';
     };
 
     const btnDownloadPassImg = document.getElementById('btn-download-pass-img');
