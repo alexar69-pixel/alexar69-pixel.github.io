@@ -638,25 +638,40 @@
     <!-- VIP Pass Festival Modal -->
     <div id="modal-vip-pass" class="modal-overlay" aria-hidden="true">
         <div class="modal-content" style="max-width: 480px; padding: 0; background: transparent; border: none; box-shadow: none;">
-            <div class="vip-ticket-card" style="background: linear-gradient(145deg, #18181b 0%, #09090b 100%); border: 2px solid var(--accent-gold); border-radius: 24px; padding: 30px 24px; color: #fff; text-align: center; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.8); overflow: hidden;">
-                <button class="modal-close" id="btn-close-vip-modal" onclick="closeVipModalDirectly()" aria-label="Cerrar ventana" style="top: 15px; right: 15px;">&times;</button>
-                
-                <div style="font-size: 0.75rem; letter-spacing: 3px; color: var(--accent-gold); text-transform: uppercase; font-weight: 700; margin-bottom: 6px;">OFFICIAL FESTIVAL PASS • MADRID 2027</div>
-                <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 4px;">MAQUI <span style="color: var(--accent-gold);">&</span> ALEX</h3>
-                <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">BODA FIESTA • 26 JUNIO 2027 • 20:00 H</div>
+            <div class="vip-ticket-card festival-pass-card" style="border-radius: 24px; padding: 30px 24px; color: #fff; text-align: center; position: relative; overflow: hidden;">
+                <div class="festival-lanyard-strip">
+                    <span class="festival-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                    <span>OFFICIAL FESTIVAL PASS • EDITION 2027</span>
+                    <span class="festival-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                </div>
+                <button class="modal-close" id="btn-close-vip-modal" onclick="closeVipModalDirectly()" aria-label="Cerrar ventana" style="top: 46px; right: 15px;">&times;</button>
 
-                <div style="background: rgba(255,255,255,0.05); border: 1px dashed rgba(255,255,255,0.2); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
-                    <label for="vip-guest-name" style="font-size: 0.8rem; color: var(--accent-gold); display: block; margin-bottom: 8px; font-weight: 600; text-transform: uppercase;">Nombre del Titular VIP</label>
-                    <input type="text" id="vip-guest-name" placeholder="Escribe tu nombre..." style="width: 100%; text-align: center; font-size: 1.2rem; font-weight: 700; background: transparent; border: none; border-bottom: 2px solid var(--accent-gold); color: #fff; padding: 6px; outline: none;">
-                    
-                    <div style="display: flex; gap: 8px; justify-content: center; margin-top: 15px; flex-wrap: wrap;">
-                        <span style="background: rgba(244, 63, 94, 0.2); color: #f43f5e; border: 1px solid rgba(244, 63, 94, 0.4); padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 700;">ACCESO FULL VIP</span>
-                        <span style="background: rgba(212, 175, 55, 0.2); color: #d4af37; border: 1px solid rgba(212, 175, 55, 0.4); padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 700;">BARRA LIBRE & RECENA</span>
+                <div style="font-size: 0.72rem; letter-spacing: 3px; color: #22d3ee; text-transform: uppercase; font-weight: 800; margin-bottom: 4px;">MAIN STAGE • MADRID SUMMER FEST</div>
+                <h3 style="font-family: var(--font-heading); font-size: 2rem; margin-bottom: 4px; text-shadow: 0 0 20px rgba(236,72,153,0.45);">MAQUI <span style="color: #fbbf24;">&amp;</span> ALEX <span style="font-size: 1.1rem; color: #ec4899;">FEST</span></h3>
+                <div style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 18px;">26 JUNIO 2027 • PUERTAS 20:00 H • HASTA EL AMANECER</div>
+
+                <div style="background: rgba(255,255,255,0.05); border: 1px dashed rgba(236, 72, 153, 0.45); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px;">
+                    <label for="vip-guest-name" style="font-size: 0.74rem; color: #fbbf24; display: block; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;">Titular del Pase Backstage</label>
+                    <input type="text" id="vip-guest-name" placeholder="Escribe tu nombre artístico o real..." style="width: 100%; text-align: center; font-size: 1.18rem; font-weight: 700; background: transparent; border: none; border-bottom: 2px solid #22d3ee; color: #fff; padding: 6px; outline: none;">
+
+                    <div style="display: flex; gap: 6px; justify-content: center; margin-top: 14px; flex-wrap: wrap;">
+                        <span style="background: rgba(236, 72, 153, 0.22); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.5); padding: 4px 11px; border-radius: 50px; font-size: 0.72rem; font-weight: 700;">🎧 BACKSTAGE VIP</span>
+                        <span style="background: rgba(34, 211, 238, 0.18); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.45); padding: 4px 11px; border-radius: 50px; font-size: 0.72rem; font-weight: 700;">⚡ ALL STAGES</span>
+                        <span style="background: rgba(251, 191, 36, 0.18); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.45); padding: 4px 11px; border-radius: 50px; font-size: 0.72rem; font-weight: 700;">🍸 BARRA LIBRE</span>
                     </div>
                 </div>
 
-                <div style="font-family: monospace; font-size: 1.8rem; letter-spacing: 6px; color: rgba(255,255,255,0.6); margin-bottom: 15px;">||| | |||| | ||| ||||</div>
-                <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 18px;">CENTRO NACIONAL DE GOLF • MADRID</div>
+                <div class="festival-lineup-box">
+                    <div style="font-size: 0.7rem; letter-spacing: 2px; color: #22d3ee; font-weight: 800; margin-bottom: 6px; text-align: center;">🔥 LINE-UP &amp; SET TIMES</div>
+                    <div class="festival-lineup-row"><span style="color:#fbbf24; font-weight:700;">20:00 H</span><span>🌅 Sunset Stage · Cóctel &amp; Brindis</span></div>
+                    <div class="festival-lineup-row"><span style="color:#f472b6; font-weight:700;">22:30 H</span><span>🎛️ Main Stage · DJ Live Set &amp; Pista</span></div>
+                    <div class="festival-lineup-row"><span style="color:#22d3ee; font-weight:700;">02:30 H</span><span>🍔 Afterhours · Recena &amp; Bis Final</span></div>
+                </div>
+
+                <div class="festival-stub-divider"></div>
+
+                <div style="font-family: monospace; font-size: 1.7rem; letter-spacing: 5px; color: rgba(255,255,255,0.72); margin-bottom: 6px;">||| | |||| | ||| ||||</div>
+                <div style="font-size: 0.72rem; letter-spacing: 1.5px; color: var(--text-secondary); margin-bottom: 16px;">PASS #MA-2027-VIP • CENTRO NACIONAL DE GOLF · MADRID</div>
 
                 <!-- Wallet & Save Actions -->
                 <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 18px; margin-top: 10px;">
@@ -872,13 +887,34 @@
             var ctx = canvas.getContext('2d');
 
             var grad = ctx.createLinearGradient(0, 0, 700, 1050);
-            grad.addColorStop(0, '#1c1917');
-            grad.addColorStop(0.5, '#0c0a09');
-            grad.addColorStop(1, '#000000');
+            grad.addColorStop(0, '#16092b');
+            grad.addColorStop(0.45, '#0b0616');
+            grad.addColorStop(1, '#040409');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, 700, 1050);
 
-            ctx.strokeStyle = '#d4af37';
+            // Stage Spotlight Beams
+            var beam1 = ctx.createRadialGradient(120, 80, 10, 120, 80, 420);
+            beam1.addColorStop(0, 'rgba(236, 72, 153, 0.28)');
+            beam1.addColorStop(1, 'rgba(236, 72, 153, 0)');
+            ctx.fillStyle = beam1;
+            ctx.fillRect(0, 0, 700, 600);
+
+            var beam2 = ctx.createRadialGradient(580, 80, 10, 580, 80, 420);
+            beam2.addColorStop(0, 'rgba(34, 211, 238, 0.25)');
+            beam2.addColorStop(1, 'rgba(34, 211, 238, 0)');
+            ctx.fillStyle = beam2;
+            ctx.fillRect(0, 0, 700, 600);
+
+            // Top Festival Ribbon
+            var ribbonGrad = ctx.createLinearGradient(20, 20, 680, 78);
+            ribbonGrad.addColorStop(0, '#ec4899');
+            ribbonGrad.addColorStop(0.5, '#8b5cf6');
+            ribbonGrad.addColorStop(1, '#06b6d4');
+            ctx.fillStyle = ribbonGrad;
+            ctx.fillRect(20, 20, 660, 56);
+
+            ctx.strokeStyle = '#fbbf24';
             ctx.lineWidth = 6;
             if (ctx.roundRect) {
                 ctx.beginPath();
@@ -888,76 +924,87 @@
                 ctx.strokeRect(20, 20, 660, 1010);
             }
 
-            ctx.strokeStyle = 'rgba(212, 175, 55, 0.3)';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(35, 35, 630, 980);
-
             ctx.textAlign = 'center';
-            ctx.fillStyle = '#d4af37';
-            ctx.font = 'bold 20px sans-serif';
-            ctx.fillText('OFFICIAL FESTIVAL PASS • MADRID 2027', 350, 90);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 18px sans-serif';
+            ctx.fillText('OFFICIAL FESTIVAL PASS • EDITION 2027', 350, 55);
+
+            // Equalizer waveform bars
+            var eqHeights = [14, 26, 18, 34, 22, 30, 16, 28, 20, 32, 16, 24];
+            for (var e = 0; e < eqHeights.length; e++) {
+                ctx.fillStyle = e % 2 === 0 ? '#22d3ee' : '#f472b6';
+                ctx.fillRect(254 + e * 16, 126 - eqHeights[e], 8, eqHeights[e]);
+            }
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 54px serif';
-            ctx.fillText('MAQUI & ALEX', 350, 165);
+            ctx.font = 'bold 50px serif';
+            ctx.fillText('MAQUI & ALEX FEST', 350, 185);
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-            ctx.font = '22px sans-serif';
-            ctx.fillText('BODA FIESTA • 26 JUNIO 2027 • 20:00 H', 350, 210);
+            ctx.fillStyle = '#22d3ee';
+            ctx.font = 'bold 19px sans-serif';
+            ctx.fillText('MAIN STAGE • 26 JUNIO 2027 • 20:00 H', 350, 222);
 
-            ctx.strokeStyle = 'rgba(212, 175, 55, 0.4)';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+            ctx.fillRect(70, 265, 560, 195);
+            ctx.strokeStyle = 'rgba(236, 72, 153, 0.65)';
             ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(70, 245);
-            ctx.lineTo(630, 245);
-            ctx.stroke();
+            ctx.strokeRect(70, 265, 560, 195);
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-            ctx.fillRect(70, 275, 560, 190);
-            ctx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
-            ctx.strokeRect(70, 275, 560, 190);
-
-            ctx.fillStyle = '#d4af37';
-            ctx.font = 'bold 18px sans-serif';
-            ctx.fillText('TITULAR VIP DEL PASE', 350, 315);
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 17px sans-serif';
+            ctx.fillText('TITULAR DEL PASE BACKSTAGE VIP', 350, 305);
 
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 36px sans-serif';
-            ctx.fillText(guestName.toUpperCase(), 350, 370);
+            ctx.fillText(guestName.toUpperCase(), 350, 362);
 
-            ctx.fillStyle = 'rgba(244, 63, 94, 0.3)';
-            ctx.fillRect(100, 400, 220, 42);
-            ctx.strokeStyle = '#f43f5e';
-            ctx.strokeRect(100, 400, 220, 42);
-            ctx.fillStyle = '#f43f5e';
-            ctx.font = 'bold 16px sans-serif';
-            ctx.fillText('ACCESO FULL VIP', 210, 427);
+            ctx.fillStyle = 'rgba(236, 72, 153, 0.28)';
+            ctx.fillRect(90, 395, 240, 42);
+            ctx.strokeStyle = '#f472b6';
+            ctx.strokeRect(90, 395, 240, 42);
+            ctx.fillStyle = '#f472b6';
+            ctx.font = 'bold 15px sans-serif';
+            ctx.fillText('BACKSTAGE & ALL STAGES', 210, 422);
 
-            ctx.fillStyle = 'rgba(212, 175, 55, 0.3)';
-            ctx.fillRect(380, 400, 220, 42);
-            ctx.strokeStyle = '#d4af37';
-            ctx.strokeRect(380, 400, 220, 42);
-            ctx.fillStyle = '#d4af37';
-            ctx.font = 'bold 16px sans-serif';
-            ctx.fillText('BARRA LIBRE & RECENA', 490, 427);
+            ctx.fillStyle = 'rgba(34, 211, 238, 0.22)';
+            ctx.fillRect(370, 395, 240, 42);
+            ctx.strokeStyle = '#22d3ee';
+            ctx.strokeRect(370, 395, 240, 42);
+            ctx.fillStyle = '#22d3ee';
+            ctx.font = 'bold 15px sans-serif';
+            ctx.fillText('BARRA LIBRE & RECENA', 490, 422);
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 24px sans-serif';
-            ctx.fillText('CENTRO NACIONAL DE GOLF', 350, 520);
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
-            ctx.font = '18px sans-serif';
-            ctx.fillText('Calle Arroyo del Monte, 5 • 28049 Madrid', 350, 555);
+            ctx.font = 'bold 23px sans-serif';
+            ctx.fillText('CENTRO NACIONAL DE GOLF • MADRID', 350, 512);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+            ctx.font = '17px sans-serif';
+            ctx.fillText('Calle Arroyo del Monte, 5 • Apertura de Puertas 20:00 H', 350, 545);
 
-            ctx.fillStyle = 'rgba(255,255,255,0.08)';
-            ctx.fillRect(70, 595, 560, 140);
-            ctx.fillStyle = '#d4af37';
-            ctx.font = 'bold 20px sans-serif';
-            ctx.fillText('LINE UP & HIGHLIGHTS', 350, 630);
+            ctx.fillStyle = 'rgba(255,255,255,0.06)';
+            ctx.fillRect(70, 580, 560, 145);
+            ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
+            ctx.strokeRect(70, 580, 560, 145);
+            ctx.fillStyle = '#22d3ee';
+            ctx.font = 'bold 19px sans-serif';
+            ctx.fillText('LINE-UP & SET TIMES', 350, 614);
             ctx.fillStyle = '#ffffff';
             ctx.font = '18px sans-serif';
-            ctx.fillText('20:00 H  • Cóctel Cena Gourmet & Brindis', 350, 665);
-            ctx.fillText('22:30 H  • DJ Session & Barra Libre en Terraza', 350, 695);
-            ctx.fillText('02:30 H  • Recena de Mini Hamburguesas & Churros', 350, 725);
+            ctx.fillText('20:00 H  •  Sunset Stage: Cóctel & Brindis', 350, 650);
+            ctx.fillText('22:30 H  •  Main Stage: Headliner DJ Set & Pista', 350, 680);
+            ctx.fillText('02:30 H  •  Afterhours: Recena & Bis Final', 350, 710);
+
+            // Perforated stub line & side notches
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.setLineDash([10, 8]);
+            ctx.beginPath();
+            ctx.moveTo(45, 752);
+            ctx.lineTo(655, 752);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#040409';
+            ctx.beginPath(); ctx.arc(20, 752, 18, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(680, 752, 18, 0, Math.PI * 2); ctx.fill();
 
             ctx.fillStyle = '#ffffff';
             var barWidths = [4, 2, 6, 2, 8, 3, 2, 5, 2, 8, 4, 2, 6, 3, 8, 2, 4, 6, 2, 5, 3, 7, 2, 4, 6, 3];
