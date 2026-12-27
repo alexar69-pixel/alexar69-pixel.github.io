@@ -697,20 +697,30 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.beginPath(); ctx.arc(20, 752, 18, 0, Math.PI * 2); ctx.fill();
             ctx.beginPath(); ctx.arc(680, 752, 18, 0, Math.PI * 2); ctx.fill();
 
+            let hash = 5381;
+            const upperName = guestName.toUpperCase();
+            for (let h = 0; h < upperName.length; h++) {
+                hash = ((hash << 5) + hash) + upperName.charCodeAt(h);
+                hash = hash & 0x7fffffff;
+            }
+            const passCode = 'MA27-' + hash.toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
+
             ctx.fillStyle = '#ffffff';
-            const barWidths = [4, 2, 6, 2, 8, 3, 2, 5, 2, 8, 4, 2, 6, 3, 8, 2, 4, 6, 2, 5, 3, 7, 2, 4, 6, 3];
-            let startX = 130;
-            for (let i = 0; i < barWidths.length; i++) {
-                const w = barWidths[i] * 2.5;
-                if (i % 2 === 0) {
+            let startX = 115;
+            let seed = hash || 13579;
+            while (startX < 580) {
+                seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+                const w = 2 + (seed % 7);
+                const gap = 3 + ((seed >> 4) % 5);
+                if (startX + w <= 585) {
                     ctx.fillRect(startX, 780, w, 90);
                 }
-                startX += w + 4;
+                startX += w + gap;
             }
 
-            ctx.fillStyle = 'rgba(255,255,255,0.65)';
+            ctx.fillStyle = 'rgba(255,255,255,0.68)';
             ctx.font = '16px monospace';
-            ctx.fillText('* MAQUI-ALEX-2027-VIP *', 350, 900);
+            ctx.fillText('* ' + passCode + ' *', 350, 900);
 
             ctx.fillStyle = '#fde047';
             ctx.font = 'bold 18px sans-serif';
