@@ -27,9 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Countdown Timer (Target: 26 Jun 2027 20:00 Madrid)
+    // 2. Countdown Timer (Target: 26 Jun 2027 20:30 Madrid)
     // Month is 0-indexed in JS Date constructor (0 = Jan, 5 = June)
-    const weddingDate = new Date(2027, 5, 26, 20, 0, 0).getTime();
+    const weddingDate = new Date(2027, 5, 26, 20, 30, 0).getTime();
 
     function updateCountdown() {
         const now = new Date().getTime();
@@ -223,7 +223,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Trigger confetti on page load after short delay for party vibe
     setTimeout(launchConfetti, 800);
 
-    // 5. RSVP Form Handling with LocalStorage Persistence
+    // 5. RSVP Form Handling with Transparent Google Sheets Integration + LocalStorage Fallback
+    const GOOGLE_SCRIPT_URL = '';
     const rsvpForm = document.getElementById('rsvp-form');
     const rsvpSuccess = document.getElementById('rsvp-success');
 
@@ -235,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (rsvpForm) {
-        rsvpForm.addEventListener('submit', (e) => {
+        rsvpForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
             const submitBtn = rsvpForm.querySelector('button[type="submit"]');
@@ -248,16 +249,27 @@ document.addEventListener('DOMContentLoaded', () => {
             const diet = document.getElementById('diet').value;
             const song = document.getElementById('song').value;
 
-            const formData = { name, attendance, plusone, diet, song, timestamp: new Date().toISOString() };
+            const formData = { type: 'rsvp', name, attendance, plusone, diet, song, timestamp: new Date().toISOString() };
 
-            setTimeout(() => {
-                localStorage.setItem('wedding_rsvp', JSON.stringify(formData));
-                rsvpForm.style.display = 'none';
-                if (rsvpSuccess) {
-                    rsvpSuccess.style.display = 'block';
+            try {
+                if (GOOGLE_SCRIPT_URL) {
+                    await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(formData)
+                    });
                 }
-                launchConfetti();
-            }, 1000);
+            } catch (err) {
+                console.warn('No se pudo sincronizar RSVP con Google Sheets:', err);
+            }
+
+            localStorage.setItem('wedding_rsvp', JSON.stringify(formData));
+            rsvpForm.style.display = 'none';
+            if (rsvpSuccess) {
+                rsvpSuccess.style.display = 'block';
+            }
+            launchConfetti();
         });
     }
 
@@ -326,11 +338,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const gbForm = document.getElementById('guestbook-form');
     const gbWall = document.getElementById('guestbook-wall');
 
-    // Load saved messages
-    const savedMessages = JSON.parse(localStorage.getItem('wedding_guestbook') || '[]');
-    savedMessages.forEach(msg => {
-        addGuestbookCard(msg.author, msg.text, msg.date, false);
-    });
+    function loadLocalGuestbook() {
+        const savedMessages = JSON.parse(localStorage.getItem('wedding_guestbook') || '[]');
+        savedMessages.forEach(msg => {
+            addGuestbookCard(msg.author, msg.text, msg.date, false);
+        });
+    }
+
+    if (GOOGLE_SCRIPT_URL) {
+        fetch(GOOGLE_SCRIPT_URL)
+            .then(res => res.json())
+            .then(data => {
+                if (data && Array.isArray(data.messages) && data.messages.length > 0) {
+                    data.messages.forEach(msg => {
+                        addGuestbookCard(msg.author, msg.text, msg.date || 'Recientemente', false);
+                    });
+                } else {
+                    loadLocalGuestbook();
+                }
+            })
+            .catch(() => loadLocalGuestbook());
+    } else {
+        loadLocalGuestbook();
+    }
 
     function addGuestbookCard(author, text, dateStr, prepend = true) {
         if (!gbWall) return;
@@ -355,7 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (gbForm) {
-        gbForm.addEventListener('submit', (e) => {
+        gbForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const author = document.getElementById('gb-name').value;
             const text = document.getElementById('gb-message').value;
@@ -368,6 +398,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 const currentMsgs = JSON.parse(localStorage.getItem('wedding_guestbook') || '[]');
                 currentMsgs.unshift({ author, text, date: 'Recientemente' });
                 localStorage.setItem('wedding_guestbook', JSON.stringify(currentMsgs));
+
+                try {
+                    if (GOOGLE_SCRIPT_URL) {
+                        await fetch(GOOGLE_SCRIPT_URL, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({ type: 'guestbook', author, text })
+                        });
+                    }
+                } catch (err) {
+                    console.warn('No se pudo guardar el mensaje en Google Sheets:', err);
+                }
 
                 // Reset form & trigger confetti
                 gbForm.reset();
