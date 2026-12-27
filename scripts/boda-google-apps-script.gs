@@ -16,7 +16,7 @@ function doPost(e) {
   if (data.type === 'rsvp') {
     var sheet = ss.getSheetByName('Confirmaciones') || ss.insertSheet('Confirmaciones');
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(['Fecha', 'Nombre', 'Asistencia', 'Acompañantes', 'Alergias / Dieta', 'Canción sugerida']);
+      sheet.appendRow(['Fecha', 'Nombre', 'Asistencia', 'Acompañantes', 'Alergias / Dieta', 'Canción sugerida', 'Transporte']);
     }
     sheet.appendRow([
       now,
@@ -24,7 +24,8 @@ function doPost(e) {
       data.attendance || '',
       data.plusone || '0',
       data.diet || '',
-      data.song || ''
+      data.song || '',
+      data.transport || ''
     ]);
   } else if (data.type === 'guestbook') {
     var gbSheet = ss.getSheetByName('Deseos') || ss.insertSheet('Deseos');

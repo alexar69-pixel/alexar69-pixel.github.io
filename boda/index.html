@@ -18,11 +18,15 @@
     <meta property="og:url" content="https://alexanderarmentia.com/boda/">
     <meta property="og:title" content="🎉 Boda Fiesta | Macarena & Alexander">
     <meta property="og:description" content="26 de Junio, 2027 • Centro Nacional de Golf, Madrid. ¡Acompáñanos a celebrar nuestro fiestón de boda!">
+    <meta property="og:image" content="https://alexanderarmentia.com/boda/og-boda.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="🎉 Boda Fiesta | Macarena & Alexander">
     <meta name="twitter:description" content="26 de Junio, 2027 • Centro Nacional de Golf, Madrid. ¡Acompáñanos a celebrar nuestro fiestón de boda!">
+    <meta name="twitter:image" content="https://alexanderarmentia.com/boda/og-boda.jpg">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -254,9 +258,15 @@
 
                 <div class="bank-card" style="background: rgba(255,255,255,0.04); border-radius: 14px; padding: 18px; border: 1px solid rgba(255,255,255,0.08);">
                     <div class="bank-label" style="font-size: 0.85rem; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-weight: 700;">Bizum de los Novios</div>
-                    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 1.15rem; font-weight: 700; color: #fff;">
-                        <div>+34 659 971 014 <span style="font-size: 0.85rem; color: var(--accent-main); font-weight: 400; margin-left: 6px;">(Maqui)</span></div>
-                        <div>+34 620 063 560 <span style="font-size: 0.85rem; color: var(--accent-main); font-weight: 400; margin-left: 6px;">(Alex)</span></div>
+                    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 1.05rem; font-weight: 700; color: #fff;">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                            <span>+34 659 971 014 <span style="font-size: 0.85rem; color: var(--accent-main); font-weight: 400;">(Maqui)</span></span>
+                            <button type="button" class="btn-copy btn-copy-bizum" data-copy="659971014" style="padding: 5px 12px; font-size: 0.78rem; background: rgba(56, 189, 248, 0.16); color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 50px; cursor: pointer; font-weight: 700;">📋 Copiar</button>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                            <span>+34 620 063 560 <span style="font-size: 0.85rem; color: var(--accent-main); font-weight: 400;">(Alex)</span></span>
+                            <button type="button" class="btn-copy btn-copy-bizum" data-copy="620063560" style="padding: 5px 12px; font-size: 0.78rem; background: rgba(56, 189, 248, 0.16); color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 50px; cursor: pointer; font-weight: 700;">📋 Copiar</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -354,8 +364,11 @@
             </div>
 
             <div class="spotify-wrapper fade-in">
-                <div class="spotify-player-card">
-                    <iframe title="Playlist oficial de la boda en Spotify" style="border-radius:16px" src="https://open.spotify.com/embed/playlist/3oS1D7Tx69TiMK3LWkte36?utm_source=generator&theme=0" width="100%" height="380" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+                <div class="spotify-player-card" style="position: relative; min-height: 152px; border-radius: 16px; overflow: hidden; background: linear-gradient(135deg, rgba(29, 185, 84, 0.14), rgba(24, 24, 27, 0.95)); border: 1px solid rgba(29, 185, 84, 0.3);">
+                    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.65); font-size: 0.9rem; z-index: 0; padding: 16px; text-align: center;">
+                        🎧 Lista oficial «Boda Maqui &amp; Alex» · Pulsa abajo para abrir en tu app de Spotify
+                    </div>
+                    <iframe title="Playlist oficial de la boda en Spotify" style="position: relative; z-index: 1; border-radius:16px; display: block;" src="https://open.spotify.com/embed/playlist/3oS1D7Tx69TiMK3LWkte36?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
                 </div>
 
                 <div class="spotify-actions">
@@ -552,6 +565,14 @@
                     </select>
                 </div>
                 <div class="form-group">
+                    <label for="transport">¿Cómo tienes pensado volver? 🚕</label>
+                    <select id="transport">
+                        <option value="Aún no lo sé">Aún no lo sé</option>
+                        <option value="Coche propio">Coche propio (parking gratuito en el club)</option>
+                        <option value="Taxi / Uber / Cabify">Taxi / Uber / Cabify</option>
+                    </select>
+                </div>
+                <div class="form-group">
                     <label for="diet">Restricciones alimentarias / Alergias</label>
                     <textarea id="diet" rows="2" placeholder="Alergias, intolerancias, vegetariano, vegano..."></textarea>
                 </div>
@@ -590,14 +611,16 @@
 
             <div class="bank-card">
                 <div class="bank-label">Bizum de los Novios</div>
-                <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+                <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
                     <div class="bank-iban-wrapper">
                         <span class="bank-iban">+34 659 971 014</span>
                         <span class="bizum-tag">Maqui</span>
+                        <button type="button" class="btn-copy btn-copy-bizum" data-copy="659971014">📋 Copiar</button>
                     </div>
                     <div class="bank-iban-wrapper">
                         <span class="bank-iban">+34 620 063 560</span>
                         <span class="bizum-tag">Alex</span>
+                        <button type="button" class="btn-copy btn-copy-bizum" data-copy="620063560">📋 Copiar</button>
                     </div>
                 </div>
             </div>
@@ -1072,6 +1095,6 @@
             setInterval(updateVipLock, 1000);
         })();
     </script>
-    <script src="script.js?v=20261227j"></script>
+    <script src="script.js?v=20261227k"></script>
 </body>
 </html>

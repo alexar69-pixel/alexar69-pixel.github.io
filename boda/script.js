@@ -147,6 +147,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    document.querySelectorAll('.btn-copy-bizum').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const phone = btn.getAttribute('data-copy');
+            if (!phone) return;
+            navigator.clipboard.writeText(phone).then(() => {
+                const orig = btn.textContent;
+                btn.textContent = '✅ ¡Copiado!';
+                setTimeout(() => {
+                    btn.textContent = orig;
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar Bizum: ', err);
+            });
+        });
+    });
+
     // 6. Native Canvas Confetti Generator (Fiesta!)
     function launchConfetti() {
         const canvas = document.createElement('canvas');
@@ -246,10 +262,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const name = document.getElementById('name').value;
             const attendance = document.getElementById('attendance').value;
             const plusone = document.getElementById('plusone').value;
+            const transportEl = document.getElementById('transport');
+            const transport = transportEl ? transportEl.value : 'Aún no lo sé';
             const diet = document.getElementById('diet').value;
             const song = document.getElementById('song').value;
 
-            const formData = { type: 'rsvp', name, attendance, plusone, diet, song, timestamp: new Date().toISOString() };
+            const formData = { type: 'rsvp', name, attendance, plusone, transport, diet, song, timestamp: new Date().toISOString() };
 
             try {
                 if (GOOGLE_SCRIPT_URL) {
