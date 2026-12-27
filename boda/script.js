@@ -519,8 +519,8 @@ document.addEventListener('DOMContentLoaded', () => {
             'SUMMARY:🎉 Boda Fiesta - Maqui & Alex',
             'DESCRIPTION:¡Nos casamos y se viene fiestón! Cóctel cena gourmet, barra libre sin fin y recena en la terraza al aire libre del Centro Nacional de Golf.\\n\\nInfo web: https://alexanderarmentia.com/boda',
             'LOCATION:Centro Nacional de Golf, Calle Arroyo del Monte 5, 28049 Madrid',
-            'DTSTART:20270626T180000Z',
-            'DTEND:20270627T020000Z',
+            'DTSTART:20270626T183000Z',
+            'DTEND:20270627T023000Z',
             'STATUS:CONFIRMED',
             'END:VEVENT',
             'END:VCALENDAR'
@@ -633,7 +633,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             ctx.fillStyle = '#fde047';
             ctx.font = 'bold 19px sans-serif';
-            ctx.fillText('MAIN STAGE • 26 JUNIO 2027 • 20:00 H', 350, 206);
+            ctx.fillText('MAIN STAGE • 26 JUNIO 2027 • 20:30 H', 350, 206);
 
             ctx.fillStyle = 'rgba(10, 6, 18, 0.72)';
             ctx.fillRect(70, 250, 560, 195);
@@ -670,7 +670,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.fillText('CENTRO NACIONAL DE GOLF • MADRID', 350, 495);
             ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
             ctx.font = '17px sans-serif';
-            ctx.fillText('Calle Arroyo del Monte, 5 • Apertura de Puertas 20:00 H', 350, 528);
+            ctx.fillText('Calle Arroyo del Monte, 5 • Apertura de Puertas 20:30 H', 350, 528);
 
             ctx.fillStyle = 'rgba(10, 6, 18, 0.78)';
             ctx.fillRect(70, 565, 560, 156);
@@ -681,9 +681,9 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.fillText('LINE-UP & SET TIMES', 350, 598);
             ctx.fillStyle = '#ffffff';
             ctx.font = '17px sans-serif';
-            ctx.fillText('20:00 H  •  Cóctel Cena Gourmet & Brindis', 350, 630);
-            ctx.fillText('23:00 H  •  Grupo en Directo: Pop Español', 350, 658);
-            ctx.fillText('00:30 H  •  DJ Session Remember & Barra Libre', 350, 686);
+            ctx.fillText('20:30 H  •  Cóctel Cena Gourmet & Brindis', 350, 630);
+            ctx.fillText('23:15 H  •  Grupo en Directo: Pop Español', 350, 658);
+            ctx.fillText('00:45 H  •  DJ Session Remember & Barra Libre', 350, 686);
             ctx.fillText('02:30 H  •  Recena de Medianoche', 350, 712);
 
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
