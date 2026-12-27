@@ -1528,13 +1528,31 @@ footer p span {
     flex-direction: column;
   }
   .timeline-container::before {
-    left: 14px;
+    left: 19px;
   }
   .timeline-item {
-    padding-left: 38px;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 52px;
+    margin-bottom: 24px;
   }
   .timeline-icon {
+    position: absolute;
     left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+  .timeline-time {
+    width: auto;
+    text-align: left;
+    padding-top: 6px;
+    font-size: 0.95rem;
+  }
+  .timeline-content {
+    width: 100%;
+    padding: 16px 18px;
   }
 }
 
@@ -1551,15 +1569,6 @@ footer p span {
   }
   .countdown-separator {
     display: none;
-  }
-  .timeline-container::before {
-    left: 18px;
-  }
-  .timeline-item {
-    padding-left: 45px;
-  }
-  .timeline-icon {
-    left: 0;
   }
   .floating-party-btn .party-text {
     display: none;

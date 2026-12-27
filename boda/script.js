@@ -993,6 +993,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }, { passive: true });
     updateScrollEffects();
+
+    // 16. Close active modals with Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay.active').forEach((m) => {
+                m.classList.remove('active');
+                m.setAttribute('aria-hidden', 'true');
+            });
+        }
+    });
 });
 
 
