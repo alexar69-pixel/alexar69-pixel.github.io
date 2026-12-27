@@ -300,18 +300,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const name = document.getElementById('name').value;
             const attendance = document.getElementById('attendance').value;
             const plusone = document.getElementById('plusone').value;
-            const companions = companionsList
+            const companionsArray = companionsList
                 ? Array.from(companionsList.querySelectorAll('.companion-name-input'))
                     .map(el => el.value.trim())
                     .filter(Boolean)
-                    .join(', ')
-                : '';
+                : [];
             const transportEl = document.getElementById('transport');
             const transport = transportEl ? transportEl.value : 'Aún no lo sé';
             const diet = document.getElementById('diet').value;
             const song = document.getElementById('song').value;
 
-            const formData = { type: 'rsvp', name, attendance, plusone, companions, transport, diet, song, timestamp: new Date().toISOString() };
+            const formData = { type: 'rsvp', name, attendance, plusone, companions: companionsArray, transport, diet, song, timestamp: new Date().toISOString() };
 
             try {
                 if (GOOGLE_SCRIPT_URL) {

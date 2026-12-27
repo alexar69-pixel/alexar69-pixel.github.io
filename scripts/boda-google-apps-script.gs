@@ -16,25 +16,46 @@ function doPost(e) {
   if (data.type === 'rsvp') {
     var sheet = ss.getSheetByName('Confirmaciones') || ss.insertSheet('Confirmaciones');
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(['Fecha', 'Nombre', 'Asistencia', 'Acompañantes', 'Alergias / Dieta', 'Canción sugerida', 'Transporte', 'Nombres acompañantes']);
+      sheet.appendRow(['Fecha', 'Nombre', 'Asistencia', 'Tipo', 'Alergias / Dieta', 'Canción sugerida', 'Transporte', 'Invitado Principal']);
     } else {
       if (!sheet.getRange(1, 7).getValue()) {
         sheet.getRange(1, 7).setValue('Transporte');
       }
       if (!sheet.getRange(1, 8).getValue()) {
-        sheet.getRange(1, 8).setValue('Nombres acompañantes');
+        sheet.getRange(1, 8).setValue('Invitado Principal');
       }
     }
+
+    var attendanceLabel = data.attendance === 'yes' ? 'Sí' : (data.attendance === 'no' ? 'No' : (data.attendance || ''));
+    var mainName = data.name || '';
+
     sheet.appendRow([
       now,
-      data.name || '',
-      data.attendance || '',
-      data.plusone || '0',
+      mainName,
+      attendanceLabel,
+      'Principal',
       data.diet || '',
       data.song || '',
       data.transport || '',
-      data.companions || ''
+      mainName
     ]);
+
+    var companionsList = Array.isArray(data.companions)
+      ? data.companions
+      : (data.companions ? String(data.companions).split(',').map(function(s) { return s.trim(); }).filter(Boolean) : []);
+
+    for (var c = 0; c < companionsList.length; c++) {
+      sheet.appendRow([
+        now,
+        companionsList[c],
+        attendanceLabel,
+        'Acompañante',
+        '',
+        '',
+        data.transport || '',
+        mainName
+      ]);
+    }
   } else if (data.type === 'guestbook') {
     var gbSheet = ss.getSheetByName('Deseos') || ss.insertSheet('Deseos');
     if (gbSheet.getLastRow() === 0) {
