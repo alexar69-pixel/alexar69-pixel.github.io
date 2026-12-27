@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Álbum de Fotos | Boda Maqui &amp; Alex</title>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #09090b;
+            color: #fafafa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+        }
+        .btn-print {
+            background: linear-gradient(135deg, #d4af37, #f59e0b);
+            color: #09090b;
+        }
+        .btn-back {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .poster {
+            width: 100%;
+            max-width: 520px;
+            background: linear-gradient(160deg, #18181b 0%, #09090b 100%);
+            border: 2px solid #d4af37;
+            border-radius: 28px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+        }
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #38bdf8;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1rem;
+            color: #fafafa;
+            margin-bottom: 6px;
+        }
+        h1 span { color: #d4af37; font-style: italic; }
+        .date {
+            font-size: 0.9rem;
+            color: #a1a1aa;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+        .qr-frame {
+            display: inline-block;
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 22px;
+            border: 4px solid #d4af37;
+            margin-bottom: 24px;
+        }
+        .qr-frame img {
+            display: block;
+            width: 240px;
+            height: 240px;
+        }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #fde047;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 0.95rem;
+            color: #e4e4e7;
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+            background: rgba(255,255,255,0.04);
+            border: 1px dashed rgba(212, 175, 55, 0.45);
+            border-radius: 16px;
+            padding: 16px 18px;
+            font-size: 0.88rem;
+            color: #d4d4d8;
+        }
+        .url-foot {
+            margin-top: 18px;
+            font-size: 0.78rem;
+            color: #38bdf8;
+            font-family: monospace;
+        }
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .toolbar { display: none; }
+            .poster {
+                box-shadow: none;
+                background: #ffffff;
+                color: #111827;
+                border: 3px solid #d4af37;
+                max-width: 148mm;
+                margin: 10mm auto;
+            }
+            h1, p, .steps { color: #111827; }
+            h2 { color: #b45309; }
+            .tag, .url-foot { color: #0284c7; }
+            .date { color: #52525b; }
+            .steps { background: #fafafa; }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <button class="btn btn-print" onclick="window.print()">🖨️ Imprimir / Guardar en PDF</button>
+        <a class="btn btn-back" href="/boda/#fotos">← Volver a la web</a>
+    </div>
+
+    <main class="poster">
+        <div class="tag">BODA FIESTA • 26 JUNIO 2027</div>
+        <h1>MAQUI <span>&amp;</span> ALEX</h1>
+        <div class="date">CENTRO NACIONAL DE GOLF • MADRID</div>
+
+        <div class="qr-frame">
+            <img src="qr-fotos.svg" alt="Código QR para subir fotos al álbum de la boda">
+        </div>
+
+        <h2>📸 ¡Sube tus fotos y vídeos!</h2>
+        <p>Queremos ver la fiesta desde tus ojos. Escanea este QR con la cámara de tu móvil:</p>
+
+        <div class="steps">
+            <div><strong>1.</strong> Apunta con tu cámara y abre el enlace.</div>
+            <div><strong>2.</strong> Pulsa <strong>«📸 Publicar en la Web»</strong> para salir en el muro y guardarla en Drive, o sube vídeos HD a <strong>Google Drive</strong>.</div>
+            <div><strong>3.</strong> ¡Prueba el <strong>Photocall Digital</strong> para tu selfie con marco de la boda!</div>
+        </div>
+
+        <div class="url-foot">alexanderarmentia.com/boda/#fotos</div>
+    </main>
+</body>
+</html>
