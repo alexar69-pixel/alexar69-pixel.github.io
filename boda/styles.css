@@ -408,9 +408,10 @@ nav.scrolled {
   position: relative;
   z-index: 10;
   padding: 0 20px;
+  width: 100%;
+  min-width: 0;
   max-width: 800px;
-  will-change: transform;
-  transform: translate3d(0, calc(var(--parallax-y, 0px) * 0.12), 0);
+  /* Keep tappable content in normal flow; only background layers use parallax. */
 }
 
 .scroll-progress-bar {
@@ -1459,7 +1460,20 @@ footer p span {
   
   /* Hero & Countdown */
   .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
     padding: 110px 15px 50px 15px;
+  }
+  .hero-content {
+    padding-inline: 8px;
+  }
+  .hero-buttons > a,
+  .hero-buttons > button,
+  #boda-install {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .countdown-container {
     gap: 12px;
