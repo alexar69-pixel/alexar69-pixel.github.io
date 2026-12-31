@@ -11,7 +11,13 @@
     
     <!-- Favicon & Mobile Touch Icon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪩</text></svg>">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪩</text></svg>">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#09090b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Maqui &amp; Alex">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <style>#boda-install[hidden],#boda-install-help[hidden]{display:none!important}</style>
 
     <!-- Open Graph / WhatsApp Sharing Meta Tags -->
     <meta property="og:type" content="website">
@@ -117,6 +123,13 @@
                 })();
             </script>
 
+            <div style="margin-top:20px">
+                <button type="button" class="btn-secondary" id="boda-install" aria-controls="boda-install-help" aria-expanded="false">📲 Instalar app de la boda</button>
+                <div id="boda-install-help" hidden style="max-width:440px;margin:12px auto 0;padding:14px;border:1px solid var(--accent-gold);border-radius:14px;background:#18181b;color:#fafafa;font-size:.88rem;text-align:left">
+                    <p><strong>iPhone:</strong> abre esta página en Safari, pulsa Compartir y elige Añadir a pantalla de inicio. Activa Abrir como app web si aparece.</p>
+                    <p style="margin-top:8px"><strong>Android:</strong> abre la página en Chrome y utiliza el menú Instalar aplicación o Añadir a pantalla de inicio.</p>
+                </div>
+            </div>
             <div class="hero-buttons fade-in delay-2" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 30px;">
                 <button id="btn-open-vip-modal" onclick="openVipModalDirectly()" class="btn-primary" style="padding: 12px 20px; font-size: 0.9rem; background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); border: none; font-weight: 700; cursor: pointer;">🎟️ Mi Pase VIP Festival</button>
                 <a href="#regalos" class="btn-secondary" style="padding: 12px 20px; font-size: 0.9rem; border-color: var(--accent-gold); color: var(--accent-gold); background: rgba(212, 175, 55, 0.1);">🎁 IBAN & Bizum</a>
@@ -1047,5 +1060,6 @@
         })();
     </script>
     <script src="script.js?v=20261227r"></script>
+    <script src="pwa.js" defer></script>
 </body>
 </html>
