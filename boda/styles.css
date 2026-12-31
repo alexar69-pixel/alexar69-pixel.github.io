@@ -1672,3 +1672,60 @@ footer {
 
 
 
+
+/* Wedding actions must remain outside the hero clipping/animation context. */
+.wedding-intro {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  background: radial-gradient(ellipse at 10% 12%, rgba(56,189,248,.09), transparent 46%),
+              radial-gradient(ellipse at 90% 82%, rgba(212,175,55,.10), transparent 45%),
+              radial-gradient(ellipse at center, #18181B 0%, #09090B 100%);
+}
+.wedding-intro > .hero {
+  display: block;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  background: transparent;
+  padding: 120px 20px 0;
+}
+.wedding-intro > .hero::before, .wedding-intro > .hero::after { display: none; }
+.wedding-intro .hero-content { margin: 0 auto; transform: none; }
+.wedding-actions {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 840px;
+  height: auto;
+  max-height: none;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+  text-align: center;
+  overflow: visible;
+  transform: none;
+}
+.wedding-actions .hero-buttons { overflow: visible; height: auto; max-height: none; transform: none; }
+@media (max-width: 768px) {
+  .wedding-intro > .hero { padding: 110px 15px 0; }
+  .wedding-actions { padding: 0 15px 48px; }
+  .wedding-actions .hero-buttons {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-items: center;
+    width: 100%;
+  }
+  .wedding-actions .hero-buttons > *, #boda-install {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .wedding-actions .hero-buttons > * { transform: none; }
+}
